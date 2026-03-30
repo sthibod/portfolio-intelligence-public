@@ -33,8 +33,9 @@ log = logging.getLogger(__name__)
 # Constants
 # ---------------------------------------------------------------------------
 MODEL = "claude-sonnet-4-6"
-MAX_RETRIES = 3
-RETRY_DELAY = 10  # seconds
+MAX_RETRIES = 5
+RETRY_DELAY = 30  # seconds
+INTER_CALL_DELAY = 5  # seconds between holdings to pace rate limits
 PORTFOLIO_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "portfolio_combined.json")
 
 # Category display order for the memo
@@ -198,9 +199,15 @@ def query_holding(client: anthropic.Anthropic, holding: dict) -> str | None:
 
             return result
 
-        except anthropic.RateLimitError:
+        except anthropic.RateLimitError as e:
             if attempt < MAX_RETRIES:
-                wait = RETRY_DELAY * attempt
+                # Use Retry-After header if available, otherwise exponential backoff
+                retry_after = getattr(e, "response", None)
+                if retry_after and hasattr(retry_after, "headers"):
+                    wait = int(retry_after.headers.get("retry-after", RETRY_DELAY * attempt))
+                else:
+                    wait = RETRY_DELAY * attempt
+                wait = max(wait, 60)  # Always wait at least 60s on rate limit
                 log.warning(
                     "Rate limited on %s (attempt %d/%d). Waiting %ds...",
                     holding["holding_name"], attempt, MAX_RETRIES, wait,
@@ -530,6 +537,10 @@ def main():
         if label not in results:
             results[label] = []
         results[label].append((holding, response_text))
+
+        # Pace API calls to stay within rate limits
+        if i < len(all_holdings):
+            time.sleep(INTER_CALL_DELAY)
 
     update_count = sum(len(v) for v in results.values())
     log.info("Processing complete. %d holdings with updates, %d skipped.", update_count, skipped)
