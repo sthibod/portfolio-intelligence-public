@@ -1,0 +1,62 @@
+name: Weekly Portfolio Memo
+
+on:
+  schedule:
+    # Every Friday at 3:00 PM Eastern (7:00 PM UTC / 19:00 UTC)
+    # Note: during EDT (Mar-Nov) this fires at 3 PM ET; during EST (Nov-Mar) at 2 PM ET.
+    # Adjust to "0 20 * * 5" if you want 3 PM EST year-round.
+    - cron: "0 19 * * 5"
+  workflow_dispatch:
+    inputs:
+      test_mode:
+        description: "Run in test mode (first 3 holdings only)"
+        required: false
+        default: "false"
+        type: boolean
+      single_holding:
+        description: "Run a single holding by name (leave empty for all)"
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  generate-memo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run memo generator
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+          MEMO_RECIPIENTS: ${{ secrets.MEMO_RECIPIENTS }}
+          MEMO_FROM_EMAIL: ${{ secrets.MEMO_FROM_EMAIL }}
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.test_mode }}" = "true" ]; then
+            ARGS="$ARGS --test"
+          fi
+          if [ -n "${{ github.event.inputs.single_holding }}" ]; then
+            ARGS="$ARGS --holding '${{ github.event.inputs.single_holding }}'"
+          fi
+          python weekly_memo.py $ARGS --output memo_output.md
+
+      - name: Upload memo artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-memo-${{ github.run_number }}
+          path: memo_output.md
+          retention-days: 90

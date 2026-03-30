@@ -1,0 +1,5 @@
+.env
+archive/
+__pycache__/
+*.pyc
+memo_output.md
