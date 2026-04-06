@@ -56,37 +56,44 @@
       "subtype": "gold_miner",
       "status": "active",
       "priority_tier": "high",
+      "last_updated": "2026-04-06",
       "identifiers": {
         "ticker": "EQX",
-        "exchange": "NYSE"
+        "exchanges": ["NYSE American", "TSX"]
       },
       "aliases": [
         "EQX",
+        "EQX.TO",
         "Equinox Gold",
         "Equinox Gold Corp."
       ],
       "description": {
-        "one_line": "Mid-tier gold producer executing ramp-up of two major mines with improved balance sheet."
+        "one_line": "North America-focused gold producer with ~800k oz annual guidance, recently divested Brazil for $1B, and initiated shareholder returns after rapid deleveraging."
       },
       "investment_context": {
-        "thesis_summary": "Equinox transitions from consolidation to operational execution with Greenstone and Valentine reaching nameplate capacity by 2026, driving production growth and capital returns amid strengthened finances.",
-        "why_we_own_it": "Dual mine ramp-ups, deleveraged balance sheet, and dividend inflection offer multi-year production and cash return upside.",
-        "key_debate": "Can management execute simultaneous ramp-ups at Greenstone and Valentine while maintaining cost guidance?",
+        "thesis_summary": "Following the $1B sale of Brazil operations and near-complete deleveraging, Equinox is a focused North American producer with two flagship Canadian mines (Greenstone, Valentine) targeting ~540k oz/yr combined over the next decade, plus organic growth optionality at Valentine Phase 2 and Castle Mountain Phase 2.",
+        "why_we_own_it": "Operational leverage from Greenstone/Valentine at scale, near-zero net debt, inaugural dividend and buyback, plus organic growth pipeline (Valentine Phase 2, Castle Mountain Phase 2) in a strong gold price environment.",
+        "key_debate": "Can management deliver Valentine Phase 2 ($414M capex) and Castle Mountain Phase 2 on schedule while sustaining shareholder returns, and what is the path for Los Filos?",
         "risk_tags": [
           "execution_risk",
-          "dual_ramp_up",
+          "capex_execution",
           "gold_price_sensitivity",
           "latin_america_exposure",
-          "asset_sale_uncertainty"
+          "los_filos_uncertainty"
         ],
         "thesis_keywords": [
           "Greenstone",
           "Valentine",
-          "mine_ramp_up",
+          "valentine_phase_2",
+          "castle_mountain",
+          "los_filos",
           "AISC_guidance",
           "dividend",
           "buyback",
-          "deleveraging",
+          "NCIB",
+          "brazil_divestiture",
+          "north_america_focus",
+          "free_cash_flow",
           "production_growth"
         ]
       },
@@ -113,7 +120,7 @@
           "name": "Darren Hall",
           "title": "CEO & Director",
           "priority": "high",
-          "relevance": "New CEO as of July 2025, formerly CEO of Calibre Mining. Driving shift from high-growth consolidator to operational execution and portfolio optimization. Key figure for strategic direction and potential Latin America asset divestitures.",
+          "relevance": "CEO since July 2025, formerly CEO of Calibre Mining. Completed Brazil divestiture and pivot to North American focus. Key figure for Valentine Phase 2 board approval and strategic direction on Los Filos and Castle Mountain.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -126,7 +133,7 @@
           "name": "Peter Hardie",
           "title": "CFO",
           "priority": "medium",
-          "relevance": "Oversees capital allocation, dividend policy, and buyback execution. Manages balance sheet post-Calibre merger. Initiated inaugural quarterly dividend.",
+          "relevance": "Oversees capital allocation, dividend policy, and NCIB execution. Achieved near-complete deleveraging (~$75M net debt from $1.175B peak). Managing Valentine Phase 2 funding and inaugural quarterly dividend.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -151,7 +158,8 @@
           "relevance": "Founding chairman, large shareholder, and strategic visionary. His involvement or any change in role would signal a major strategic shift.",
           "monitor_for": [
             "departure",
-            "appointment"
+            "appointment",
+            "insider_transaction"
           ]
         }
       ],
@@ -161,7 +169,9 @@
           "EQX",
           "Greenstone Gold Mine",
           "Valentine Gold Mine",
-          "Calibre Mining merger"
+          "Castle Mountain mine",
+          "Los Filos mine",
+          "Valentine expansion"
         ],
         "search_terms_exclude": [
           "equinox_fitness",
@@ -171,7 +181,7 @@
         "disambiguation_terms": [
           "Equinox Gold Corp",
           "EQX ticker",
-          "mid_tier_producer",
+          "gold_producer",
           "Greenstone mine",
           "Valentine mine"
         ],
@@ -181,7 +191,8 @@
           "major_financial_press"
         ],
         "preferred_source_domains": [
-          "sec.gov"
+          "sec.gov",
+          "sedarplus.ca"
         ],
         "blocked_source_domains": [],
         "search_strategy": "public_equity_standard"
@@ -207,41 +218,45 @@
       "subtype": "gold_miner",
       "status": "active",
       "priority_tier": "high",
+      "last_updated": "2026-04-06",
       "identifiers": {
-        "ticker": "IAG",
-        "exchange": "NYSE"
+        "tickers": {"NYSE": "IAG", "TSX": "IMG"}
       },
       "aliases": [
         "IAG",
+        "IMG",
+        "IMG.TO",
         "IAMGOLD",
         "IAMGOLD Corp."
       ],
       "description": {
-        "one_line": "Mid-tier gold producer developing Côté Gold, one of Canada's largest gold mines."
+        "one_line": "North America and West Africa gold producer with ~750k oz guidance for 2026; Côté Gold now at full production with Gosselin expansion study underway."
       },
       "investment_context": {
-        "thesis_summary": "Success hinges on Côté Gold ramp-up to steady-state production and cost targets. Operational execution and free cash flow transition are primary drivers; gold price is secondary.",
-        "why_we_own_it": "Exposure to transformational asset with significant production and cash flow upside upon successful execution.",
-        "key_debate": "Can Côté achieve guided production and AISC targets without further capital raises or balance sheet stress?",
+        "thesis_summary": "Côté Gold has reached nameplate capacity, transforming IAMGOLD into a ~750k oz producer. Story now shifts to Gosselin expansion study (Q4 2026 technical report), rapid deleveraging from ~$650M, and sustaining strong shareholder returns including a $0.50/yr dividend.",
+        "why_we_own_it": "Côté at full production in strong gold price environment, significant free cash flow generation funding rapid debt paydown, meaningful dividend ($0.125/quarter), and organic expansion optionality via Gosselin pit integration.",
+        "key_debate": "Can IAMGOLD deliver the Gosselin expansion on budget while maintaining balance sheet discipline, and how durable is Essakane production given Burkina Faso geopolitical risk?",
         "risk_tags": [
-          "construction_risk",
-          "ramp_up_execution",
+          "gosselin_expansion_execution",
           "capital_intensity",
-          "balance_sheet",
           "gold_price_exposure",
-          "permitting_regulatory",
-          "geopolitical_canada"
+          "burkina_faso_geopolitical",
+          "west_africa_exposure",
+          "permitting_regulatory"
         ],
         "thesis_keywords": [
           "Côté Gold",
-          "ramp-up",
-          "steady-state production",
-          "AISC trajectory",
-          "capital raise",
-          "free cash flow",
-          "production guidance",
-          "mine construction",
-          "gold producer"
+          "gosselin_expansion",
+          "nameplate_capacity",
+          "full_production",
+          "essakane",
+          "westwood",
+          "AISC_trajectory",
+          "debt_repayment",
+          "dividend",
+          "free_cash_flow",
+          "production_guidance",
+          "gold_producer"
         ]
       },
       "monitoring_profile": {
@@ -267,7 +282,7 @@
           "name": "Renaud Adams",
           "title": "President & CEO",
           "priority": "high",
-          "relevance": "Appointed April 2023, formerly CEO of New Gold and Richmont Mines. Leading IAMGOLD through Côté Gold ramp-up, the company's transformational asset. Any departure would be a significant negative signal given operational complexity.",
+          "relevance": "Appointed April 2023, formerly CEO of New Gold and Richmont Mines. Successfully led Côté Gold to full production. Now focused on Gosselin expansion, deleveraging, and capital returns. Any departure would be a significant negative signal.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -280,18 +295,29 @@
           "name": "Maarten Theunissen",
           "title": "CFO",
           "priority": "medium",
-          "relevance": "Appointed permanently in March 2023 after serving as interim. Instrumental in securing Côté construction financing. Manages balance sheet through capital-intensive ramp period.",
+          "relevance": "Appointed permanently in March 2023 after serving as interim. Managing active debt paydown (~$650M target) and inaugural dividend program ($0.125/quarter). Oversees capital allocation for Gosselin expansion funding.",
           "monitor_for": [
             "departure",
             "appointment"
           ]
         },
         {
-          "person_id": "iamgold_maryse_b_langer",
-          "name": "Maryse Bélanger",
+          "person_id": "iamgold_david_smith",
+          "name": "David Smith",
           "title": "Chair of the Board",
           "priority": "medium",
-          "relevance": "Former interim CEO. Provides board-level oversight of strategic direction and management accountability.",
+          "relevance": "Board Chair with extensive finance and executive leadership experience in mining. Provides oversight of strategic direction and management accountability.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "iamgold_bruno_lemelin",
+          "name": "Bruno Lemelin",
+          "title": "COO",
+          "priority": "medium",
+          "relevance": "Oversees operational execution across Côté, Westwood, and Essakane. Critical for sustaining Côté at nameplate capacity and managing Essakane in a challenging geopolitical environment.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -303,7 +329,9 @@
           "IAMGOLD",
           "IAG",
           "Côté Gold",
-          "Côté mine ramp-up"
+          "Gosselin zone",
+          "Essakane mine",
+          "Westwood mine"
         ],
         "search_terms_exclude": [
           "image_gold",
@@ -314,7 +342,7 @@
         "disambiguation_terms": [
           "IAMGOLD Corp",
           "TSX listed",
-          "Côté Gold project",
+          "Côté Gold mine",
           "Canadian gold mining"
         ],
         "preferred_source_types": [
@@ -323,7 +351,8 @@
           "major_financial_press"
         ],
         "preferred_source_domains": [
-          "sec.gov"
+          "sec.gov",
+          "sedarplus.ca"
         ],
         "blocked_source_domains": [],
         "search_strategy": "public_equity_standard"
@@ -349,55 +378,49 @@
       "subtype": "gold_miner_etf",
       "status": "active",
       "priority_tier": "high",
+      "last_updated": "2026-04-06",
       "identifiers": {
         "ticker": "GDX",
-        "exchange": "NYSE"
+        "exchange": "NYSE Arca"
       },
       "aliases": [
         "GDX",
         "VanEck Gold Miners ETF"
       ],
       "description": {
-        "one_line": "Passive ETF tracking senior gold mining producers with broad sector exposure."
+        "one_line": "Largest gold mining ETF (~$36B AUM) tracking the MarketVector Global Gold Miners Index; top holdings include Agnico Eagle, Newmont, and Barrick."
       },
       "investment_context": {
-        "thesis_summary": "Core gold mining sector exposure via diversified index of senior producers. Returns driven by gold prices, producer costs, and M&A consolidation.",
-        "why_we_own_it": "Complements single-name gold miner positions with diversified sector exposure.",
-        "key_debate": "Whether passive index exposure captures enough upside versus concentrated single-name bets.",
+        "thesis_summary": "Core gold mining sector exposure via the MarketVector Global Gold Miners Index. Portfolio of ~53 senior producers and royalty/streaming companies. Returns driven by gold prices, producer margins, and sector consolidation.",
+        "why_we_own_it": "Diversified sector exposure complementing single-name gold miner positions; captures broad sector beta including royalty/streaming names not held individually.",
+        "key_debate": "Whether passive index exposure captures enough upside versus concentrated single-name bets, and whether top-heavy concentration (~60% in top 10) limits diversification benefit.",
         "risk_tags": [
           "commodity_price_volatility",
           "energy_cost_inflation",
           "geopolitical_risk",
           "currency_exposure",
-          "sector_concentration",
-          "index_rebalancing_risk",
-          "fund_flows",
-          "fee_compression"
+          "sector_concentration"
         ],
         "thesis_keywords": [
           "gold_spot_price",
           "mining_sector_costs",
-          "labor_wages",
           "M&A_activity",
-          "index_rebalancing",
           "institutional_flows",
           "senior_producers",
-          "ETF_fees"
+          "royalty_streaming",
+          "index_rebalancing",
+          "fund_flows"
         ]
       },
       "monitoring_profile": {
         "priority_event_types": [
-          "earnings",
           "sec_filing",
-          "insider_transaction",
-          "executive_change",
-          "regulatory_action",
-          "operational_update"
+          "operational_update",
+          "sector_signal"
         ],
         "secondary_event_types": [
-          "m_and_a",
-          "litigation",
-          "sector_signal"
+          "regulatory_action",
+          "m_and_a"
         ],
         "recency_days": 14,
         "memory_days": 30
@@ -407,12 +430,11 @@
           "person_id": "vaneck_gold_miners_etf_jan_van_eck",
           "name": "Jan van Eck",
           "title": "CEO, VanEck",
-          "priority": "high",
+          "priority": "low",
           "relevance": "Firm leadership — relevant only if structural changes to the fund or fee adjustments are announced.",
           "monitor_for": [
             "departure",
             "appointment",
-            "insider_transaction",
             "public_comments"
           ]
         }
@@ -427,7 +449,6 @@
         "search_terms_exclude": [
           "junior_miners",
           "explorers",
-          "streaming_companies",
           "silver_miners",
           "copper_miners"
         ],
@@ -444,14 +465,15 @@
           "major_financial_press"
         ],
         "preferred_source_domains": [
-          "sec.gov"
+          "sec.gov",
+          "vaneck.com"
         ],
         "blocked_source_domains": [],
         "search_strategy": "public_equity_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
-        "enable_person_monitoring": true,
+        "enable_person_monitoring": false,
         "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
@@ -470,6 +492,7 @@
       "subtype": "oncology_biotech",
       "status": "active",
       "priority_tier": "high",
+      "last_updated": "2026-04-06",
       "identifiers": {
         "ticker": "CELC",
         "exchange": "NASDAQ"
@@ -480,31 +503,40 @@
         "Celcuity Inc."
       ],
       "description": {
-        "one_line": "Clinical-stage biotech developing PI3K/mTOR inhibitor gedatolisib for HR+/HER2- breast cancer."
+        "one_line": "Clinical-stage biotech with July 17, 2026 PDUFA for gedatolisib (dual PI3K/mTOR inhibitor) in HR+/HER2-/PIK3CA wild-type advanced breast cancer; mutant cohort data pending."
       },
       "investment_context": {
-        "thesis_summary": "Binary FDA approval play on gedatolisib with July 2026 PDUFA decision. Q2 2026 VIKTORIA-1 PIK3CA cohort data and commercial readiness create near-term catalysts with significant upside if efficacy confirmed.",
-        "why_we_own_it": "High-conviction binary event with clear catalysts, Priority Review pathway, and $441.5M cash runway through 2027.",
-        "key_debate": "Will VIKTORIA-1 achieve statistical significance in PIK3CA mutant cohort and secure FDA approval, or face CRL/advisory committee rejection?",
+        "thesis_summary": "NDA under Priority Review for gedatolisib in HR+/HER2-/PIK3CA wild-type advanced breast cancer with July 17, 2026 PDUFA. Wild-type indication is competitively uncontested. PIK3CA mutant cohort data expected Q1-Q2 2026 could expand addressable market. VIKTORIA-2 (first-line) enrolling.",
+        "why_we_own_it": "Only dual PI3K/mTOR inhibitor in late-stage development; wild-type indication has no approved PI3K-pathway competitor (alpelisib/inavolisib limited to PIK3CA-mutant). Priority Review, Breakthrough Therapy, and Fast Track designations. $441.5M cash funds operations through 2027.",
+        "key_debate": "Will FDA approve gedatolisib on wild-type data alone, and will the pending PIK3CA mutant cohort readout confirm competitive superiority over inavolisib/capivasertib to unlock the full market?",
         "risk_tags": [
           "regulatory_binary",
           "clinical_trial_risk",
           "CRL_risk",
-          "dilution_via_ATM",
+          "convertible_debt_overhang",
           "competitive_landscape",
           "efficacy_safety_concern"
         ],
         "thesis_keywords": [
           "gedatolisib",
           "VIKTORIA-1",
+          "VIKTORIA-2",
           "PI3K/mTOR",
+          "PAM_pathway",
           "HR+ breast cancer",
           "PIK3CA mutation",
+          "wild_type",
           "PDUFA",
           "Priority Review",
+          "Breakthrough_Therapy",
+          "Fast_Track",
           "Real-Time Oncology Review",
           "Phase 3",
-          "commercial launch"
+          "commercial launch",
+          "inavolisib",
+          "alpelisib",
+          "capivasertib",
+          "JCO_publication"
         ]
       },
       "monitoring_profile": {
@@ -543,7 +575,7 @@
           "name": "Vicky Hahne",
           "title": "CFO",
           "priority": "medium",
-          "relevance": "Manages cash runway ($441.5M at year-end 2025, guided to fund through 2027). Any departure or replacement would signal financing risk. Monitor for ATM usage under the $400M S-3ASR shelf filed January 2026.",
+          "relevance": "Manages cash runway ($441.5M at year-end 2025, guided to fund through 2027) against $195.3M convertible debt and $126.5M note payable. Any departure would signal financing risk. Monitor for ATM usage under the $400M S-3ASR shelf filed January 2026.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -570,6 +602,18 @@
             "departure",
             "appointment"
           ]
+        },
+        {
+          "person_id": "celcuity_lance_laing",
+          "name": "Lance Laing",
+          "title": "Chief Science Officer & Co-Founder",
+          "priority": "medium",
+          "relevance": "Co-founder with 20+ years in drug discovery and 19 US patents. Architect of gedatolisib's dual PI3K/mTOR mechanism and CELsignia diagnostic platform. Relevant for pipeline expansion and scientific strategy.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
         }
       ],
       "search_config": {
@@ -581,7 +625,9 @@
           "VIKTORIA-2",
           "PDUFA",
           "PI3K inhibitor",
-          "HR+ HER2- breast cancer"
+          "HR+ HER2- breast cancer",
+          "inavolisib",
+          "capivasertib"
         ],
         "search_terms_exclude": [
           "Celgene",
@@ -602,7 +648,9 @@
           "major_financial_press"
         ],
         "preferred_source_domains": [
-          "sec.gov"
+          "sec.gov",
+          "fda.gov",
+          "clinicaltrials.gov"
         ],
         "blocked_source_domains": [],
         "search_strategy": "public_equity_standard"
@@ -628,16 +676,17 @@
       "subtype": "covered_call_etf",
       "status": "active",
       "priority_tier": "high",
+      "last_updated": "2026-04-06",
       "identifiers": {
         "ticker": "JEPI",
-        "exchange": "NYSE"
+        "exchange": "NYSE Arca"
       },
       "aliases": [
         "JEPI",
         "JPMorgan Equity Premium Income ETF"
       ],
       "description": {
-        "one_line": "S&P 500 covered call ETF generating ~8% yield via equity-linked notes structure."
+        "one_line": "Largest covered call income ETF (~$45B AUM, 0.35% expense ratio) generating ~8% yield via S&P 500 equity-linked notes and active equity selection."
       },
       "investment_context": {
         "thesis_summary": "Provides consistent monthly income through systematic call writing on large-cap equities with capped upside. Suits income-focused investors tolerating ordinary income tax drag and rally underperformance.",
@@ -655,29 +704,26 @@
         "thesis_keywords": [
           "covered_call",
           "distribution_yield",
+          "monthly_distribution",
           "equity_linked_notes",
           "S&P_500",
           "options_strategy",
           "income_ETF",
           "call_writing",
+          "active_management",
+          "volatility_selling",
           "JPM_counterparty",
-          "qualified_dividend_vs_ordinary",
           "fund_flows"
         ]
       },
       "monitoring_profile": {
         "priority_event_types": [
-          "earnings",
           "sec_filing",
-          "insider_transaction",
-          "executive_change",
-          "regulatory_action",
-          "operational_update"
+          "operational_update",
+          "sector_signal"
         ],
         "secondary_event_types": [
-          "m_and_a",
-          "litigation",
-          "sector_signal"
+          "regulatory_action"
         ],
         "recency_days": 14,
         "memory_days": 30
@@ -688,7 +734,7 @@
           "name": "Hamilton Reiner",
           "title": "Portfolio Manager",
           "priority": "high",
-          "relevance": "Lead PM with 39 years experience. Manages the options overlay strategy (ELN-based S&P 500 call writing). His departure would be a material event for the fund's strategy continuity.",
+          "relevance": "Lead PM with 38 years experience, head of U.S. Equity Derivatives at JPMIM since 2012. Manages the options overlay strategy (ELN-based S&P 500 call writing). His departure would be a material event for the fund's strategy continuity.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -699,7 +745,29 @@
           "name": "Raffaele Zingone",
           "title": "Portfolio Manager",
           "priority": "high",
-          "relevance": "Co-PM with 35 years experience. Manages equity sleeve construction alongside Reiner.",
+          "relevance": "Co-PM with 34 years experience, all at J.P. Morgan. Manages equity sleeve construction via Research Enhanced Index (REI) strategies.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "jpmorgan_equity_premium_income_etf_matt_bensen",
+          "name": "Matt Bensen",
+          "title": "Portfolio Manager",
+          "priority": "low",
+          "relevance": "Co-PM with 10 years experience, all at J.P. Morgan. Supports Reiner and Zingone on fund management.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "jpmorgan_equity_premium_income_etf_judy_jansen",
+          "name": "Judy Jansen",
+          "title": "Portfolio Manager",
+          "priority": "low",
+          "relevance": "Co-PM with 10 years experience, all at J.P. Morgan. Supports Reiner and Zingone on fund management.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -714,10 +782,9 @@
           "Hamilton Reiner"
         ],
         "search_terms_exclude": [
-          "JPMorgan equity ETF non-income",
-          "passive_S&P_500_tracker",
-          "growth_focused",
-          "dividend_aristocrat"
+          "JEPQ",
+          "growth_ETF",
+          "passive_index"
         ],
         "disambiguation_terms": [
           "JEPI",
@@ -732,14 +799,15 @@
           "major_financial_press"
         ],
         "preferred_source_domains": [
-          "sec.gov"
+          "sec.gov",
+          "am.jpmorgan.com"
         ],
         "blocked_source_domains": [],
         "search_strategy": "public_equity_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
-        "enable_person_monitoring": true,
+        "enable_person_monitoring": false,
         "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
@@ -758,57 +826,61 @@
       "subtype": "china_internet_etf",
       "status": "active",
       "priority_tier": "high",
+      "last_updated": "2026-04-06",
       "identifiers": {
         "ticker": "KWEB",
-        "exchange": "NYSE"
+        "exchange": "NYSE Arca"
       },
       "aliases": [
         "KWEB",
         "KraneShares CSI China Internet ETF"
       ],
       "description": {
-        "one_line": "ETF tracking Chinese internet and tech companies including Alibaba, Tencent, PDD, and Baidu."
+        "one_line": "China internet ETF (~$9B AUM, 0.70% expense ratio) tracking the CSI Overseas China Internet Index across ~30 holdings; top positions in Tencent, Alibaba, PDD, and Meituan."
       },
       "investment_context": {
-        "thesis_summary": "Bet on China tech sector recovery and re-rating despite regulatory headwinds. Exposure to AI development and domestic consumption growth in China's internet ecosystem.",
+        "thesis_summary": "China tech re-rating driven by DeepSeek AI catalyst and 15th Five-Year Plan (2026-2030) tech self-reliance push. Tariff headwinds easing (reduced from 34% to 10%) with Trump state visit to China scheduled April 2026. HFCAA enforcement risk revived but PCAOB access agreement still in place.",
         "why_we_own_it": "Concentrated macro/thematic exposure to China tech re-rating with diversification across major internet platforms.",
-        "key_debate": "Can Chinese tech stocks sustain growth amid regulatory risk, delisting threats, and US-China tensions?",
+        "key_debate": "Will tariff relief and AI-driven re-rating sustain momentum, or will HFCAA enforcement revival and geopolitical escalation risk reverse gains?",
         "risk_tags": [
           "geopolitical_tension",
           "regulatory_crackdown",
           "delisting_risk",
           "vie_structure",
-          "pcaob_audit",
+          "hfcaa_enforcement",
+          "tariff_exposure",
           "us_sanctions",
           "concentration_risk",
           "china_policy"
         ],
         "thesis_keywords": [
-          "China internet ETF",
-          "PCAOB audit compliance",
-          "VIE structure",
-          "tech delisting",
-          "US executive orders",
-          "Alibaba restructuring",
-          "Tencent gaming approvals",
-          "China tech regulation",
-          "AI development China",
-          "domestic consumption recovery"
+          "DeepSeek",
+          "China_AI",
+          "PCAOB_audit_compliance",
+          "HFCAA",
+          "VIE_structure",
+          "tech_delisting",
+          "tariff_relief",
+          "15th_Five_Year_Plan",
+          "tech_self_reliance",
+          "Hong_Kong_dual_listing",
+          "Alibaba",
+          "Tencent",
+          "PDD",
+          "Meituan",
+          "NetEase",
+          "China_tech_regulation",
+          "domestic_consumption_recovery"
         ]
       },
       "monitoring_profile": {
         "priority_event_types": [
-          "earnings",
           "sec_filing",
-          "insider_transaction",
-          "executive_change",
           "regulatory_action",
-          "operational_update"
+          "sector_signal"
         ],
         "secondary_event_types": [
-          "m_and_a",
-          "litigation",
-          "sector_signal"
+          "operational_update"
         ],
         "recency_days": 14,
         "memory_days": 30
@@ -818,12 +890,11 @@
           "person_id": "kraneshares_csi_china_internet_etf_jonathan_krane",
           "name": "Jonathan Krane",
           "title": "CEO, KraneShares",
-          "priority": "high",
+          "priority": "low",
           "relevance": "Firm leadership — relevant primarily if structural changes to fund, regulatory concerns, or major AUM shifts occur.",
           "monitor_for": [
             "departure",
             "appointment",
-            "insider_transaction",
             "public_comments"
           ]
         }
@@ -834,13 +905,16 @@
           "KraneShares China Internet",
           "China tech ETF",
           "CSI Overseas China Internet",
-          "Chinese ADR"
+          "Chinese ADR",
+          "DeepSeek",
+          "China AI",
+          "HFCAA",
+          "China tariff"
         ],
         "search_terms_exclude": [
-          "KraneShares bond ETF",
-          "emerging market ETF",
-          "broader Asia ETF",
-          "semiconductor ETF"
+          "KALL",
+          "KGRN",
+          "China bond"
         ],
         "disambiguation_terms": [
           "CSI China Internet",
@@ -854,14 +928,15 @@
           "major_financial_press"
         ],
         "preferred_source_domains": [
-          "sec.gov"
+          "sec.gov",
+          "kraneshares.com"
         ],
         "blocked_source_domains": [],
         "search_strategy": "public_equity_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
-        "enable_person_monitoring": true,
+        "enable_person_monitoring": false,
         "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
@@ -880,45 +955,44 @@
       "subtype": "video_game_publisher",
       "status": "active",
       "priority_tier": "high",
+      "last_updated": "2026-04-06",
       "identifiers": {
         "ticker": "TTWO",
-        "exchange": "NYSE"
+        "exchange": "NASDAQ"
       },
       "aliases": [
         "TTWO",
         "Take-Two Interactive Software",
-        "Take-Two Interactive Software,",
         "Take-Two Interactive Software, Inc."
       ],
       "description": {
-        "one_line": "Take-Two Interactive develops and publishes video games including Grand Theft Auto and NBA 2K."
+        "one_line": "Major video game publisher (~$35B market cap) behind Grand Theft Auto, NBA 2K, and Zynga mobile portfolio; GTA VI launching November 19, 2026."
       },
       "investment_context": {
-        "thesis_summary": "GTA VI launch represents a generational revenue catalyst for the highest-grossing entertainment franchise ever. Live services (GTA Online, NBA 2K) provide recurring revenue base with strong upside from console cycle.",
-        "why_we_own_it": "Positioned to capture step-function revenue growth from GTA VI launch with significant earnings inflection ahead.",
-        "key_debate": "Can Take-Two execute a flawless GTA VI launch and sustain momentum, or will delays and competition pressure valuations?",
+        "thesis_summary": "GTA VI confirmed for November 19, 2026 launch (PS5/Xbox Series X|S) after two delays. Pre-launch, Zynga mobile (46% of net bookings) and 2K (39%) drive FY2026 net bookings of $6.65-6.7B (+18% YoY). GTA VI represents a generational revenue catalyst for the highest-grossing entertainment franchise.",
+        "why_we_own_it": "Step-function revenue inflection from GTA VI launch layered on top of a strong recurring revenue base (Zynga mobile + NBA 2K live services). Raised FY2026 guidance signals operational momentum pre-launch.",
+        "key_debate": "After two delays, will GTA VI hit the November 19 date and deliver on massive expectations, or does elevated valuation leave no margin for error?",
         "risk_tags": [
           "execution_risk_major_launch",
           "elevated_valuation",
           "gta_vi_delay_risk",
-          "zynga_integration_execution",
           "live_service_cannibalization",
-          "regulatory_gaming_scrutiny",
-          "console_cycle_dependency"
+          "regulatory_gaming_scrutiny"
         ],
         "thesis_keywords": [
-          "GTA VI launch",
+          "GTA_VI_launch",
+          "November_2026_launch",
           "Rockstar Games",
           "Grand Theft Auto",
           "GTA Online",
-          "NBA 2K live services",
-          "Zynga integration",
-          "mobile gaming",
-          "recurring revenue",
+          "NBA_2K_live_services",
+          "Zynga",
+          "mobile_gaming_growth",
+          "Toon_Blast",
+          "net_bookings_growth",
+          "recurring_revenue",
           "2K Games",
-          "Private Division",
-          "entertainment IP",
-          "console cycle"
+          "entertainment_IP"
         ]
       },
       "monitoring_profile": {
@@ -944,7 +1018,7 @@
           "name": "Strauss Zelnick",
           "title": "Chairman & CEO",
           "priority": "high",
-          "relevance": "Long-tenured CEO since 2011, also manages ZelnickMedia private equity. Strategic visionary behind Take-Two's franchise portfolio. His continued leadership is core to the investment thesis. Any succession planning signals matter.",
+          "relevance": "Chairman since 2007, CEO since 2011, also manages ZelnickMedia private equity. Strategic visionary behind Take-Two's franchise portfolio, overseeing GTA VI launch execution. His continued leadership is core to the investment thesis. Any succession planning signals matter.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -957,7 +1031,7 @@
           "name": "Karl Slatoff",
           "title": "President",
           "priority": "high",
-          "relevance": "Operational leader managing day-to-day business across labels (Rockstar, 2K, Private Division). Key to execution of GTA VI launch and pipeline management.",
+          "relevance": "President since 2013, operational leader managing day-to-day business across labels (Rockstar, 2K, Zynga). Key to execution of GTA VI launch and pipeline management.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -982,7 +1056,10 @@
           "GTA VI",
           "GTA 6",
           "Rockstar Games",
-          "Grand Theft Auto"
+          "Grand Theft Auto",
+          "Zynga",
+          "NBA 2K",
+          "2K Games"
         ],
         "search_terms_exclude": [
           "Two Interactive (dental/medical)",
@@ -1004,7 +1081,8 @@
           "major_financial_press"
         ],
         "preferred_source_domains": [
-          "sec.gov"
+          "sec.gov",
+          "take2games.com"
         ],
         "blocked_source_domains": [],
         "search_strategy": "public_equity_standard"
@@ -1030,38 +1108,46 @@
       "subtype": "automotive_oem",
       "status": "active",
       "priority_tier": "high",
+      "last_updated": "2026-04-06",
       "identifiers": {
-        "ticker": "TM",
-        "exchange": "NYSE"
+        "tickers": {"NYSE": "TM", "TSE": "7203"}
       },
       "aliases": [
         "TM",
+        "7203.T",
+        "Toyota",
         "Toyota Motor",
         "Toyota Motor Corp."
       ],
       "description": {
-        "one_line": "World's largest automaker by sales with diversified powertrain strategy across hybrid and EV."
+        "one_line": "World's largest automaker by sales; 51%+ US hybrid market share, $912M US plant investment, incoming CEO Kenta Kon (April 2026) pivoting toward financial discipline."
       },
       "investment_context": {
-        "thesis_summary": "Toyota's multi-pathway powertrain approach has outperformed pure-EV competitors. Rising profits, new CEO bringing capital discipline, and US hybrid production expansion position it well amid tariff uncertainty.",
-        "why_we_own_it": "Proven powertrain strategy, strong profit growth, and incoming operational rigor under new CEO.",
-        "key_debate": "Can Toyota maintain market share against Chinese EV competitors while navigating US tariff policy shifts?",
+        "thesis_summary": "Kenta Kon assumes CEO April 1, 2026, signaling pivot to financial discipline. Toyota raised FY2026 operating profit forecast to ¥3.8T and investing $912M in US hybrid production. Hybrid-first strategy validated with 51%+ US market share, while EV target scaled back from 1.5M to 1M units. Tariff headwind estimated at ¥1.45T, mitigated by North American production shift.",
+        "why_we_own_it": "Dominant hybrid franchise, rising profits under financial discipline pivot, 5.09% shareholder yield (2.73% dividend + 2.36% buyback), and tariff mitigation via $10B US investment plan through 2030.",
+        "key_debate": "Can Kon deliver on profitability targets while absorbing ¥1.45T in tariff costs and keeping pace with Chinese EV competitors and the software-defined vehicle transition?",
         "risk_tags": [
           "tariff_exposure",
           "china_competition",
           "ev_transition_timing",
-          "ceo_transition",
-          "market_share_erosion"
+          "new_ceo_execution",
+          "market_share_erosion",
+          "ev_target_reduction"
         ],
         "thesis_keywords": [
           "hybrid_strategy",
           "powertrain_diversity",
           "BYD_competition",
           "US_tariffs",
-          "CEO_transition",
+          "tariff_mitigation",
+          "$912M_US_investment",
           "capital_returns",
-          "Kon_leadership",
-          "Toyoda_succession",
+          "shareholder_yield",
+          "software_defined_vehicle",
+          "RAV4_hybrid",
+          "Camry_hybrid",
+          "Daisuke_Toyoda",
+          "JAMA",
           "Southeast_Asia"
         ]
       },
@@ -1086,9 +1172,9 @@
         {
           "person_id": "toyota_motor_kenta_kon",
           "name": "Kenta Kon",
-          "title": "President & CEO (effective April 1, 2026)",
+          "title": "President & CEO",
           "priority": "high",
-          "relevance": "Incoming CEO, formerly CFO and COO. Close ally and former secretary of Akio Toyoda. First non-engineer CEO since 2009. Appointment signals shift toward financial discipline and operational efficiency. His strategic priorities will define Toyota's direction on EV vs. hybrid mix, capital allocation, and cost management.",
+          "relevance": "CEO as of April 1, 2026, formerly CFO and COO. Close ally and former secretary of Akio Toyoda. First non-engineer CEO since 2009. Appointment signals shift toward financial discipline and operational efficiency. His strategic priorities will define Toyota's direction on EV vs. hybrid mix, capital allocation, and cost management.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -1099,9 +1185,9 @@
         {
           "person_id": "toyota_motor_koji_sato",
           "name": "Koji Sato",
-          "title": "Vice Chairman & Chief Industry Officer (effective April 1, 2026)",
+          "title": "Vice Chairman & Chief Industry Officer",
           "priority": "high",
-          "relevance": "Outgoing CEO after 3 years, moving to newly created role focused on broader industry engagement (also chairman of JAMA). Delivered 111% total shareholder return during tenure. His continued involvement in a senior role provides continuity.",
+          "relevance": "Former CEO (3-year tenure), transitioned to newly created role April 1, 2026 focused on broader industry engagement (also chairman of JAMA). Delivered 111% total shareholder return during CEO tenure. His continued involvement in a senior role provides continuity.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -1121,9 +1207,9 @@
         {
           "person_id": "toyota_motor_yoichi_miyazaki",
           "name": "Yoichi Miyazaki",
-          "title": "CFO (succeeding Kon)",
+          "title": "CFO",
           "priority": "medium",
-          "relevance": "Former EVP, assuming CFO role as Kon moves to CEO. Monitor for continuity of financial discipline and capital return policies.",
+          "relevance": "Former EVP, assumed CFO role as Kon moved to CEO. Monitor for continuity of financial discipline and capital return policies.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -1138,7 +1224,9 @@
           "Toyota EV strategy",
           "Toyota tariff",
           "Toyota hybrid",
-          "BYD competition"
+          "BYD competition",
+          "Toyota US investment",
+          "Toyota hybrid production"
         ],
         "search_terms_exclude": [
           "Toyota_Financial_Services",
@@ -1158,7 +1246,8 @@
           "major_financial_press"
         ],
         "preferred_source_domains": [
-          "sec.gov"
+          "sec.gov",
+          "global.toyota"
         ],
         "blocked_source_domains": [],
         "search_strategy": "public_equity_standard"
@@ -1184,6 +1273,7 @@
       "subtype": "defense_space_tech",
       "status": "active",
       "priority_tier": "high",
+      "last_updated": "2026-04-06",
       "identifiers": {
         "ticker": "VOYG",
         "exchange": "NYSE"
@@ -1191,35 +1281,47 @@
       "aliases": [
         "VOYG",
         "Voyager Technologies",
-        "Voyager Technologies,",
         "Voyager Technologies, Inc."
       ],
       "description": {
-        "one_line": "Defense and space technology company with three operating segments: defense, space solutions, and space stations."
+        "one_line": "Defense and space technology company ($265M record backlog); Defense & National Security segment growing 59% YoY, building Starlab commercial space station with Airbus/NASA."
       },
       "investment_context": {
-        "thesis_summary": "Growth-stage defense/space tech with significant upside if pipeline converts to revenue at scale. Key risks: dilution from convertibles, governance concentration, and execution risk in competitive markets.",
-        "why_we_own_it": "Exposure to defense spending and commercial space growth with potential for major contract wins and Starlab milestones.",
-        "key_debate": "Can post-IPO execution deliver revenue growth faster than cash burn and dilution erode shareholder value?",
+        "thesis_summary": "Post-IPO defense/space company with record $265.6M backlog and raised 2026 revenue guidance to $225-255M (+35-53% YoY). Defense segment (59% growth) drives near-term revenue; Starlab (CDR complete, 31 NASA milestones achieved) and ~$1.6B Golden Dome opportunity provide long-term optionality. Five acquisitions in 2025 including ExoTerra and Estes Energetics deepen propulsion/energetics vertical integration. Key pending catalyst: NASA CLD Phase 2 award (~$1.5B across providers) expected 2026.",
+        "why_we_own_it": "Exposure to defense spending acceleration and commercial space via Starlab, with $704.7M liquidity funding growth. Golden Dome missile defense pipeline (~$1.6B potential), NASA CLD Phase 2 contract, and Starlab ISS-successor position offer asymmetric upside.",
+        "key_debate": "Can Voyager convert record backlog and Golden Dome pipeline into profitable revenue growth, or will -$108.5M operating losses, $435M convertible notes dilution, and M&A integration complexity erode shareholder value?",
         "risk_tags": [
           "dilution_convertible_notes",
           "governance_concentration",
           "cash_burn",
           "execution_risk",
           "emerging_growth_company_disclosure",
-          "S8_dilution",
-          "contract_dependency"
+          "m_and_a_integration",
+          "contract_dependency",
+          "profitability_timeline"
         ],
         "thesis_keywords": [
-          "Voyager Technologies",
-          "Starlab Space Stations",
-          "defense contract wins",
-          "convertible note conversion",
-          "S-8 registration",
-          "Class B super-voting",
-          "space technology IPO",
-          "revenue pipeline",
-          "headcount growth"
+          "Starlab_space_station",
+          "NASA_CLD_Phase_2",
+          "Golden_Dome",
+          "missile_defense",
+          "defense_national_security",
+          "ExoTerra",
+          "Estes_Energetics",
+          "propulsion_energetics",
+          "DARPA_Blackjack",
+          "SDA_Transport_Layer",
+          "AFRL_ISR_contract",
+          "NASA_ELVIS_3",
+          "NASA_HUNCH",
+          "convertible_notes_$435M",
+          "Class_B_super_voting",
+          "record_backlog",
+          "revenue_guidance",
+          "NASA_milestones",
+          "commercial_LEO",
+          "Airbus_partnership",
+          "Palantir_partnership"
         ]
       },
       "monitoring_profile": {
@@ -1256,9 +1358,9 @@
         {
           "person_id": "voyager_technologies_matthew_kuta",
           "name": "Matthew Kuta",
-          "title": "Co-Founder",
+          "title": "Co-Founder & President",
           "priority": "high",
-          "relevance": "Co-founding partner alongside Taylor. Involved in early-stage strategy and acquisitions.",
+          "relevance": "Co-founding partner alongside Taylor and President. Former private equity investor and distinguished F-15E fighter pilot (U.S. Air Force). Defense credibility and operational leadership across acquisitions and contract execution.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -1281,7 +1383,7 @@
           "person_id": "voyager_technologies_lance_weber",
           "name": "Lance Weber",
           "title": "Chief Accounting Officer",
-          "priority": "medium",
+          "priority": "low",
           "relevance": "Principal accounting officer per SEC filings. Relevant for financial reporting integrity during early public company phase.",
           "monitor_for": [
             "departure",
@@ -1309,7 +1411,19 @@
           "Starlab Space Station",
           "Voyager SEC filing",
           "VOYG convertible",
-          "Voyager defense contracts"
+          "Voyager defense contracts",
+          "Golden Dome",
+          "Golden Dome contract",
+          "Golden Dome missile defense",
+          "Starlab CDR",
+          "ExoTerra",
+          "Estes Energetics",
+          "NASA CLD Phase 2",
+          "NASA CLD award",
+          "commercial LEO destination NASA",
+          "SDA Transport Layer",
+          "SDA Tranche",
+          "DARPA Blackjack"
         ],
         "search_terms_exclude": [
           "Voyager space probe",
@@ -1328,7 +1442,8 @@
           "major_financial_press"
         ],
         "preferred_source_domains": [
-          "sec.gov"
+          "sec.gov",
+          "voyagertechnologies.com"
         ],
         "blocked_source_domains": [],
         "search_strategy": "public_equity_standard"
@@ -1342,8 +1457,11 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
-        "known_false_positive_patterns": []
+        "analyst_notes": "PROGRAM-LEVEL MONITORING: The following government/agency programs should be monitored independently of Voyager mentions, as competitor awards, funding decisions, and program restructuring all impact the thesis: (1) NASA CLD Phase 2 — commercial LEO destination contract (~$1.5B total, award expected 2026), (2) Golden Dome — missile defense system-of-systems (~$1.6B pipeline for Voyager), (3) SDA Transport Layer — satellite constellation propulsion contracts, (4) DARPA Blackjack — LEO satellite demonstration program. News about these programs that does not mention Voyager is still high-signal.",
+        "known_false_positive_patterns": [
+          "Voyager space probe (NASA deep space mission)",
+          "Voyager Digital (bankrupt cryptocurrency firm)"
+        ]
       }
     },
     {
