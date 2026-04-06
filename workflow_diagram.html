@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Portfolio Intelligence Memo - System Workflow</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f8f9fb;
+    color: #1a1a2e;
+    padding: 40px 20px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a3a5c;
+    margin-bottom: 8px;
+  }
+  .header p {
+    font-size: 15px;
+    color: #6b7280;
+  }
+
+  /* Flow layout */
+  .flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+  }
+
+  /* Arrow connector */
+  .arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 0;
+  }
+  .arrow .line {
+    width: 2px;
+    height: 28px;
+    background: #94a3b8;
+  }
+  .arrow .head {
+    width: 0; height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 9px solid #94a3b8;
+  }
+  .arrow .label {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 2px;
+    font-style: italic;
+  }
+
+  /* Step card */
+  .step {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px 32px;
+    width: 100%;
+    max-width: 780px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    position: relative;
+  }
+  .step .step-number {
+    position: absolute;
+    top: -13px;
+    left: 28px;
+    background: #1a3a5c;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .step h3 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a3a5c;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .step h3 .icon {
+    font-size: 20px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .step .details {
+    font-size: 13.5px;
+    color: #4b5563;
+    line-height: 1.65;
+    margin-left: 42px;
+  }
+  .step .details ul {
+    list-style: none;
+    padding: 0;
+  }
+  .step .details ul li {
+    padding: 3px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .step .details ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #94a3b8;
+  }
+  .step .tech {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569;
+    white-space: nowrap;
+  }
+
+  /* Split outputs */
+  .split-row {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+    max-width: 780px;
+  }
+  .split-row .step {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Color accents per phase */
+  .phase-input .step-number { background: #2563eb; }
+  .phase-input h3 .icon { background: #eff6ff; color: #2563eb; }
+
+  .phase-memory .step-number { background: #7c3aed; }
+  .phase-memory h3 .icon { background: #f5f3ff; color: #7c3aed; }
+
+  .phase-research .step-number { background: #059669; }
+  .phase-research h3 .icon { background: #ecfdf5; color: #059669; }
+
+  .phase-output .step-number { background: #d97706; }
+  .phase-output h3 .icon { background: #fffbeb; color: #d97706; }
+
+  .phase-deliver .step-number { background: #dc2626; }
+  .phase-deliver h3 .icon { background: #fef2f2; color: #dc2626; }
+
+  /* Loop indicator */
+  .loop-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0fdf4;
+    border: 1px dashed #86efac;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #15803d;
+    font-weight: 600;
+    margin: 4px 0;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 12px;
+    color: #9ca3af;
+  }
+
+  /* Memory loop arrow */
+  .memory-loop {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -8px;
+    margin-bottom: -8px;
+  }
+  .memory-loop .loop-line {
+    width: 60px;
+    height: 80px;
+    border: 2px dashed #7c3aed;
+    border-left: none;
+    border-radius: 0 12px 12px 0;
+    margin-right: 20px;
+    position: relative;
+  }
+  .memory-loop .loop-label {
+    position: absolute;
+    right: 90px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: #7c3aed;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>Weekly Portfolio Intelligence Memo</h1>
+    <p>Automated workflow &mdash; from portfolio data to delivered intelligence</p>
+  </div>
+
+  <div class="flow">
+
+    <!-- Step 1: Input -->
+    <div class="step phase-input">
+      <div class="step-number">STEP 1</div>
+      <h3><span class="icon">&#128218;</span> Load Portfolio Holdings</h3>
+      <div class="details">
+        <ul>
+          <li>Read <span class="tech">portfolio_combined.json</span> &mdash; 57 holdings across 6 categories</li>
+          <li>Each holding includes: name, ticker, key persons, investment thesis, search terms</li>
+          <li>Holdings are ordered by category: Public Equities, Evergreen Funds, Drawdown Funds, Direct Investments, Special Situations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div></div>
+
+    <!-- Step 2: Memory -->
+    <div class="step phase-memory">
+      <div class="step-number">STEP 2</div>
+      <h3><span class="icon">&#129504;</span> Load Memory (Week-over-Week Dedup)</h3>
+      <div class="details">
+        <ul>
+          <li>Read <span class="tech">memo_memory.json</span> &mdash; previously reported items per holding</li>
+          <li>Auto-expire entries older than 30 days so stale items don't suppress recurring news</li>
+          <li>Prior items are injected into each holding's research prompt: <em>"do not repeat unless there is a material update"</em></li>
+          <li>First run has no memory &mdash; full coverage. Subsequent runs focus on <strong>new developments only</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div></div>
+
+    <!-- Step 3: Research -->
+    <div class="step phase-research">
+      <div class="step-number">STEP 3</div>
+      <h3><span class="icon">&#128270;</span> AI-Powered Research (per holding)</h3>
+      <div class="details">
+        <ul>
+          <li>For each holding, call <span class="tech">Claude API</span> with <span class="tech">Web Search</span> enabled</li>
+          <li>System prompt: senior investment analyst persona &mdash; only report thesis-relevant, material developments</li>
+          <li>Searches for: SEC filings, earnings, M&A, key person activity, regulatory actions, insider transactions</li>
+          <li>Holdings with no material developments are automatically filtered out</li>
+          <li>Rate-limited: 5s delay between calls, exponential backoff on 429s</li>
+        </ul>
+        <div class="loop-badge">
+          &#128260; Loops through all 57 holdings sequentially (~20 min total runtime)
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div></div>
+
+    <!-- Step 4: Compile (split) -->
+    <div class="split-row">
+      <div class="step phase-output">
+        <div class="step-number">STEP 4a</div>
+        <h3><span class="icon">&#128203;</span> Executive Summary</h3>
+        <div class="details">
+          <ul>
+            <li><strong>Audience:</strong> Principal</li>
+            <li>Concise bullet points only</li>
+            <li>Key developments per holding</li>
+            <li>No action items or key person details</li>
+          </ul>
+        </div>
+      </div>
+      <div class="step phase-output">
+        <div class="step-number">STEP 4b</div>
+        <h3><span class="icon">&#128209;</span> Investment Team Memo</h3>
+        <div class="details">
+          <ul>
+            <li><strong>Audience:</strong> Investment team</li>
+            <li>Full analysis per holding</li>
+            <li>Key person updates</li>
+            <li>Consolidated action items</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div></div>
+
+    <!-- Step 5: Memory update -->
+    <div class="step phase-memory">
+      <div class="step-number">STEP 5</div>
+      <h3><span class="icon">&#128190;</span> Update Memory</h3>
+      <div class="details">
+        <ul>
+          <li>Call <span class="tech">Claude API</span> to summarize each holding's reported items into short one-liners</li>
+          <li>Merge new items with existing memory &mdash; no duplicates</li>
+          <li>Save updated <span class="tech">memo_memory.json</span> for next week's run</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div></div>
+
+    <!-- Step 6: Deliver -->
+    <div class="step phase-deliver">
+      <div class="step-number">STEP 6</div>
+      <h3><span class="icon">&#128232;</span> Deliver &amp; Archive</h3>
+      <div class="details">
+        <ul>
+          <li>Convert both memos to HTML via built-in markdown renderer</li>
+          <li>Send two emails via <span class="tech">SendGrid API</span> to all recipients</li>
+          <li>Archive both memos locally as timestamped Markdown files</li>
+          <li>Automated via <span class="tech">GitHub Actions</span> &mdash; runs every Friday at 3:00 PM ET</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tech stack bar -->
+  <div style="margin-top: 48px; text-align: center;">
+    <div style="display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Python</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Claude API (Sonnet)</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Web Search Tool</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">SendGrid</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">GitHub Actions</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Built for Muir Station Capital &mdash; Family Office Portfolio Intelligence</p>
+  </div>
+
+</div>
+</body>
+</html>
