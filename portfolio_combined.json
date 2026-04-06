@@ -2249,20 +2249,20 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Quantedge Capital Pte Ltd",
+        "domicile": "Singapore"
       },
       "aliases": [
         "Quantedge Global Fund",
         "Quantedge Global Fund (US)"
       ],
       "description": {
-        "one_line": "Singapore-based systematic quantitative global macro fund with $4B+ AUM targeting 25% annualized volatility."
+        "one_line": "Singapore-based systematic quantitative global macro fund with ~$6B AUM targeting 25% annualized volatility; ~19% net annualized returns since 2006 inception across 300 markets."
       },
       "investment_context": {
-        "thesis_summary": "Diversified systematic quantitative strategy across 200+ global instruments (bonds, equities, commodities, currencies, ILS) delivering ~19-20% net annualized returns since 2006 with manageable but material periodic drawdowns.",
-        "why_we_own_it": "Uncorrelated return driver with strong employee alignment and deterministic quantitative models generating consistent alpha.",
-        "key_debate": "Can systematic model withstand regime shifts and regulatory changes while managing inherent 10-40% drawdown cycles?",
+        "thesis_summary": "Diversified systematic quantitative strategy across ~300 global markets (bonds, equities, commodities, currencies, ILS) delivering ~19% net annualized returns since 2006 with 25% target volatility. Returned 31% in 2024 and +10% in January 2026 alone. Now in 20th year managing ~$6B.",
+        "why_we_own_it": "Uncorrelated return driver with strong employee alignment, deterministic quantitative models, and daily dynamic rebalancing generating consistent alpha across major macro asset classes.",
+        "key_debate": "Can systematic model withstand regime shifts while managing inherent drawdown cycles (45% max in 2008)? AUM growth from $3M to $6B — capacity constraints vs. 300-market breadth.",
         "risk_tags": [
           "drawdown_risk",
           "systematic_model_risk",
@@ -2270,7 +2270,9 @@
           "concentration_single_strategy",
           "macro_sensitivity",
           "ILS_exposure_risk",
-          "volatility_25_percent"
+          "volatility_25_percent",
+          "capacity_risk",
+          "aum_growth_pressure"
         ],
         "thesis_keywords": [
           "systematic_quantitative",
@@ -2281,7 +2283,9 @@
           "insurance_linked_securities",
           "Singapore",
           "single_strategy_firm",
-          "regulatory_monitoring"
+          "regulatory_monitoring",
+          "daily_rebalancing",
+          "300_markets"
         ]
       },
       "monitoring_profile": {
@@ -2303,9 +2307,9 @@
         {
           "person_id": "quantedge_global_fund_leow_kah_shin",
           "name": "Leow Kah Shin",
-          "title": "Co-Founder",
+          "title": "Co-Founder & Co-Head of Research",
           "priority": "high",
-          "relevance": "Co-founded Quantedge Capital in 2006. Key architect of the firm's systematic quantitative strategy.",
+          "relevance": "Co-founded Quantedge Capital in 2006. Former reinsurance pricing actuary. Co-heads research and oversees strategic direction.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2316,9 +2320,9 @@
         {
           "person_id": "quantedge_global_fund_chua_choong_tze",
           "name": "Chua Choong Tze",
-          "title": "Co-Founder",
+          "title": "Co-Founder & Co-Head of Research",
           "priority": "high",
-          "relevance": "Co-founded Quantedge Capital in 2006 alongside Leow.",
+          "relevance": "Co-founded Quantedge Capital in 2006. Holds PhD in Statistics from Wharton (UPenn). Former professor of finance at Singapore Management University.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2329,9 +2333,9 @@
         {
           "person_id": "quantedge_global_fund_suhaimi_zainul_abidin",
           "name": "Suhaimi Zainul-Abidin",
-          "title": "Senior Leadership",
-          "priority": "medium",
-          "relevance": "Joined Quantedge in 2013 after being an investor in the fund. Former banking and finance partner at Allen & Gledhill. Represents firm leadership and investor communications.",
+          "title": "Chief Executive Officer",
+          "priority": "high",
+          "relevance": "Joined Quantedge in 2013 as Director & General Counsel; became CEO in 2018. Former banking & finance partner at Allen & Gledhill LLP. Board member of multiple Singapore statutory boards. Leads firm operations and investor relations.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -2340,9 +2344,9 @@
         {
           "person_id": "quantedge_global_fund_leonardo_jong",
           "name": "Leonardo Jong",
-          "title": "Portfolio Manager",
+          "title": "Portfolio Manager / Quantitative Research",
           "priority": "high",
-          "relevance": "Oversees portfolio construction and risk management. Active in public commentary on Quantedge's investment approach and risk targeting.",
+          "relevance": "Oversees portfolio construction and risk management. BSc Economics from LSE. Former Fixed Income Analyst at Credit Suisse. Active in public commentary on Quantedge's investment approach.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2355,7 +2359,9 @@
           "Quantedge Capital",
           "Quantedge Global Fund",
           "Quantedge systematic macro",
-          "Singapore hedge fund Quantedge"
+          "Singapore hedge fund Quantedge",
+          "Quantedge $6 billion",
+          "Quantedge performance 2025 2026"
         ],
         "search_terms_exclude": [
           "AI-driven",
@@ -2368,8 +2374,8 @@
           "Quantedge",
           "Singapore-based",
           "flagship_strategy",
-          "$4B_AUM",
-          "120_employees",
+          "$6B_AUM",
+          "100+_employees",
           "deterministic_models"
         ],
         "preferred_source_types": [
@@ -2377,14 +2383,20 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "hedgeweek.com",
+          "theedgesingapore.com",
+          "bloomberg.com",
+          "eurekahedge.com",
+          "artemis.bm"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "evergreen_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -2394,10 +2406,11 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "",
+        "gp": "Quantedge Capital Pte Ltd",
         "fund_structure": "evergreen",
         "strategy": "systematic_macro_fund"
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "verdad_deephaven_fund",
@@ -2408,8 +2421,8 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Verdad Advisers LP",
+        "domicile": "United States"
       },
       "aliases": [
         "Verdad Deephaven Fund",
@@ -2417,12 +2430,12 @@
         "Verdad Deephaven Fund, L.P."
       ],
       "description": {
-        "one_line": "Verdad's global multi-strategy long/short hedge fund maximizing returns through quantitative research and contrarian positioning."
+        "one_line": "Boston-based quantitative multi-strategy long/short hedge fund (~$87M AUM); part of Verdad Advisers' ~$1B platform emphasizing leveraged small-cap value, business cycle contrarianism, and quantitative research."
       },
       "investment_context": {
-        "thesis_summary": "Rigorous quantitative approach to public market leverage, Japanese governance reform, and business cycle contrarianism generates superior risk-adjusted returns while avoiding illiquid alternative fees.",
-        "why_we_own_it": "Access to Verdad's differentiated multi-strategy expertise and contrarian public market positioning with proven risk management.",
-        "key_debate": "Whether quantitative public market strategies can consistently replicate private equity returns without illiquidity drag.",
+        "thesis_summary": "Rigorous quantitative approach to public market leverage and business cycle contrarianism generates superior risk-adjusted returns while avoiding illiquid alternative fees. Part of Verdad's ~$1B platform that hit AUM milestone in 2024. Research-driven 'think tank that manages money' culture with prolific weekly output.",
+        "why_we_own_it": "Access to Verdad's differentiated multi-strategy expertise and contrarian public market positioning with proven risk management. Strong intellectual framework via prolific weekly research output and academic advisory network.",
+        "key_debate": "Whether quantitative public market strategies can consistently replicate private equity returns without illiquidity drag. Deephaven AUM (~$87M) modest relative to firm-wide ~$1B — monitoring for resource allocation across expanding fund lineup.",
         "risk_tags": [
           "hedge_fund_concentration",
           "strategy_concentration",
@@ -2430,19 +2443,20 @@
           "market_timing_risk",
           "leverage_risk",
           "japan_exposure",
-          "liquidity_constraint"
+          "liquidity_constraint",
+          "firm_resource_dilution"
         ],
         "thesis_keywords": [
           "Rasmussen research",
           "Deephaven performance",
           "AUM trends",
           "leverage small value",
-          "Japanese governance",
           "multi-strategy positioning",
           "drawdown minimization",
           "business cycle contrarian",
           "Verdad firm expansion",
-          "Japan small-cap fund"
+          "$1B_firm_AUM",
+          "The_Humble_Investor"
         ]
       },
       "monitoring_profile": {
@@ -2477,9 +2491,9 @@
         {
           "person_id": "verdad_deephaven_fund_chris_satterthwaite",
           "name": "Chris Satterthwaite",
-          "title": "Senior Analyst",
+          "title": "Senior Analyst, CFA",
           "priority": "medium",
-          "relevance": "Senior analyst on the Deephaven multi-asset, multi-strategy fund. Day-to-day research and portfolio support under Rasmussen's oversight.",
+          "relevance": "Senior analyst on the Deephaven multi-asset, multi-strategy fund. CFA charterholder. Stanford GSB graduate. Day-to-day research and portfolio support under Rasmussen's oversight.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -2501,7 +2515,7 @@
           "name": "Nick Schmitz",
           "title": "Partner, Japan Portfolio Manager",
           "priority": "high",
-          "relevance": "Manages Verdad's Japan equity exposure, which is a significant component (~$200M+ in Japanese stocks across the firm). Japan small-cap corporate governance reform is a key thematic.",
+          "relevance": "Manages Verdad's Japan equity exposure (~$215M across the firm). Fluent in Japanese. Met Rasmussen at business school. Relevant as senior partner even though Deephaven is not his primary vehicle.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -2514,12 +2528,11 @@
           "Dan Rasmussen Verdad",
           "Verdad Deephaven Fund",
           "Verdad weekly research",
-          "Verdad Japan equities"
+          "Verdad $1 billion AUM"
         ],
         "search_terms_exclude": [
           "Deephaven Shipping",
           "Deephaven Marine",
-          "other Verdad funds",
           "liquid alternatives ETF"
         ],
         "disambiguation_terms": [
@@ -2527,21 +2540,29 @@
           "Verdad Deephaven LP",
           "Rasmussen quantitative",
           "Verdad firm-wide",
-          "Deephaven $92-132M AUM"
+          "Deephaven ~$87M AUM",
+          "Verdad firm $1B AUM",
+          "Boston headquarters"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "hedgeweek.com",
+          "bloomberg.com",
+          "institutionalinvestor.com",
+          "morningstar.com",
+          "verdadcap.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "evergreen_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -2551,10 +2572,11 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "",
+        "gp": "Verdad Advisers LP",
         "fund_structure": "evergreen",
         "strategy": "multi_strategy_hedge_fund"
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "backed_encore_1_lp",
@@ -2565,18 +2587,18 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Backed VC (Backed LLP)",
+        "domicile": "United Kingdom"
       },
       "aliases": [
         "Backed Encore 1 LP"
       ],
       "description": {
-        "one_line": "LP commitment in Backed VC Fund III, London-based seed-stage venture fund investing in European deep tech."
+        "one_line": "LP commitment in Backed Encore 1 (Fund III), London-based follow-on fund to Fund I. Backed invests at seed stage in European frontier tech across deep tech, biotech, fintech, and advanced manufacturing. Team of 17 with 4 partners; 90+ investments, 3 portfolio unicorns."
       },
       "investment_context": {
-        "thesis_summary": "Exposure to early-stage European deep tech, biotech, fintech, and SaaS through established seed VC with strong track record. Diversified access to 100+ portfolio companies across Backed's focus verticals.",
-        "why_we_own_it": "Direct LP stake in proven European seed-stage VC manager with global ambitions and recent €86M fund close.",
+        "thesis_summary": "Exposure to early-stage European frontier tech through Backed's follow-on vehicle for Fund I. Backed has raised €240M+ across 3 funds, made 90+ investments including 3 unicorns (e.g. Thought Machine at $1B+ valuation). Fund III capped at €86M (Nov 2025 close). Focus on seed-stage deep tech, biotech, fintech, and advanced manufacturing.",
+        "why_we_own_it": "Direct LP stake in proven European seed-stage VC with strong portfolio (3 unicorns, 9 exits). Follow-on vehicle captures value from Fund I's best performers.",
         "key_debate": "Portfolio company follow-on funding success and Backed's ability to generate strong returns from seed-stage deep tech investments.",
         "risk_tags": [
           "early_stage_concentration",
@@ -2584,7 +2606,8 @@
           "market_timing",
           "follow_on_dilution",
           "illiquidity",
-          "gp_dependency"
+          "gp_dependency",
+          "fund_I_follow_on_concentration"
         ],
         "thesis_keywords": [
           "seed_stage",
@@ -2596,7 +2619,11 @@
           "european_founders",
           "portfolio_milestones",
           "follow_on_rounds",
-          "fund_distributions"
+          "fund_distributions",
+          "fund_I_follow_on",
+          "Thought_Machine",
+          "3_unicorns",
+          "€240M_raised"
         ]
       },
       "monitoring_profile": {
@@ -2619,9 +2646,22 @@
         {
           "person_id": "backed_encore_1_lp_alexander_brunicki",
           "name": "Alexander Brunicki",
-          "title": "Founder & General Partner",
+          "title": "Co-Founder & Partner",
           "priority": "high",
-          "relevance": "Founded Backed VC in 2015. Drives fund strategy and seed-stage investment decisions across European deep tech and enterprise software.",
+          "relevance": "Co-founded Backed VC in 2015. Previously consultant at McKinsey. Oxford BA in PPE. Focuses on founders building at the intersection of hardware, software, and ML within manufacturing and healthcare.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "backed_encore_1_lp_andre_de_haes",
+          "name": "Andre de Haes",
+          "title": "Co-Founder & Managing Partner",
+          "priority": "high",
+          "relevance": "Co-founded Backed VC in 2015. Previously at Goldman Sachs (investment banking) and Andreessen Horowitz (VC). Board director on 17 portfolio companies including Thought Machine ($1B+). Has raised €240M+ across 3 funds. Focuses on fintech, biotech, blockchain, and advanced manufacturing.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2635,7 +2675,9 @@
           "Backed VC",
           "Backed VC portfolio",
           "Backed VC fund",
-          "European seed venture"
+          "European seed venture",
+          "Backed Encore fund",
+          "Backed VC unicorn"
         ],
         "search_terms_exclude": [
           "Backed (general)",
@@ -2655,14 +2697,20 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "techcrunch.com",
+          "sifted.eu",
+          "pitchbook.com",
+          "crunchbase.com",
+          "backed.vc"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -2675,7 +2723,8 @@
         "gp": "Backed VC",
         "fund_structure": "drawdown",
         "strategy": "venture_fund"
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "backed_2_lp",
@@ -2686,18 +2735,18 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Backed VC (Backed LLP)",
+        "domicile": "United Kingdom"
       },
       "aliases": [
         "Backed 2 LP"
       ],
       "description": {
-        "one_line": "Second LP commitment in Backed VC Fund II, early-stage European tech venture fund."
+        "one_line": "LP commitment in Backed Fund II, London-based seed/Series A European tech venture fund. Part of Backed's €240M+ platform with 90+ investments and 3 portfolio unicorns."
       },
       "investment_context": {
-        "thesis_summary": "Gain exposure to early-stage European tech companies through proven GP with successful track record. Backed focuses on seed/Series A rounds across software and deep tech sectors.",
-        "why_we_own_it": "Continuation of existing relationship with Backed GP; diversified early-stage tech exposure aligned with portfolio strategy.",
+        "thesis_summary": "Exposure to early-stage European tech through Backed's second fund. Seed/Series A focus across software, deep tech, biotech, and fintech. Backed has 90+ investments including 3 unicorns and 9 exits. Continuation of GP relationship from Fund I.",
+        "why_we_own_it": "Continuation of existing relationship with Backed GP; diversified early-stage tech exposure with proven portfolio outcomes (3 unicorns, 9 exits).",
         "key_debate": "LP follow-on commitment risk; ability to source and scale portfolio companies in competitive European VC market.",
         "risk_tags": [
           "drawdown_fund_liquidity",
@@ -2714,7 +2763,8 @@
           "seed_series_a",
           "portfolio_exits",
           "gp_performance",
-          "follow_on_concentration"
+          "3_unicorns",
+          "Thought_Machine"
         ]
       },
       "monitoring_profile": {
@@ -2737,9 +2787,22 @@
         {
           "person_id": "backed_2_lp_alexander_brunicki",
           "name": "Alexander Brunicki",
-          "title": "Founder & General Partner",
+          "title": "Co-Founder & Partner",
           "priority": "high",
-          "relevance": "Same as Backed Encore 1 — founder driving strategy.",
+          "relevance": "Co-founded Backed VC in 2015. Previously consultant at McKinsey. Oxford BA in PPE. Focuses on founders building at the intersection of hardware, software, and ML within manufacturing and healthcare.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "backed_2_lp_andre_de_haes",
+          "name": "Andre de Haes",
+          "title": "Co-Founder & Managing Partner",
+          "priority": "high",
+          "relevance": "Co-founded Backed VC in 2015. Previously at Goldman Sachs (investment banking) and Andreessen Horowitz (VC). Board director on 17 portfolio companies including Thought Machine ($1B+). Has raised €240M+ across 3 funds. Focuses on fintech, biotech, blockchain, and advanced manufacturing.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2752,7 +2815,9 @@
         "search_terms_include": [
           "Backed VC",
           "Backed VC Fund II",
-          "Backed 2"
+          "Backed 2",
+          "Backed VC portfolio exits",
+          "Backed VC unicorn"
         ],
         "search_terms_exclude": [
           "Backed_records",
@@ -2763,23 +2828,28 @@
         "disambiguation_terms": [
           "Backed_VC",
           "Backed_Fund_II",
-          "second_commitment",
-          "GP_continuity",
-          "Encore_1_relationship"
+          "London_seed_VC",
+          "GP_continuity"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "techcrunch.com",
+          "sifted.eu",
+          "pitchbook.com",
+          "crunchbase.com",
+          "backed.vc"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -2792,7 +2862,8 @@
         "gp": "Backed VC",
         "fund_structure": "drawdown",
         "strategy": "venture_fund"
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "bc_wood_real_estate_fund_iii",
@@ -2803,8 +2874,8 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "BC Wood Properties LLC",
+        "domicile": "United States"
       },
       "aliases": [
         "BC Wood Real Estate Fund III",
@@ -2812,18 +2883,20 @@
         "BC Wood Real Estate Fund III, L.P."
       ],
       "description": {
-        "one_line": "Drawdown fund investing in value-add retail shopping centers across Midwest and Southeast US."
+        "one_line": "Drawdown fund investing in value-add necessity-based retail shopping centers across Midwest, Southeast, and Mid-Atlantic US. GP founded 1994 in Lexington, KY; 30+ year track record operating 22+ centers with $1B+ aggregate acquisition value."
       },
       "investment_context": {
-        "thesis_summary": "Established operator with 28+ year track record acquiring and operating grocery-anchored and national-tenant retail properties. Returns driven by occupancy, tenant credit quality, and disciplined acquisition strategy.",
-        "why_we_own_it": "Direct visibility into regional assets; established sponsor with long operating history and portfolio scale.",
+        "thesis_summary": "Established fully integrated real estate operator with 30+ year track record acquiring and operating grocery-anchored and national-tenant necessity-based retail properties. Portfolio of 22+ shopping centers across Kentucky, Southeast, Midwest, and Mid-Atlantic regions. Returns driven by occupancy, tenant credit quality, and disciplined value-add acquisition strategy. $1B+ aggregate acquisition value across 60+ centers over firm history.",
+        "why_we_own_it": "Direct visibility into regional necessity-based retail assets; established sponsor with 30+ year operating history, $1B+ cumulative acquisitions, and hands-on property management across 22+ centers.",
         "key_debate": "Retail sector health and occupancy sustainability amid e-commerce pressures and changing consumer behavior.",
         "risk_tags": [
           "retail_sector_risk",
           "occupancy_concentration",
           "distribution_timing",
           "interest_rate_sensitivity",
-          "tenant_credit_risk"
+          "tenant_credit_risk",
+          "geographic_concentration_southeast_midwest",
+          "necessity_retail_defensiveness"
         ],
         "thesis_keywords": [
           "occupancy_rates",
@@ -2832,7 +2905,12 @@
           "retail_health",
           "distribution_cadence",
           "shopping_center_operations",
-          "value_add_strategy"
+          "value_add_strategy",
+          "necessity_based_retail",
+          "grocery_anchored",
+          "22+_centers",
+          "$1B_acquisitions",
+          "Lexington_KY"
         ]
       },
       "monitoring_profile": {
@@ -2853,11 +2931,23 @@
       },
       "key_people": [
         {
+          "person_id": "bc_wood_real_estate_fund_iii_brian_wood",
+          "name": "Brian C. Wood",
+          "title": "Founder & CEO",
+          "priority": "high",
+          "relevance": "Founded BC Wood Properties in 1994 in Lexington, KY. BA in Finance & Management from Transylvania University. Built firm from inception to 22+ shopping centers with $1B+ aggregate acquisition value. Drives overall strategy and investment philosophy centered on necessity-based retail serving middle-class communities.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
           "person_id": "bc_wood_real_estate_fund_iii_king_offutt",
           "name": "King Offutt",
           "title": "President & COO",
           "priority": "high",
-          "relevance": "Operational leader of BC Wood Properties. Oversees acquisitions and property management across the portfolio.",
+          "relevance": "President & COO since 2006; previously served as outside counsel from 2002. BA from Denison University, JD from Tulane Law. Led acquisition of 60+ shopping centers totaling $1B+ aggregate value. Oversees acquisitions, financing, leasing, and day-to-day operations.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -2869,7 +2959,9 @@
           "BC Wood Properties",
           "BC Wood Real Estate Fund",
           "Lexington real estate fund",
-          "BC Wood shopping center"
+          "BC Wood shopping center",
+          "BC Wood Properties acquisition",
+          "BC Wood necessity retail"
         ],
         "search_terms_exclude": [
           "BC Wood Construction",
@@ -2889,14 +2981,19 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "bcwoodproperties.com",
+          "bizjournals.com",
+          "costar.com",
+          "globest.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -2909,7 +3006,8 @@
         "gp": "BC Wood Properties",
         "fund_structure": "drawdown",
         "strategy": "real_estate_fund"
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "big_league_advance_fund_iv_lp",
@@ -2920,19 +3018,19 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Big League Advantage LLC",
+        "domicile": "United States"
       },
       "aliases": [
         "Big League Advance Fund IV LP"
       ],
       "description": {
-        "one_line": "LP commitment in Big League Advantage Fund IV, an athlete investment fund providing upfront capital against future earnings."
+        "one_line": "LP commitment in Big League Advance Fund IV, an athlete investment fund providing upfront capital to minor league and college athletes against a percentage of future professional earnings. 700+ athletes signed, $190M+ deployed across MLB, NFL, and NIL."
       },
       "investment_context": {
-        "thesis_summary": "Early-stage alternative asset class monetizing athlete earnings (MLB/NFL/NIL). Diversified portfolio of 700+ athletes with ~100 MLB call-ups. Regulatory and litigation risks present near-term headwinds but addressable with proper licensing compliance.",
+        "thesis_summary": "Early-stage alternative asset class monetizing athlete earnings (MLB/NFL/NIL). 700+ athletes signed with $190M+ deployed. ~100 MLB call-ups. Tatis Jr. arbitration ruled in BLA's favor (Sept 2025, $3.74M award); California lawsuit still pending but weakened. Expanding into college NIL deals (NFL prospects). MLB CBA expires Dec 1, 2026 — lockout widely expected with salary cap as central dispute. MLBPA executive director Tony Clark resigned during 2026 spring training, adding uncertainty. A lockout would freeze MLB free agency/trades but most minor leaguers (non-40-man) continue playing; 40-man roster prospects lose development time, potentially delaying call-ups that drive BLA returns.",
         "why_we_own_it": "Exposure to high-growth athlete monetization trend with proven track record and significant capital deployment.",
-        "key_debate": "Does regulatory/licensing risk materially impair returns, or is Tatis litigation an isolated case resolvable through compliance?",
+        "key_debate": "Does regulatory/licensing risk materially impair returns? Tatis arbitration win (Sept 2025) validates enforceability, but California lawsuit still pending. Looming MLB lockout (Dec 2026) could delay call-ups for 40-man roster prospects and freeze MLB contract signings, directly impacting BLA's revenue timeline on its largest potential payoffs.",
         "risk_tags": [
           "regulatory_risk",
           "litigation_risk",
@@ -2940,7 +3038,11 @@
           "reputational_risk",
           "lender_licensing",
           "concentration_risk",
-          "NIL_uncertainty"
+          "NIL_uncertainty",
+          "income_share_agreement_classification",
+          "enforceability_precedent",
+          "mlb_cba_expiration_dec_2026",
+          "lockout_callup_delay_risk"
         ],
         "thesis_keywords": [
           "Fernando Tatis Jr litigation",
@@ -2950,7 +3052,15 @@
           "athlete earnings monetization",
           "fund performance distributions",
           "minor league baseball",
-          "future earnings rights"
+          "future earnings rights",
+          "Tatis_arbitration_win_2025",
+          "income_share_agreements",
+          "$190M_deployed",
+          "700+_athletes",
+          "MLB_CBA_2026",
+          "lockout_risk",
+          "salary_cap_debate",
+          "MLBPA_leadership_transition"
         ]
       },
       "monitoring_profile": {
@@ -2975,12 +3085,34 @@
           "name": "Michael Schwimer",
           "title": "Founder & CEO",
           "priority": "high",
-          "relevance": "Former Philadelphia Phillies pitcher. Founded BLA in 2016. Drives athlete deal sourcing, analytics, and fund strategy. His reputation and athlete relationships are central. Currently defending lawsuits from Fernando Tatis Jr. — key legal risk.",
+          "relevance": "Former Philadelphia Phillies pitcher (2011 debut). Founded BLA in 2016. Drives athlete deal sourcing, analytics, and fund strategy. His reputation and athlete relationships are central. Won Tatis Jr. arbitration (Sept 2025, $3.74M award); California lawsuit still pending.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
             "public_comments"
+          ]
+        },
+        {
+          "person_id": "big_league_advance_fund_iv_lp_andrew_decker",
+          "name": "Andrew Decker",
+          "title": "Chief Operating Officer",
+          "priority": "medium",
+          "relevance": "COO overseeing day-to-day operations and fund administration.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "big_league_advance_fund_iv_lp_eric_magenheimer",
+          "name": "Eric Magenheimer",
+          "title": "President & CFO",
+          "priority": "medium",
+          "relevance": "Manages financial operations and fund reporting. Senior leadership alongside Schwimer.",
+          "monitor_for": [
+            "departure",
+            "appointment"
           ]
         }
       ],
@@ -2991,7 +3123,9 @@
           "Michael Schwimer BLA",
           "BLA athlete fund",
           "Tatis Big League Advance lawsuit",
-          "BLA Fund IV"
+          "BLA Fund IV",
+          "Big League Advance arbitration",
+          "BLA income share agreement"
         ],
         "search_terms_exclude": [
           "Big League Chew",
@@ -3011,14 +3145,20 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "sportico.com",
+          "espn.com",
+          "frontofficesports.com",
+          "si.com",
+          "bigleagueadvantage.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -3031,32 +3171,52 @@
         "gp": "Big League Advantage LLC",
         "fund_structure": "drawdown",
         "strategy": "athlete_earnings_fund"
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "braemont_partners_i_lp",
       "holding_name": "Braemont Partners I LP",
       "display_name": "Braemont Partners I LP",
       "asset_type": "drawdown_fund",
-      "subtype": "",
+      "subtype": "buyout_fund",
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Braemont Capital Management LLC",
+        "domicile": "United States"
       },
       "aliases": [
         "Braemont Partners I LP"
       ],
       "description": {
-        "one_line": ""
+        "one_line": "LP commitment in Braemont Partners I ($525M buyout fund, 2021 vintage). Dallas-based PE firm founded by former RedBird Capital co-managing partner. Invests $25-200M equity in control or minority positions targeting defensive growth niches in tech, business services, financial services, and industrial services."
       },
       "investment_context": {
-        "thesis_summary": "[TO BE POPULATED — insufficient public information to draft. Please provide: GP description, strategy, vintage, and investment thesis.]",
-        "why_we_own_it": "",
-        "key_debate": "",
-        "risk_tags": [],
-        "thesis_keywords": []
+        "thesis_summary": "Relationship-driven buyout fund partnering with entrepreneurs, families, and management teams at growth inflection points. $525M Fund I (2021 vintage). Focus on defensive growth niches across tech/software, business services, financial services, and industrial services. Portfolio includes Vero Networks ($500M growth equity, Feb 2026), Royal Cup (specialty distribution, Nov 2025), Incline P&C Group, and RedTeam Software. One exit to date (Loenbro, Dec 2025). Invests $25-200M equity in control or minority positions across North America.",
+        "why_we_own_it": "Access to experienced PE team with deep RedBird Capital and middle-market pedigree. Flexible capital structure (control or minority) and strong founder/family network differentiate deal sourcing. Defensive growth focus provides downside protection.",
+        "key_debate": "First-time fund risk (2021 vintage) — can team replicate RedBird-era returns independently? Portfolio still early (5 investments, 1 exit). Concentration in services/tech defensive growth niches vs. broader PE opportunity set.",
+        "risk_tags": [
+          "first_time_fund",
+          "gp_dependency",
+          "illiquidity",
+          "portfolio_concentration",
+          "key_person_covington",
+          "middle_market_competition"
+        ],
+        "thesis_keywords": [
+          "buyout",
+          "defensive_growth",
+          "founder_partnerships",
+          "family_office",
+          "RedBird_Capital_pedigree",
+          "$525M_fund",
+          "tech_services",
+          "business_services",
+          "control_minority_flexible",
+          "Vero_Networks",
+          "Royal_Cup"
+        ]
       },
       "monitoring_profile": {
         "priority_event_types": [
@@ -3074,32 +3234,97 @@
         "recency_days": 30,
         "memory_days": 60
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "braemont_partners_i_lp_robert_covington",
+          "name": "Robert Covington",
+          "title": "Founder & Managing Partner",
+          "priority": "high",
+          "relevance": "Founded Braemont Capital in 2021. Previously Co-Managing Partner at RedBird Capital, where he launched the Dallas office and led investments in Compass Datacenters (Chairman), Constellation, and N3. Key person risk — fund strategy and relationships are centered on him.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "braemont_partners_i_lp_wali_bacdayan",
+          "name": "Wali Bacdayan",
+          "title": "Partner",
+          "priority": "high",
+          "relevance": "Joined Braemont Nov 2025. Co-founded Incline Equity Partners in 2011 (Investment Committee). Previously Partner at PNC Equity Partners. BA Economics/Math from Washington & Lee (Rector/Chairman of Board since 2024), MBA from Kellogg (Northwestern). Sources deals and cultivates founder/family office network.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "braemont_partners_i_lp_jeff_volling",
+          "name": "Jeff Volling",
+          "title": "Partner",
+          "priority": "medium",
+          "relevance": "Previously with Bessemer Investors, AE Investors, Madison Dearborn, and Credit Suisse. Senior investment team member.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "braemont_partners_i_lp_steve_sims",
+          "name": "Steve Sims",
+          "title": "COO & Chief Compliance Officer, CFA",
+          "priority": "medium",
+          "relevance": "Operational leader. Previously with New Republic Partners, J.P. Morgan, The Stephens Group, and Harris Williams & Co.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
-          "Braemont Partners"
+          "Braemont Partners",
+          "Braemont Capital",
+          "Robert Covington Braemont",
+          "Braemont portfolio",
+          "Braemont Capital investment"
         ],
         "search_terms_exclude": [
           "reddit",
           "stocktwits",
           "price target roundup",
           "job posting",
-          "sponsored content"
+          "sponsored content",
+          "Braemont real estate"
         ],
-        "disambiguation_terms": [],
+        "disambiguation_terms": [
+          "Braemont Capital Dallas",
+          "Braemont Partners I",
+          "$525M buyout",
+          "Robert Covington",
+          "RedBird Capital pedigree"
+        ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "braemont.com",
+          "pitchbook.com",
+          "globenewswire.com",
+          "dallasinnovates.com",
+          "themiddlemarket.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -3109,10 +3334,11 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "Braemont Partners",
+        "gp": "Braemont Capital Management LLC",
         "fund_structure": "drawdown",
-        "strategy": ""
-      }
+        "strategy": "buyout_fund"
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "highpost_capital_fund_i",
@@ -3123,8 +3349,8 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "HighPost Capital LLC",
+        "domicile": "United States"
       },
       "aliases": [
         "HighPost Capital Fund I",
@@ -3132,19 +3358,23 @@
         "HighPost Capital Fund I, L.P."
       ],
       "description": {
-        "one_line": "LP commitment in HighPost Capital Fund I, a NYC-based growth equity fund focused on consumer brands and media."
+        "one_line": "LP commitment in HighPost Capital Fund I ($535M, 2022 vintage), growth-focused PE fund targeting consumer brands, media, health/wellness, and lifestyle sectors. Founded 2019 by Moross and Bezos families. $644M total AUM across Fund I and HIPstr I (consumer/tech VC). Azimut Group acquired 56% controlling stake in May 2025."
       },
       "investment_context": {
-        "thesis_summary": "Gain exposure to consumer-focused growth equity through experienced operators (Moross, Bezos). Benefit from portfolio company performance and potential exits while monitoring overlap with direct holdings like Spotter.",
-        "why_we_own_it": "Diversified access to consumer sector growth equity with experienced founding team and notable portfolio companies.",
-        "key_debate": "Can a debut fund execute in consumer sector amid sensitivity to economic cycles and shifting consumer preferences?",
+        "thesis_summary": "Consumer-focused growth equity through experienced operators (Moross, Bezos). $535M Fund I investing in disruptive consumer businesses across sports, media, health, wellness, leisure, and lifestyle globally. Portfolio includes Front Row Group (Nov 2024), Caldera + Lab (Oct 2024), Equip Foods (Jun 2025), WatchHouse (Feb 2026). Azimut Group (major European asset manager) acquired 56% controlling stake in May 2025 — Moross/Bezos received Azimut shares, becoming significant Azimut shareholders. Founders are less involved going forward post-acquisition. Also runs HIPstr I, a consumer/tech VC fund making early-stage bets (e.g. After.com). Total platform AUM $644M.",
+        "why_we_own_it": "Diversified access to consumer sector growth equity with experienced founding team (30yr PE track record via Moross, Bezos family brand/network). Azimut acquisition provides institutional backing and global distribution. Notable portfolio across consumer verticals.",
+        "key_debate": "Azimut's 56% controlling stake (May 2025) fundamentally changes GP dynamics — Moross and Bezos are less involved going forward. Does institutional ownership and reduced founder engagement risk strategy drift or diminished deal sourcing quality? Consumer sector sensitivity to economic cycles remains an overlay.",
         "risk_tags": [
           "debut_fund",
           "consumer_sector_sensitivity",
           "concentration_risk",
           "illiquidity",
           "overlap_with_direct_holdings",
-          "founder_dependency"
+          "founder_dependency",
+          "azimut_controlling_stake",
+          "gp_ownership_change",
+          "strategy_drift_post_acquisition",
+          "reduced_founder_involvement"
         ],
         "thesis_keywords": [
           "portfolio_company_performance",
@@ -3153,7 +3383,13 @@
           "Spotter_overlap",
           "consumer_brands",
           "growth_equity",
-          "media_technology"
+          "media_technology",
+          "Azimut_acquisition_2025",
+          "$535M_fund",
+          "$644M_platform",
+          "HIPstr_VC",
+          "health_wellness",
+          "lifestyle"
         ]
       },
       "monitoring_profile": {
@@ -3176,9 +3412,9 @@
         {
           "person_id": "highpost_capital_fund_i_david_moross",
           "name": "David Moross",
-          "title": "Co-Founder & Managing Partner",
+          "title": "Co-Founder & CEO",
           "priority": "high",
-          "relevance": "Co-founded HighPost Capital. Previously CEO of Tribune Broadcasting and senior executive at Providence Equity Partners. Drives deal sourcing and fund strategy.",
+          "relevance": "Co-founded HighPost Capital in 2019. Now CEO of HighPost and Senior Advisor to Azimut Alternative Capital Partners (post-acquisition). Previously CEO of Tribune Broadcasting and senior executive at Providence Equity Partners. 30+ years in PE across consumer and media. Less involved going forward post-Azimut acquisition.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -3189,9 +3425,9 @@
         {
           "person_id": "highpost_capital_fund_i_mark_bezos",
           "name": "Mark Bezos",
-          "title": "Co-Founder & Managing Partner",
+          "title": "Co-Founder, Head of Strategic Partnerships & Board Director, Azimut US Holdings",
           "priority": "high",
-          "relevance": "Co-founded HighPost. Brother of Jeff Bezos. Brings brand recognition, consumer insight, and access to high-profile deal flow. Previously at Robin Hood Foundation.",
+          "relevance": "Co-founded HighPost in 2019. Now Head of Strategic Partnerships and Board Director of Azimut US Holdings (post-acquisition). Previously founded ad agency Bezos-Nathanson (1999), served at Robin Hood Foundation. Director of Bezos Family Foundation. Brother of Jeff Bezos. Less involved in day-to-day fund operations going forward.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -3205,7 +3441,10 @@
           "HighPost Capital",
           "David Moross HighPost",
           "Mark Bezos HighPost",
-          "HighPost Capital Fund I"
+          "HighPost Capital Fund I",
+          "HighPost Azimut",
+          "HighPost portfolio company",
+          "HIPstr fund"
         ],
         "search_terms_exclude": [
           "HighPost Communications",
@@ -3224,14 +3463,20 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "highpost.com",
+          "privateequitywire.co.uk",
+          "pehub.com",
+          "pitchbook.com",
+          "businesswire.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -3241,10 +3486,11 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "HighPost Capital",
+        "gp": "HighPost Capital LLC",
         "fund_structure": "drawdown",
         "strategy": "growth_equity_fund"
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "incline_energy_partners_iii_lp",
@@ -3255,37 +3501,40 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Incline Energy Partners LP",
+        "domicile": "United States"
       },
       "aliases": [
         "Incline Energy Partners III LP"
       ],
       "description": {
-        "one_line": "Energy-focused private equity fund (vintage III) investing in upstream, midstream, and energy services."
+        "one_line": "Direct LP commitment in Incline Energy Partners III LP ($600M, 2025 vintage). Denver-based asset manager acquiring and developing working, mineral, and overriding royalty interests across DJ, Williston, Permian, and Haynesville basins. Owns assets in 100+ counties across 16 states."
       },
       "investment_context": {
-        "thesis_summary": "Exposure to energy sector consolidation and operational improvements through PE-led buyouts. Returns driven by commodity prices, operational efficiency gains, and strategic exits.",
-        "why_we_own_it": "Diversified energy sector exposure via experienced PE manager with sector expertise.",
-        "key_debate": "Commodity price sensitivity and energy transition risks versus near-term energy demand tailwinds.",
+        "thesis_summary": "Direct LP commitment in Incline's third and largest institutional fund ($600M, 2025). Acquiring working, mineral, and overriding royalty interests across DJ, Williston, Permian, and Haynesville basins. Significant scale-up from Fund II ($350M). Incline now owns assets in 100+ counties across 16 states. Management team (Francis, Louis) has 80+ years combined shale experience. No Silverhawk feeder layer — direct GP relationship.",
+        "why_we_own_it": "Direct LP access to Incline's largest fund eliminates feeder layer fees. $600M fund represents significant platform growth and validates Incline's multi-basin strategy. Proven GP relationship from Funds I and II via Silverhawk.",
+        "key_debate": "Largest fund yet ($600M) — can Incline deploy at scale without diluting returns? Commodity price sensitivity remains. Direct structure vs. feeder is a positive but concentration in single GP increases.",
         "risk_tags": [
           "commodity_price_exposure",
           "energy_transition_risk",
           "geopolitical_exposure",
           "drawdown_liquidity_risk",
-          "portfolio_concentration_risk",
-          "interest_rate_sensitivity"
+          "fund_size_step_up_600M",
+          "multi_basin_execution",
+          "gp_concentration"
         ],
         "thesis_keywords": [
-          "oil_gas_prices",
-          "energy_policy",
-          "capital_calls",
-          "distributions",
-          "upstream",
-          "midstream",
-          "energy_services",
-          "fund_performance",
-          "portfolio_exits"
+          "Incline_Energy_Partners_III",
+          "$600M_fund",
+          "DJ_Basin",
+          "Williston",
+          "Permian",
+          "Haynesville",
+          "mineral_royalty_interests",
+          "working_interests",
+          "100_counties_16_states",
+          "direct_LP",
+          "no_feeder"
         ]
       },
       "monitoring_profile": {
@@ -3304,12 +3553,37 @@
         "recency_days": 30,
         "memory_days": 60
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "incline_energy_partners_iii_lp_william_francis",
+          "name": "William Francis",
+          "title": "Managing Partner, Incline Energy Partners",
+          "priority": "high",
+          "relevance": "Co-manages Incline Energy Partners. Previously at Dale Resources. BA from University of Oklahoma (2007). Leads acquisition and development strategy across US shale plays.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "incline_energy_partners_iii_lp_andrew_louis",
+          "name": "Andrew Louis",
+          "title": "Managing Partner, Incline Energy Partners",
+          "priority": "high",
+          "relevance": "Co-manages Incline Energy Partners. Previously at Athlon Energy and Citi. MBA in Energy Finance from UT Austin McCombs. Based in Fort Worth.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
           "Incline Energy Partners",
-          "Incline Energy Fund III",
-          "energy private equity"
+          "Incline Energy Partners III",
+          "William Francis Incline",
+          "Andrew Louis Incline",
+          "Incline mineral royalty"
         ],
         "search_terms_exclude": [
           "Incline Software",
@@ -3317,24 +3591,30 @@
           "Incline Data"
         ],
         "disambiguation_terms": [
-          "Incline Energy Partners LP III",
-          "Fund III vintage",
-          "energy PE",
-          "drawdown commitment"
+          "Incline Energy Partners III $600M",
+          "Fund III 2025 vintage",
+          "DJ Williston Permian Haynesville",
+          "Denver energy",
+          "direct LP"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "inclinelp.com",
+          "pitchbook.com",
+          "energycouncil.com",
+          "oilprice.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -3344,48 +3624,55 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "Incline Energy Partners",
+        "gp": "Incline Energy Partners LP",
         "fund_structure": "drawdown",
-        "strategy": "energy_pe_fund"
-      }
+        "strategy": "energy_royalty_fund"
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "presidio_view_capital",
       "holding_name": "Presidio View Capital",
       "display_name": "Presidio View Capital",
       "asset_type": "drawdown_fund",
-      "subtype": "drawdown_fund",
+      "subtype": "cannabis_venture_fund",
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Presidio View Capital Management LLC",
+        "domicile": "United States"
       },
       "aliases": [
         "Presidio View Capital"
       ],
       "description": {
-        "one_line": "Drawdown fund with portfolio company exposure requiring active capital call and milestone monitoring."
+        "one_line": "LP commitment in Presidio View Capital Fund I, a San Francisco-based cannabis-focused VC fund (founded 2017). One of the first VC firms exclusively focused on US cannabis, investing in plant-touching companies. Funds near-inactive pending progress on federal legalization and banking reform. Portfolio includes Alien Labs, Connected Cannabis, Henry's Original."
       },
       "investment_context": {
-        "thesis_summary": "Early-stage fund investment thesis depends on portfolio company execution, capital efficiency, and GP track record. Success measured through timely distributions and value creation across holdings.",
-        "why_we_own_it": "LP commitment provides diversified exposure to fund's portfolio companies and experienced GP management.",
-        "key_debate": "Timing and magnitude of future capital calls versus actual portfolio company performance and exit realization.",
+        "thesis_summary": "Early-stage cannabis VC targeting plant-touching companies in the US market. Funds near-inactive due to slow progress on federal marijuana legalization. Key catalysts: Trump signed executive order (Dec 2025) directing DOJ to reschedule marijuana from Schedule I to Schedule III — DEA finalization still pending, expected 2026. SAFER Banking Act passed Senate Banking Committee (bipartisan 14-9) and awaits floor vote. 40 states now have medical cannabis laws. Florida may reintroduce recreational ballot measure for 2026. Full Schedule III rescheduling would unlock federal tax deductions (280E relief) and reduce research barriers but would not fully legalize cannabis.",
+        "why_we_own_it": "Early LP commitment to cannabis sector VC with optionality on federal legalization. Portfolio includes established California cannabis brands (Alien Labs, Connected Cannabis). Returns contingent on regulatory progress.",
+        "key_debate": "Federal legalization timeline remains highly uncertain despite rescheduling momentum. DEA rescheduling to Schedule III may finalize in 2026 but litigation could delay. SAFER Banking Act passage would be transformative for portfolio companies' access to banking. Until then, funds remain near-inactive with limited deployment opportunities.",
         "risk_tags": [
-          "drawdown_timing",
-          "gp_execution",
-          "portfolio_concentration",
+          "cannabis_regulatory_risk",
+          "federal_legalization_dependency",
           "illiquidity",
-          "capital_call_risk",
-          "market_downturn"
+          "gp_dependency",
+          "280E_tax_burden",
+          "banking_access",
+          "schedule_I_status",
+          "near_inactive"
         ],
         "thesis_keywords": [
-          "capital_calls",
-          "portfolio_company_milestones",
-          "distributions",
-          "gp_updates",
-          "fund_performance",
-          "drawdown_schedule"
+          "cannabis_legalization",
+          "Schedule_III_rescheduling",
+          "SAFER_Banking_Act",
+          "DEA_rescheduling",
+          "Trump_executive_order_Dec_2025",
+          "280E_tax_relief",
+          "plant_touching",
+          "Alien_Labs",
+          "Connected_Cannabis",
+          "near_inactive"
         ]
       },
       "monitoring_profile": {
@@ -3404,10 +3691,40 @@
         "recency_days": 30,
         "memory_days": 60
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "presidio_view_capital_kip_clifton",
+          "name": "Kip Clifton",
+          "title": "Co-Founder & Managing Director",
+          "priority": "high",
+          "relevance": "Co-founded Presidio View Capital in 2017 in San Francisco. Drives cannabis sector investment strategy and deal sourcing.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "presidio_view_capital_michael_tully",
+          "name": "Michael Tully",
+          "title": "Co-Founder & Managing Director",
+          "priority": "high",
+          "relevance": "Co-founded Presidio View Capital in 2017. Partners with Clifton on cannabis-focused VC strategy.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
-          "Presidio View Capital"
+          "Presidio View Capital",
+          "Kip Clifton Presidio",
+          "Michael Tully Presidio",
+          "cannabis venture capital fund",
+          "SAFER Banking Act cannabis",
+          "marijuana rescheduling Schedule III"
         ],
         "search_terms_exclude": [
           "presidio_texas",
@@ -3416,76 +3733,87 @@
           "viewpoint_capital"
         ],
         "disambiguation_terms": [
-          "presidio_view_capital_fund_i",
-          "pvc_fund_i",
-          "drawdown_commitment",
-          "lp_interest"
+          "Presidio View Capital cannabis",
+          "San Francisco cannabis VC",
+          "Fund I",
+          "plant-touching"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "marijuanamoment.net",
+          "newcannabisventures.com",
+          "congress.gov",
+          "pitchbook.com",
+          "presidioview.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Funds near-inactive pending federal legalization progress. Monitor SAFER Banking Act floor vote and DEA Schedule III rescheduling finalization. Trump EO (Dec 2025) is positive signal but procedural path unclear.",
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "Presidio View Capital",
+        "gp": "Presidio View Capital Management LLC",
         "fund_structure": "drawdown",
-        "strategy": "drawdown_fund"
-      }
+        "strategy": "cannabis_venture_fund"
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "presidio_view_capital_fund_ii",
       "holding_name": "Presidio View Capital Fund II",
       "display_name": "Presidio View Capital Fund II",
       "asset_type": "drawdown_fund",
-      "subtype": "venture_fund",
+      "subtype": "cannabis_venture_fund",
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Presidio View Capital Management LLC",
+        "domicile": "United States"
       },
       "aliases": [
         "Presidio View Capital Fund II"
       ],
       "description": {
-        "one_line": "Second drawdown fund from Presidio View Capital offering exposure to their portfolio companies and investment strategy."
+        "one_line": "LP commitment in Presidio View Capital Fund II, second cannabis-focused VC fund. Continuation of plant-touching US cannabis strategy. Near-inactive pending federal legalization and banking reform."
       },
       "investment_context": {
-        "thesis_summary": "LP commitment in established GP's second fund. Access to curated portfolio companies with experienced management team and track record from Fund I.",
-        "why_we_own_it": "Strategic LP commitment to proven Presidio View Capital management team and their portfolio company selection process.",
-        "key_debate": "Portfolio company performance and distribution timing will determine returns; reliance on GP execution and market conditions.",
+        "thesis_summary": "Follow-on fund continuing Presidio View Capital's cannabis VC strategy. Near-inactive pending federal regulatory catalysts. Key milestones: Trump rescheduling EO (Dec 2025), SAFER Banking Act (passed committee, awaiting floor vote), DEA finalization expected 2026. Fund II deployment contingent on regulatory clarity.",
+        "why_we_own_it": "Follow-on LP commitment to cannabis sector VC. Continuation of GP relationship from Fund I with optionality on federal legalization catalysts.",
+        "key_debate": "Federal legalization timeline remains highly uncertain despite rescheduling momentum. DEA rescheduling to Schedule III may finalize in 2026 but litigation could delay. SAFER Banking Act passage would be transformative for portfolio companies' access to banking. Until then, funds remain near-inactive with limited deployment opportunities.",
         "risk_tags": [
-          "drawdown_risk",
-          "concentration_risk",
-          "gp_dependent",
+          "cannabis_regulatory_risk",
+          "federal_legalization_dependency",
           "illiquidity",
-          "J-curve",
-          "market_timing",
-          "portfolio_company_risk"
+          "gp_dependency",
+          "280E_tax_burden",
+          "banking_access",
+          "schedule_I_status",
+          "near_inactive"
         ],
         "thesis_keywords": [
-          "portfolio_company_updates",
-          "distributions",
-          "fund_performance",
-          "capital_calls",
-          "exit_events",
-          "Presidio_View_Capital"
+          "cannabis_legalization",
+          "Schedule_III_rescheduling",
+          "SAFER_Banking_Act",
+          "DEA_rescheduling",
+          "Trump_executive_order_Dec_2025",
+          "280E_tax_relief",
+          "plant_touching",
+          "near_inactive",
+          "Fund_II_follow_on"
         ]
       },
       "monitoring_profile": {
@@ -3504,10 +3832,39 @@
         "recency_days": 30,
         "memory_days": 60
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "presidio_view_capital_fund_ii_kip_clifton",
+          "name": "Kip Clifton",
+          "title": "Co-Founder & Managing Director",
+          "priority": "high",
+          "relevance": "Co-founded Presidio View Capital in 2017 in San Francisco. Drives cannabis sector investment strategy and deal sourcing.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "presidio_view_capital_fund_ii_michael_tully",
+          "name": "Michael Tully",
+          "title": "Co-Founder & Managing Director",
+          "priority": "high",
+          "relevance": "Co-founded Presidio View Capital in 2017. Partners with Clifton on cannabis-focused VC strategy.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
-          "Presidio View Capital Fund II"
+          "Presidio View Capital",
+          "Presidio View Capital Fund II",
+          "cannabis venture capital fund",
+          "SAFER Banking Act cannabis",
+          "marijuana rescheduling Schedule III"
         ],
         "search_terms_exclude": [
           "Presidio_Properties",
@@ -3516,37 +3873,44 @@
           "fixed_income"
         ],
         "disambiguation_terms": [
-          "Presidio_View_Capital_Fund_II",
-          "PVCF_II",
-          "second_fund",
-          "Presidio_View_Capital_LP"
+          "Presidio View Capital cannabis",
+          "San Francisco cannabis VC",
+          "Fund II",
+          "plant-touching"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "marijuanamoment.net",
+          "newcannabisventures.com",
+          "congress.gov",
+          "pitchbook.com",
+          "presidioview.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Funds near-inactive pending federal legalization progress. Monitor SAFER Banking Act floor vote and DEA Schedule III rescheduling finalization. Trump EO (Dec 2025) is positive signal but procedural path unclear.",
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "Presidio View Capital",
+        "gp": "Presidio View Capital Management LLC",
         "fund_structure": "drawdown",
-        "strategy": "venture_fund"
-      }
+        "strategy": "cannabis_venture_fund"
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "red_dot_capital_partners_fund_iii",
@@ -3557,35 +3921,48 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Red Dot Capital Partners",
+        "domicile": "Israel"
       },
       "aliases": [
         "Red Dot Capital Partners Fund III"
       ],
       "description": {
-        "one_line": "Drawdown fund investing in Israeli technology venture and growth equity opportunities."
+        "one_line": "LP commitment in Red Dot Capital Partners Fund III ($320M, 2024 vintage). Israel-based early growth-stage VC investing $10-20M per company in enterprise software, fintech, cybersecurity, and healthcare. GP manages $450M across 3 funds. Founded 2016 by Yoram Oron (ex-Vertex Venture Capital) and Yaniv Stern. Investment is taxable — monitoring Israeli high-tech tax reform (Nov 2025) which proposes capital gains exemption for foreign VC investors."
       },
       "investment_context": {
-        "thesis_summary": "Exposure to Israeli tech ecosystem through diversified portfolio of venture and growth stage companies. Thesis depends on Israeli innovation strength, geopolitical stability, and fund manager execution.",
-        "why_we_own_it": "LP commitment provides diversified access to Israeli technology venture and growth equity market.",
-        "key_debate": "Geopolitical risk in Israel versus long-term innovation ecosystem strength and exit potential.",
+        "thesis_summary": "Exposure to Israeli tech ecosystem through Red Dot's third flagship fund ($320M, closed Jan 2024). Targets early growth-stage companies ($1-5M revenue) with $10-20M investments across enterprise software, fintech, cybersecurity, and healthcare. Fund III portfolio includes Bria AI, Oligo, Finout, Stigg. Red Dot manages $450M total across 3 funds with team of 9 (6 partners). Israeli high-tech tax reform (announced Nov 2, 2025) proposes capital gains exemption for foreign investors in Israeli high-tech — removes permanent establishment condition that previously limited exemptions. Carried interest tax for foreign GPs reduced to 10% (from ~50%). Reform subject to Knesset approval and phased implementation. If enacted, materially improves after-tax returns on our taxable investment.",
+        "why_we_own_it": "LP commitment to experienced Israeli VC team (Oron: 25+ years Israeli VC, founded Vertex in 1997). Diversified access to Israel's deep tech ecosystem with potential tax tailwind from 2025 reform.",
+        "key_debate": "Geopolitical risk in Israel (post-Oct 2023) versus long-term innovation ecosystem resilience and exit potential. Israeli high-tech tax reform (Nov 2025) could materially improve after-tax returns if enacted — monitoring Knesset approval timeline. Fund III still early (4 investments as of Mar 2025).",
         "risk_tags": [
           "geopolitical_risk",
           "drawdown_illiquidity",
           "concentration_israel",
           "tech_volatility",
-          "currency_risk",
-          "fund_manager_risk"
+          "currency_risk_ILS",
+          "fund_manager_risk",
+          "israeli_tax_reform_pending",
+          "taxable_investment",
+          "early_deployment"
         ],
         "thesis_keywords": [
-          "Israeli tech ecosystem",
-          "venture capital",
-          "growth equity",
-          "geopolitical developments",
-          "portfolio company milestones",
-          "fund distributions",
-          "technology innovation"
+          "Israeli_tech_ecosystem",
+          "venture_capital",
+          "growth_equity",
+          "geopolitical_developments",
+          "$320M_fund",
+          "$450M_AUM",
+          "enterprise_software",
+          "fintech",
+          "cybersecurity",
+          "healthcare",
+          "Israeli_tax_reform_Nov_2025",
+          "capital_gains_exemption_foreign_investors",
+          "carried_interest_10pct",
+          "Knesset_approval",
+          "Bria_AI",
+          "Oligo",
+          "Finout"
         ]
       },
       "monitoring_profile": {
@@ -3604,12 +3981,51 @@
         "recency_days": 30,
         "memory_days": 60
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "red_dot_capital_partners_fund_iii_yoram_oron",
+          "name": "Yoram Oron",
+          "title": "Founder & Managing Partner",
+          "priority": "high",
+          "relevance": "Co-founded Red Dot Capital Partners in 2016. 25+ years as leading Israeli VC investor. Previously founded Vertex Venture Capital (1997). Co-founder and Chairman of Telegate. Drives fund strategy and Israeli tech network.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "red_dot_capital_partners_fund_iii_yaniv_stern",
+          "name": "Yaniv Stern",
+          "title": "Founder & Managing Partner",
+          "priority": "high",
+          "relevance": "Co-founded Red Dot Capital Partners in 2016 alongside Yoram Oron. Drives investment sourcing and portfolio management.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "red_dot_capital_partners_fund_iii_barak_salomon",
+          "name": "Barak Salomon",
+          "title": "Managing Partner",
+          "priority": "medium",
+          "relevance": "Managing Partner at Red Dot Capital Partners. Senior investment team member.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
           "Red Dot Capital Partners",
           "Red Dot Capital Fund III",
-          "Israel venture capital"
+          "Israel venture capital",
+          "Yoram Oron Red Dot",
+          "Israeli high-tech tax reform",
+          "Israel capital gains foreign investors"
         ],
         "search_terms_exclude": [
           "Red Dot Capital Ventures",
@@ -3617,38 +4033,45 @@
           "Red Dot Corporation manufacturing"
         ],
         "disambiguation_terms": [
-          "Red Dot Capital Partners",
-          "Fund III",
-          "Israel-focused",
-          "venture growth equity",
-          "drawdown commitment"
+          "Red Dot Capital Partners Israel",
+          "Fund III $320M",
+          "Yoram Oron Vertex",
+          "Savyon Israel",
+          "early growth stage"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "red-dot.capital",
+          "calcalistech.com",
+          "timesofisrael.com",
+          "pitchbook.com",
+          "kpmg.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Taxable investment — monitor Israeli high-tech tax reform (announced Nov 2, 2025). Proposes capital gains exemption for foreign VC investors and reduces carried interest tax for foreign GPs to 10%. Subject to Knesset approval. If enacted, materially improves after-tax returns.",
         "known_false_positive_patterns": []
       },
       "fund_profile": {
         "gp": "Red Dot Capital Partners",
         "fund_structure": "drawdown",
         "strategy": "venture_fund"
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "silverhawk_incline_energy",
@@ -3659,33 +4082,36 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Silverhawk Capital Partners LLC",
+        "domicile": "United States"
       },
       "aliases": [
         "Silverhawk Incline Energy"
       ],
       "description": {
-        "one_line": "LP commitment in Silverhawk/Incline Energy drawdown fund vehicle targeting energy sector investments."
+        "one_line": "Silverhawk Capital Partners feeder fund providing LP access to Incline Niobrara Partners LP (Fund I). Incline acquires, manages, and develops working, mineral, and overriding royalty interests in US oil & gas, initially focused on the DJ Basin. Silverhawk GP: Ted Gardner."
       },
       "investment_context": {
-        "thesis_summary": "Energy sector exposure through structured drawdown fund with co-investment or feeder characteristics. Thesis tracks Incline Energy Partners III dynamics and sector fundamentals.",
-        "why_we_own_it": "Portfolio energy sector allocation via established Silverhawk/Incline Energy partnership structure.",
-        "key_debate": "Clarity on vehicle structure—co-investment vs. feeder—and correlation with Incline Energy Partners III performance.",
+        "thesis_summary": "Feeder vehicle managed by Silverhawk Capital Partners (Ted Gardner, GP) providing access to Incline Niobrara Partners LP (Fund I, 2015). Incline is a Denver-based asset manager specializing in acquisition and development of working, mineral, and overriding royalty interests. Fund I focused on DJ Basin. Incline management team (William Francis, Andrew Louis) has 80+ years combined experience across major US shale plays.",
+        "why_we_own_it": "Portfolio energy sector allocation via Silverhawk feeder structure into Incline's inaugural institutional fund. Royalty/mineral interest strategy provides commodity exposure with lower operating risk than direct E&P.",
+        "key_debate": "Fund I performance as Incline's first institutional vehicle. DJ Basin concentration risk. Feeder structure adds a layer of fees and complexity.",
         "risk_tags": [
           "energy_sector",
           "drawdown_fund",
           "illiquidity",
           "commodity_exposure",
-          "structure_uncertainty"
+          "feeder_fund_structure",
+          "dj_basin_concentration",
+          "first_institutional_fund"
         ],
         "thesis_keywords": [
-          "Incline Energy Partners III",
-          "energy sector dynamics",
-          "LP commitment",
-          "co-investment",
-          "feeder fund",
-          "drawdown capital calls"
+          "Incline_Niobrara_Partners",
+          "DJ_Basin",
+          "mineral_royalty_interests",
+          "working_interests",
+          "Silverhawk_feeder",
+          "Ted_Gardner",
+          "oil_gas_shale"
         ]
       },
       "monitoring_profile": {
@@ -3704,35 +4130,80 @@
         "recency_days": 30,
         "memory_days": 60
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "silverhawk_incline_energy_ted_gardner",
+          "name": "Ted Gardner",
+          "title": "Co-Founder & Managing Partner, Silverhawk Capital Partners",
+          "priority": "high",
+          "relevance": "Co-founded Silverhawk Capital Partners in 2005. Previously Managing Partner of Wachovia Capital Partners (1989-2002). Director of Incline Energy Partners, Kinder Morgan (KMI), and other energy companies. Formerly VP in M&A at Kidder Peabody. GP of the feeder fund providing our access to Incline.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "silverhawk_incline_energy_william_francis",
+          "name": "William Francis",
+          "title": "Managing Partner, Incline Energy Partners",
+          "priority": "high",
+          "relevance": "Co-manages Incline Energy Partners. Previously at Dale Resources. BA from University of Oklahoma (2007). Leads acquisition and development strategy across US shale plays.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "silverhawk_incline_energy_andrew_louis",
+          "name": "Andrew Louis",
+          "title": "Managing Partner, Incline Energy Partners",
+          "priority": "high",
+          "relevance": "Co-manages Incline Energy Partners. Previously at Athlon Energy and Citi. MBA in Energy Finance from UT Austin McCombs. Based in Fort Worth.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
-          "Silverhawk Incline Energy",
-          "Silverhawk energy fund"
+          "Silverhawk Capital Partners",
+          "Incline Energy Partners",
+          "Incline Niobrara Partners",
+          "Ted Gardner Silverhawk",
+          "William Francis Incline Energy"
         ],
         "search_terms_exclude": [
-          "Silverhawk Capital Management",
-          "Incline Energy upstream",
-          "renewable energy"
+          "Silverhawk Aviation",
+          "renewable energy",
+          "Silverhawk drone"
         ],
         "disambiguation_terms": [
-          "Silverhawk Incline Energy vehicle",
-          "Incline Energy Partners III feeder",
-          "energy drawdown structure"
+          "Silverhawk Capital Partners feeder",
+          "Incline Niobrara Partners Fund I",
+          "DJ Basin minerals",
+          "Ted Gardner",
+          "Denver energy"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "silverhawkcapitalpartners.com",
+          "inclinelp.com",
+          "pitchbook.com",
+          "energycouncil.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -3742,10 +4213,11 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "Silverhawk / Incline Energy",
+        "gp": "Silverhawk Capital Partners LLC",
         "fund_structure": "drawdown",
-        "strategy": "energy_drawdown_fund"
-      }
+        "strategy": "energy_royalty_fund"
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "silverhawk_incline_energy_ii",
@@ -3756,33 +4228,38 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Silverhawk Capital Partners LLC",
+        "domicile": "United States"
       },
       "aliases": [
         "Silverhawk Incline Energy II"
       ],
       "description": {
-        "one_line": "Second drawdown fund vehicle from Silverhawk and Incline Energy partnership focused on energy investments."
+        "one_line": "Silverhawk Capital Partners feeder fund providing LP access to Incline Energy Partners II LP ($350M, 2022 vintage). Expanded from DJ Basin into Williston, Permian, and Haynesville basins. Silverhawk GP: Ted Gardner."
       },
       "investment_context": {
-        "thesis_summary": "Continuation of established Silverhawk/Incline Energy strategy with proven monitoring framework. LP exposure to energy sector through structured drawdown vehicle.",
-        "why_we_own_it": "Strategic follow-on commitment leveraging existing partnership and operational oversight infrastructure.",
-        "key_debate": "Capital deployment timing, energy market cyclicality, and fund performance relative to first vehicle.",
+        "thesis_summary": "Feeder vehicle managed by Silverhawk Capital Partners (Ted Gardner, GP) providing access to Incline Energy Partners II LP ($350M, 2022). Expanded acquisition program from DJ Basin into Williston, Permian, and Haynesville shale plays. Continuation of royalty/mineral interest strategy with broader geographic diversification.",
+        "why_we_own_it": "Follow-on commitment via Silverhawk feeder into Incline's second institutional fund. Geographic expansion into Permian, Williston, and Haynesville diversifies basin risk from Fund I.",
+        "key_debate": "Multi-basin expansion increases complexity. $350M fund size step-up from Fund I. Feeder structure fees. Can Incline replicate DJ Basin success across new geographies?",
         "risk_tags": [
-          "drawdown_timing",
           "energy_sector",
-          "fund_concentration",
+          "drawdown_fund",
           "illiquidity",
-          "deployment_risk"
+          "commodity_exposure",
+          "feeder_fund_structure",
+          "multi_basin_execution",
+          "fund_size_step_up"
         ],
         "thesis_keywords": [
-          "drawdown_fund",
-          "energy_investment",
-          "Silverhawk",
-          "Incline_Energy",
-          "capital_call",
-          "LP_commitment"
+          "Incline_Energy_Partners_II",
+          "$350M_fund",
+          "DJ_Basin",
+          "Williston",
+          "Permian",
+          "Haynesville",
+          "mineral_royalty_interests",
+          "Silverhawk_feeder",
+          "Ted_Gardner"
         ]
       },
       "monitoring_profile": {
@@ -3801,36 +4278,81 @@
         "recency_days": 30,
         "memory_days": 60
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "silverhawk_incline_energy_ii_ted_gardner",
+          "name": "Ted Gardner",
+          "title": "Co-Founder & Managing Partner, Silverhawk Capital Partners",
+          "priority": "high",
+          "relevance": "Co-founded Silverhawk Capital Partners in 2005. Previously Managing Partner of Wachovia Capital Partners (1989-2002). Director of Incline Energy Partners, Kinder Morgan (KMI), and other energy companies. Formerly VP in M&A at Kidder Peabody. GP of the feeder fund providing our access to Incline.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "silverhawk_incline_energy_ii_william_francis",
+          "name": "William Francis",
+          "title": "Managing Partner, Incline Energy Partners",
+          "priority": "high",
+          "relevance": "Co-manages Incline Energy Partners. Previously at Dale Resources. BA from University of Oklahoma (2007). Leads acquisition and development strategy across US shale plays.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "silverhawk_incline_energy_ii_andrew_louis",
+          "name": "Andrew Louis",
+          "title": "Managing Partner, Incline Energy Partners",
+          "priority": "high",
+          "relevance": "Co-manages Incline Energy Partners. Previously at Athlon Energy and Citi. MBA in Energy Finance from UT Austin McCombs. Based in Fort Worth.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
-          "Silverhawk Incline Energy II"
+          "Silverhawk Capital Partners",
+          "Incline Energy Partners II",
+          "Ted Gardner Silverhawk",
+          "William Francis Incline Energy",
+          "Incline Energy Permian Williston"
         ],
         "search_terms_exclude": [
-          "Silverhawk_Aviation",
+          "Silverhawk Aviation",
           "Incline_Tech",
-          "Silverhawk_Capital_I",
-          "energy_ETF"
+          "energy_ETF",
+          "Silverhawk drone"
         ],
         "disambiguation_terms": [
-          "Silverhawk_Incline_Energy_II",
-          "second_vehicle",
-          "drawdown_structure",
-          "energy_partnership"
+          "Silverhawk Capital Partners feeder",
+          "Incline Energy Partners II $350M",
+          "Permian Williston Haynesville",
+          "Ted Gardner",
+          "Denver energy"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "silverhawkcapitalpartners.com",
+          "inclinelp.com",
+          "pitchbook.com",
+          "energycouncil.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -3840,35 +4362,58 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "Silverhawk / Incline Energy",
+        "gp": "Silverhawk Capital Partners LLC",
         "fund_structure": "drawdown",
-        "strategy": "energy_fund"
-      }
+        "strategy": "energy_royalty_fund"
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "waverley",
-      "holding_name": "Waverley",
-      "display_name": "Waverley",
+      "holding_name": "Waverley Capital Fund I",
+      "display_name": "Waverley Capital Fund I",
       "asset_type": "drawdown_fund",
-      "subtype": "",
+      "subtype": "media_venture_fund",
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Waverley Capital LLC",
+        "domicile": "United States"
       },
       "aliases": [
-        "Waverley"
+        "Waverley",
+        "Waverley Capital Fund I"
       ],
       "description": {
-        "one_line": ""
+        "one_line": "LP commitment in Waverley Capital Fund I (~$100M, 2017 vintage). Media, entertainment, and sports-focused VC co-founded by Edgar Bronfman Jr. (ex-CEO Warner Music Group / Seagram-Universal) and Daniel Leff (ex-Globespan Capital / Redpoint Ventures). 30+ portfolio companies including Roku, Headspace, The Athletic, Pluto TV, Wondery, FuboTV, PFL, Matterport. LP base of C-level media/tech executives serves as extended diligence and business development network."
       },
       "investment_context": {
-        "thesis_summary": "[TO BE POPULATED — insufficient public information to identify the specific entity. Please provide: full fund name, GP, strategy, vintage, and investment thesis.]",
-        "why_we_own_it": "",
-        "key_debate": "",
-        "risk_tags": [],
-        "thesis_keywords": []
+        "thesis_summary": "Early-to-mid-stage VC focused exclusively on the $1T+ global media, entertainment, and sports industries. Fund I (~$100M, 2017). Portfolio of 30+ companies including multiple notable exits/outcomes: Roku (public), Pluto TV (acquired by Paramount), Wondery (acquired by Amazon), The Athletic (acquired by NYT), Headspace (public via SPAC). Bronfman's industry relationships and LP base of C-level media executives provide proprietary deal flow and portfolio support. Small team (3 investment professionals) but deep sector expertise.",
+        "why_we_own_it": "Access to differentiated media/entertainment/sports deal flow through Bronfman's industry network and Leff's VC track record. Fund I vintage (2017) is mature — monitoring for remaining exits and distributions.",
+        "key_debate": "Fund I is late-stage vintage (2017) — key question is remaining portfolio value and distribution timeline. Media sector has faced headwinds (streaming profitability, ad market cycles). Small team size (3) limits bandwidth. Strong early exits (Pluto TV, Wondery, The Athletic) set high bar for remaining portfolio.",
+        "risk_tags": [
+          "media_sector_cyclicality",
+          "illiquidity",
+          "late_vintage_2017",
+          "small_team_risk",
+          "concentration_media_entertainment",
+          "streaming_profitability_pressure",
+          "distribution_timing"
+        ],
+        "thesis_keywords": [
+          "media_entertainment_sports",
+          "Edgar_Bronfman_Jr",
+          "Warner_Music_Group",
+          "Roku",
+          "Pluto_TV_Paramount",
+          "Wondery_Amazon",
+          "The_Athletic_NYT",
+          "Headspace",
+          "FuboTV",
+          "$1T_media_market",
+          "Fund_I_2017",
+          "late_vintage_distributions"
+        ]
       },
       "monitoring_profile": {
         "priority_event_types": [
@@ -3886,32 +4431,72 @@
         "recency_days": 30,
         "memory_days": 60
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "waverley_edgar_bronfman_jr",
+          "name": "Edgar Bronfman Jr.",
+          "title": "Co-Founder, Chairman & General Partner",
+          "priority": "high",
+          "relevance": "Co-founded Waverley Capital in 2017. Previously Chairman & CEO of Warner Music Group (Fortune Most Admired 2007). Former CEO of Seagram/Universal. Deep media industry relationships drive proprietary deal flow. Key person risk.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "waverley_daniel_leff",
+          "name": "Daniel Leff",
+          "title": "Co-Founder & Managing Partner",
+          "priority": "high",
+          "relevance": "Co-founded Waverley Capital in 2017. Previously Partner at Globespan Capital Partners, Sevin Rosen Funds, and Redpoint Ventures. Engineering, marketing, and strategic investment roles at Intel. Drives investment process and portfolio management.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
-          "Waverley fund"
+          "Waverley Capital",
+          "Edgar Bronfman Waverley",
+          "Daniel Leff Waverley",
+          "Waverley Capital portfolio",
+          "Waverley Capital media fund"
         ],
         "search_terms_exclude": [
-          "reddit",
-          "stocktwits",
-          "price target roundup",
-          "job posting",
-          "sponsored content"
+          "Waverley Capital Acquisition Corp",
+          "Waverly Advisors",
+          "Waverley Council",
+          "Waverley Street"
         ],
-        "disambiguation_terms": [],
+        "disambiguation_terms": [
+          "Waverley Capital media VC",
+          "Edgar Bronfman Jr",
+          "Daniel Leff",
+          "media entertainment sports",
+          "Fund I 2017"
+        ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "waverleycapital.com",
+          "techcrunch.com",
+          "variety.com",
+          "pitchbook.com",
+          "musicbusinessworldwide.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -3921,10 +4506,11 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "Waverley",
+        "gp": "Waverley Capital LLC",
         "fund_structure": "drawdown",
-        "strategy": ""
-      }
+        "strategy": "media_venture_fund"
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "brisas_holdings",
