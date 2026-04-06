@@ -1472,19 +1472,20 @@
       "subtype": "emerging_markets_credit_fund",
       "status": "active",
       "priority_tier": "medium",
+      "last_updated": "2026-04-06",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Contrarian Capital Management, LLC",
+        "domicile": "Greenwich, CT"
       },
       "aliases": [
         "Contrarian Emerging Markets LP"
       ],
       "description": {
-        "one_line": "Greenwich-based evergreen LP specializing in opportunistic distressed credit and special situations in emerging markets."
+        "one_line": "Evergreen EM distressed credit fund ($1.887B AUM) managed by Contrarian Capital (~$5B firm AUM); specialist team with offices in Greenwich, London, Paris, São Paulo, and Hong Kong."
       },
       "investment_context": {
         "thesis_summary": "Capture manager alpha in illiquid EM credit through Contrarian's specialist team and opportunistic restructuring expertise. Value lies in illiquid dislocations not available via passive EM credit exposure.",
-        "why_we_own_it": "Access to experienced EM distressed credit specialist with stable 40+ year senior team and $600M AUM.",
+        "why_we_own_it": "Access to experienced EM distressed credit specialist (Xiao Song managing strategy since 2006 inception) within a stable founding team (Bauer/Stanton together since 1986). Fund AUM $1.887B; firm manages ~$5B across strategies with global research offices.",
         "key_debate": "Ability to identify and execute on EM credit dislocations amid macro volatility and geopolitical risks.",
         "risk_tags": [
           "emerging_markets_credit",
@@ -1496,16 +1497,19 @@
           "geopolitical_exposure"
         ],
         "thesis_keywords": [
-          "EM credit events",
-          "distressed credit",
-          "special situations",
-          "restructuring activity",
-          "EM credit benchmarks",
-          "Contrarian Capital",
-          "fund performance",
-          "senior team stability",
-          "illiquid credit",
-          "opportunistic investing"
+          "EM_credit_events",
+          "distressed_credit",
+          "special_situations",
+          "restructuring_activity",
+          "sovereign_restructuring",
+          "creditor_committee",
+          "EM_credit_benchmarks",
+          "Contrarian_Capital",
+          "senior_team_stability",
+          "illiquid_credit",
+          "opportunistic_investing",
+          "Latin_America",
+          "Asia_credit"
         ]
       },
       "monitoring_profile": {
@@ -1527,9 +1531,9 @@
         {
           "person_id": "contrarian_emerging_markets_lp_xiao_song",
           "name": "Xiao Song",
-          "title": "Portfolio Manager, EM Strategy",
+          "title": "Managing Director & Portfolio Manager, EM Strategy",
           "priority": "high",
-          "relevance": "Has managed the Emerging Markets strategy since its inception in 2006. Joined Contrarian in 2003. His continuity is a core part of the GP's pitch — any departure would be a significant event warranting reassessment.",
+          "relevance": "Has managed the Emerging Markets strategy since its inception in 2006. Joined Contrarian in 2003 from Merrill Lynch M&A. Responsible for all EM sourcing, investing, and research. Has served on numerous creditor committees. BS Finance UIUC, fluent Mandarin. His continuity is a core part of the GP's pitch — any departure would be a significant event warranting reassessment.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -1540,7 +1544,7 @@
           "name": "Jon Bauer",
           "title": "Founding Partner & PM",
           "priority": "medium",
-          "relevance": "Co-founded Contrarian in 1995. Senior PM on the firm's broader distressed/credit strategies. While not directly managing the EM fund, his presence at the firm level signals overall strategic stability.",
+          "relevance": "Co-founded Contrarian in 1995. Has been managing credit portfolios with Stanton since 1986. Senior PM on the firm's broader distressed/credit strategies. While not directly managing the EM fund, his presence at the firm level signals overall strategic stability.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -1551,7 +1555,18 @@
           "name": "Janice Stanton",
           "title": "President & Founding Partner",
           "priority": "high",
-          "relevance": "Co-founder, manages corporate investment activities alongside Bauer. Key to firm-level continuity.",
+          "relevance": "Co-founder, manages corporate investment activities alongside Bauer since 1986. Key to firm-level continuity.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "contrarian_emerging_markets_lp_gil_tenzer",
+          "name": "Gil Tenzer",
+          "title": "Founding Partner & Director of Real Estate Investments",
+          "priority": "low",
+          "relevance": "Third co-founder (1995), joined Bauer/Stanton in 1993. Directs Contrarian's real estate investing. Part of the founding team stability story. Previously Co-Head of High-Yield Real Estate at Oppenheimer. Wharton MBA.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -1561,6 +1576,7 @@
       "search_config": {
         "search_terms_include": [
           "Contrarian Capital Management",
+          "Contrarian Capital",
           "Contrarian Emerging Markets",
           "EM distressed credit",
           "Xiao Song Contrarian"
@@ -1584,7 +1600,9 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "contrariancapital.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "evergreen_fund_standard"
       },
@@ -1601,7 +1619,7 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "",
+        "gp": "Contrarian Capital Management, LLC",
         "fund_structure": "evergreen",
         "strategy": "emerging_markets_credit_fund"
       }
@@ -1614,20 +1632,21 @@
       "subtype": "hedge_fund",
       "status": "active",
       "priority_tier": "medium",
+      "last_updated": "2026-04-06",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Fourthstone LLC",
+        "domicile": "St. Louis, MO"
       },
       "aliases": [
         "Fourthstone QP Opportunity Fund LP"
       ],
       "description": {
-        "one_line": "St. Louis-based long/short equity fund specializing in micro to mid-cap U.S. bank equities."
+        "one_line": "St. Louis-based long/short equity fund ($957M AUM) specializing in micro to mid-cap U.S. bank equities; positioned for accelerating bank M&A consolidation cycle."
       },
       "investment_context": {
-        "thesis_summary": "Exploits inefficiencies in regional and community bank valuations through concentrated specialist expertise. Targets mid-teens returns via variable net exposure and modest leverage.",
-        "why_we_own_it": "Differentiated access to skilled bank sector specialist with 13-year track record and modest leverage.",
-        "key_debate": "Regional bank sector health sensitivity to interest rates, credit quality, and M&A activity.",
+        "thesis_summary": "Exploits inefficiencies in regional and community bank valuations through concentrated specialist expertise. Bank M&A entering a favorable cycle — deal volume expected to double vs. 2025, with permissive regulatory window through 2026-27 and rate cuts supporting valuations. Targets mid-teens returns via variable net exposure and modest leverage.",
+        "why_we_own_it": "Differentiated access to skilled bank sector specialist with 16-year track record (strategy launched 2010), $957M AUM, and modest leverage. Positioned to benefit from accelerating community bank consolidation.",
+        "key_debate": "Can Fourthstone capture upside from the bank M&A wave while managing downside from credit quality deterioration and interest rate volatility in a slowing economy?",
         "risk_tags": [
           "concentration_risk",
           "leverage",
@@ -1646,8 +1665,13 @@
           "long_short",
           "Phil_Stone",
           "M&A_activity",
+          "bank_M&A_consolidation",
+          "regulatory_window",
+          "rate_cuts",
+          "small_cap_financials",
           "credit_quality",
-          "net_exposure"
+          "net_exposure",
+          "community_bank_merger"
         ]
       },
       "monitoring_profile": {
@@ -1702,6 +1726,28 @@
             "departure",
             "appointment"
           ]
+        },
+        {
+          "person_id": "fourthstone_qp_opportunity_fund_lp_patrick_kelley",
+          "name": "Patrick Kelley",
+          "title": "Senior Trader",
+          "priority": "low",
+          "relevance": "Responsible for daily equity trading operations and best execution. 20 years equity trading experience, formerly Head Equity Trader at Kennedy Capital Management.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "fourthstone_qp_opportunity_fund_lp_grant_dumler",
+          "name": "Grant Dumler",
+          "title": "Director of Operations",
+          "priority": "low",
+          "relevance": "Oversees firm operations. Supports infrastructure as fund scales.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
         }
       ],
       "search_config": {
@@ -1710,10 +1756,11 @@
           "Fourthstone Opportunity Fund",
           "Phil Stone Fourthstone",
           "regional bank hedge fund",
-          "community bank investing"
+          "community bank investing",
+          "bank M&A consolidation",
+          "community bank merger"
         ],
         "search_terms_exclude": [
-          "Fourthstone Capital",
           "long_only",
           "large_cap_banks",
           "international_banks"
@@ -1730,14 +1777,16 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "4thstone.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "evergreen_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -1747,7 +1796,7 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "",
+        "gp": "Fourthstone LLC",
         "fund_structure": "evergreen",
         "strategy": "hedge_fund"
       }
@@ -1760,20 +1809,21 @@
       "subtype": "biotech_long_short",
       "status": "active",
       "priority_tier": "medium",
+      "last_updated": "2026-04-06",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Janus Henderson Investors",
+        "domicile": "Denver, CO"
       },
       "aliases": [
         "Janus Henderson Biotech Innovation Fund"
       ],
       "description": {
-        "one_line": "Janus Henderson's actively managed biotech long/short fund investing across development to profitable stages."
+        "one_line": "Janus Henderson's capacity-constrained biotech long/short fund (~$2.1B AUM, closed to new investors early 2025); no annual loss since 2020 inception. Led by Andy Acker's Health Care team."
       },
       "investment_context": {
-        "thesis_summary": "Biotech innovation rewards active stock-picking across development cycles. Value-at-Risk framework manages drug catalyst volatility. Thrives in declining rate environments.",
-        "why_we_own_it": "Exposure to biotech sector innovation with professional risk management and capacity-constrained performance.",
-        "key_debate": "Can active biotech stock selection outperform amid rising rates and clinical trial binary risks?",
+        "thesis_summary": "Biotech innovation rewards active stock-picking across development cycles. Fund closed to new investors (early 2025) signals capacity discipline. Sector tailwinds include strong FDA pipeline (46 novel approvals in 2025), accelerating pharma M&A, GLP-1/obesity market expansion to $100B by 2030, and AI drug discovery adoption.",
+        "why_we_own_it": "Exceptional track record (no annual loss since 2020 inception, +147% inaugural year, +40.6% in 2023) with professional VaR-based risk management. Capacity-constrained at ~$2.1B AUM. Deep scientific bench (team includes Harvard, Stanford, MIT PhDs).",
+        "key_debate": "Can the fund sustain outsized returns at $2.1B scale while closed, and will pharma M&A and GLP-1 tailwinds offset potential sector rotation away from biotech?",
         "risk_tags": [
           "regulatory_binary",
           "interest_rate_sensitivity",
@@ -1784,14 +1834,21 @@
           "catalyst_driven"
         ],
         "thesis_keywords": [
-          "FDA approval cycles",
-          "clinical trial readouts",
-          "biotech sector sentiment",
-          "interest rate environment",
-          "fund capacity",
-          "position sizing",
-          "drug development",
-          "value at risk"
+          "FDA_approval_cycles",
+          "clinical_trial_readouts",
+          "biotech_sector_sentiment",
+          "GLP-1",
+          "oral_obesity",
+          "AI_drug_discovery",
+          "biotech_M&A",
+          "China_pharma_deals",
+          "gene_therapy",
+          "fund_closure",
+          "capacity_discipline",
+          "fund_capacity",
+          "position_sizing",
+          "drug_development",
+          "value_at_risk"
         ]
       },
       "monitoring_profile": {
@@ -1815,7 +1872,7 @@
           "name": "Andy Acker",
           "title": "Portfolio Manager, Health Care Team Lead",
           "priority": "high",
-          "relevance": "Senior PM heading the biotech strategy team. Combined with the team, over 67 years of investing experience. His strategic direction drives the fund's sector positioning. Any PM change would be material.",
+          "relevance": "Senior PM heading the biotech strategy team since 2007. Harvard biochem (magna cum laude), Harvard MBA. Combined with the team, over 67 years of investing experience. His strategic direction drives the fund's sector positioning. Any PM change would be material.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -1826,7 +1883,7 @@
           "name": "Daniel Lyons",
           "title": "Portfolio Manager",
           "priority": "high",
-          "relevance": "Co-PM on the biotech strategy alongside Acker.",
+          "relevance": "Co-PM on the biotech strategy alongside Acker since 2018; research analyst on the team since 2000. Rice biochemistry (magna cum laude), Stanford PhD immunology, postdoctoral research with Nobel Laureate at University of Colorado.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -1837,7 +1894,7 @@
           "name": "Agustin Mohedas",
           "title": "Portfolio Manager & Research Analyst",
           "priority": "high",
-          "relevance": "PM and analyst focused primarily on the biotech sector. Joined Janus Henderson in 2019 from Eventide Asset Management. Active in public commentary on biopharma catalysts.",
+          "relevance": "PM and analyst focused primarily on the biotech sector. Joined Janus Henderson in 2019 from Eventide Asset Management. Texas A&M BME (summa cum laude), Harvard-MIT PhD in medical engineering/medical physics. Active in public commentary on biopharma catalysts.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -1861,7 +1918,10 @@
           "Janus Henderson Biotech",
           "Andy Acker biotech",
           "Janus Henderson biotech innovation",
-          "biotech hedge fund"
+          "biotech hedge fund",
+          "GLP-1 obesity",
+          "biotech M&A",
+          "FDA approval 2026"
         ],
         "search_terms_exclude": [
           "Henderson biotech ETF",
@@ -1881,14 +1941,16 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "janushenderson.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "evergreen_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -1898,7 +1960,7 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "",
+        "gp": "Janus Henderson Investors",
         "fund_structure": "evergreen",
         "strategy": "biotech_long_short"
       }
@@ -1911,20 +1973,21 @@
       "subtype": "hedge_fund_feeder",
       "status": "active",
       "priority_tier": "medium",
+      "last_updated": "2026-04-06",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Marcho Partners LLP",
+        "domicile": "London, UK"
       },
       "aliases": [
         "Marcho Partners Feeder Fund",
         "Marcho Partners Feeder Fund (Delaware) LP"
       ],
       "description": {
-        "one_line": "Feeder fund providing allocation to Marcho Partners, a London hedge fund investing in ex-US/ex-China technology stocks."
+        "one_line": "London-based hedge fund (~$1.5B portfolio) investing in ex-US/ex-China technology stocks across Europe, India, Latin America, and Southeast Asia. Strategic backing from Sienna Capital/GBL (€175M committed)."
       },
       "investment_context": {
         "thesis_summary": "High-conviction bet on global tech innovation outside dominant US-China markets. Concentrated portfolio targeting EM fintech, semiconductors, and regional tech leaders across Europe, Canada, India, and Southeast Asia.",
-        "why_we_own_it": "Exposure to underexplored technology opportunities in emerging markets with experienced hedge fund manager.",
+        "why_we_own_it": "Access to experienced ex-US/ex-China tech specialist (Anderson: Princeton, Stanford GSB, Social Capital, Stonebrook) with strategic backing from Sienna Capital/GBL (€175M committed). Targets highest-growth tech opportunities in underexplored geographies.",
         "key_debate": "Can concentrated ex-US tech thesis outperform amid geopolitical fragmentation, currency volatility, and China tech restrictions?",
         "risk_tags": [
           "concentration_risk",
@@ -1937,16 +2000,22 @@
           "sector_concentration_tech"
         ],
         "thesis_keywords": [
-          "Marcho Partners",
-          "ex-US tech",
-          "emerging market fintech",
+          "Marcho_Partners",
+          "ex-US_tech",
+          "ex-China_tech",
+          "emerging_market_fintech",
           "MercadoLibre",
-          "Taiwan Semiconductor",
-          "Nu Holdings",
+          "Taiwan_Semiconductor",
+          "Nu_Holdings",
           "DLocal",
-          "EM technology",
-          "geographic diversification",
-          "hedge fund strategy"
+          "India_tech",
+          "Southeast_Asia",
+          "Japan_tech",
+          "Middle_East",
+          "Sienna_Capital",
+          "GBL",
+          "geographic_diversification",
+          "Rest_of_World_tech"
         ]
       },
       "monitoring_profile": {
@@ -1970,7 +2039,7 @@
           "name": "Carl Anderson",
           "title": "Founder & CIO",
           "priority": "high",
-          "relevance": "Sole founder and Chief Investment Officer. Former partner at Social Capital (Chamath Palihapitiya's firm), previously at Glynn Capital Management and Stonebrook Fund Management. Stanford GSB. His investment judgment IS the product — a single-manager concentrated fund. Any departure or health issue would necessitate immediate reassessment.",
+          "relevance": "Sole founder and Chief Investment Officer. Princeton BA Economics, Stanford GSB MBA. Co-founded AllAdvantage.com, then Partner at Stonebrook Fund Management (2001-2008, global tech/media/telecom L/S equity), then Partner at Social Capital (Chamath Palihapitiya's firm), also at Glynn Capital Management. His investment judgment IS the product — a single-manager concentrated fund. Any departure or health issue would necessitate immediate reassessment.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -1984,7 +2053,8 @@
           "Marcho Partners",
           "Carl Anderson Marcho",
           "Marcho Partners 13F",
-          "ex-US tech investing"
+          "ex-US tech investing",
+          "Sienna Capital Marcho"
         ],
         "search_terms_exclude": [
           "Marcho (Italian)",
@@ -2003,14 +2073,16 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "marchopartners.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "evergreen_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
@@ -2020,7 +2092,7 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "",
+        "gp": "Marcho Partners LLP",
         "fund_structure": "evergreen",
         "strategy": "hedge_fund_feeder"
       }
@@ -2033,20 +2105,21 @@
       "subtype": "emerging_market_fund",
       "status": "active",
       "priority_tier": "medium",
+      "last_updated": "2026-04-06",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "NTAsset (Cayman) Ltd",
+        "domicile": "Bangkok, Thailand"
       },
       "aliases": [
         "NT Asian Discovery (US) Fund",
         "NT Asian Discovery Fund"
       ],
       "description": {
-        "one_line": "Bangkok-based Asian small/mid-cap discovery fund with 20-year track record and $658M AUM."
+        "one_line": "Bangkok-based Asian small/mid-cap discovery fund (inception 2006, ~$658M AUM) with ~14% annualized returns, nearly 3x MSCI Asia ex-Japan over 10 years. NTAsset also manages NTAsian Emerging Leaders fund."
       },
       "investment_context": {
         "thesis_summary": "Bottom-up stock picker targeting undervalued, under-researched small-caps in Asia ex-Japan with strong balance sheets and internal cash generation. Historical 13-14% annual returns via concentrated portfolio and low turnover.",
-        "why_we_own_it": "Access to undiscovered Asian small-cap growth opportunities with proven track record and disciplined value approach.",
+        "why_we_own_it": "Access to undiscovered Asian small-cap opportunities via ground-level research (1,800+ company visits since inception). ~14% annualized returns vs. 5.43% MSCI Asia ex-Japan over comparable period. Disciplined value approach with low turnover.",
         "key_debate": "Concentration risk and emerging market volatility offset by manager skill and market inefficiency in small-cap segment.",
         "risk_tags": [
           "emerging_market_risk",
@@ -2058,16 +2131,19 @@
           "performance_fee_misalignment"
         ],
         "thesis_keywords": [
-          "Asian small-cap",
+          "Asian_small_cap",
           "undervalued",
-          "under-researched",
-          "bottom-up",
-          "internal cash flow",
-          "return on capital",
-          "low turnover",
-          "concentrated portfolio",
+          "under_researched",
+          "bottom_up",
+          "internal_cash_flow",
+          "return_on_capital",
+          "strong_balance_sheets",
+          "low_turnover",
+          "concentrated_portfolio",
           "Bangkok",
-          "Asia ex-Japan"
+          "Asia_ex_Japan",
+          "MSCI_Asia_ex_Japan",
+          "NTAsian_Emerging_Leaders"
         ]
       },
       "monitoring_profile": {
@@ -2091,7 +2167,7 @@
           "name": "Kenneth Ng",
           "title": "Co-Founder & CIO",
           "priority": "high",
-          "relevance": "Co-founded NTAsset (Cayman) and has co-managed the fund since its 2006 inception. Former ING Barings research veteran. CEO of the management company. His ground-level approach — visiting hundreds of companies annually across Asia — is the fund's core edge. Any succession concerns would be material.",
+          "relevance": "Co-founded NTAsset (Cayman) and has co-managed the fund since its 2006 inception. CEO of the management company. Previously at Macquarie Securities, ING Securities, Baring Securities, and Worldsec Securities. His ground-level approach — visiting hundreds of companies annually across Asia — is the fund's core edge. Also holds director role at Holmusk (health data). Any succession concerns would be material.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2104,7 +2180,7 @@
           "name": "John Thompson",
           "title": "Co-Founder & Portfolio Manager",
           "priority": "high",
-          "relevance": "Co-founded the fund with Ng. Also an ING Barings alum. Based in Bangkok. Together with Ng, has visited over 1,800 companies since inception. His continued involvement is essential to the fund's research-intensive approach.",
+          "relevance": "Co-founded the fund with Ng. Based in Bangkok. Previously at Macquarie Bank Thailand, ING Barings, ABN Amro Securities Thailand, and Nava Standard Chartered Securities. Together with Ng, has visited over 1,800 companies since inception. His continued involvement is essential to the fund's research-intensive approach.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2118,7 +2194,8 @@
           "NTAsian Discovery Fund",
           "NTAsset Cayman",
           "Kenneth Ng NTAsian",
-          "Asian small cap fund"
+          "Asian small cap fund",
+          "NTAsian Emerging Leaders"
         ],
         "search_terms_exclude": [
           "NT Asian Discovery Europe",
@@ -2139,7 +2216,9 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "ntasset.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "evergreen_fund_standard"
       },
@@ -2156,7 +2235,7 @@
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "",
+        "gp": "NTAsset (Cayman) Ltd",
         "fund_structure": "evergreen",
         "strategy": "emerging_market_fund"
       }
