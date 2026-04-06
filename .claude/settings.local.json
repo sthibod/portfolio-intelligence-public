@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \":*)",
+      "Bash(pip install:*)",
+      "Bash(notepad \"C:\\\\Users\\\\sean.thibodeaux\\\\OneDrive - Gainesway Farm\\\\weekly_memo\\\\.env\")",
+      "Bash(python weekly_memo.py --holding \"Celcuity\" --no-email)",
+      "Bash(python -c \"from dotenv import load_dotenv; load_dotenv\\(\\); import os; key=os.environ.get\\(''ANTHROPIC_API_KEY'',''''\\); print\\(f''Key length: {len\\(key\\)}, starts with: {key[:7]}...'' if len\\(key\\)>7 else f''Key value: \"\"{key}\"\"''\\)\")",
+      "Bash(gh auth:*)",
+      "Bash(gh repo:*)",
+      "Bash({ read:*)",
+      "Bash(gh secret:*)",
+      "Bash(python weekly_memo.py --output memo_output.md)",
+      "Bash(gh workflow:*)",
+      "Bash(gh run:*)",
+      "Bash(python weekly_memo.py --test --no-email --output memo_output.md)",
+      "mcp__scheduled-tasks__list_scheduled_tasks",
+      "Bash(python -c \"import markdown\")",
+      "Bash(where pandoc:*)",
+      "Bash(where wkhtmltopdf:*)",
+      "Bash(python -c \"import weasyprint\")",
+      "Bash(where msedge:*)",
+      "Bash(where \"C:\\\\Program Files \\(x86\\)\\\\Microsoft\\\\Edge\\\\Application\\\\msedge.exe\")",
+      "Read(//c/Program Files \\(x86\\)/Microsoft/Edge/Application/**)",
+      "Bash(\"/c/Program Files \\(x86\\)/Microsoft/Edge/Application/msedge.exe\" --headless=new --print-to-pdf=\"C:\\\\Users\\\\sean.thibodeaux\\\\OneDrive - Gainesway Farm\\\\weekly_memo\\\\memo_output.pdf\" --no-pdf-header-footer \"file:///C:/Users/sean.thibodeaux/OneDrive%20-%20Gainesway%20Farm/weekly_memo/memo_output.html\")",
+      "Bash(python -c \"import py_compile; py_compile.compile\\(''weekly_memo.py'', doraise=True\\); print\\(''Syntax OK''\\)\")",
+      "Bash(ls -la \"C:\\\\Users\\\\sean.thibodeaux\\\\OneDrive - Gainesway Farm\\\\weekly_memo\\\\memo_output\"*)",
+      "Bash(gh pr:*)",
+      "Bash(python migrate_portfolio.py)",
+      "Bash(echo $ANTHROPIC_API_KEY)",
+      "Bash(python -c \"from dotenv import load_dotenv; import os; load_dotenv\\(''.env''\\); key = os.environ.get\\(''ANTHROPIC_API_KEY'', ''NOT SET''\\); print\\(f''Key starts with: {key[:15]}...'' if len\\(key\\) > 15 else f''Key: {key}''\\)\")",
+      "Bash(cp portfolio_combined.json portfolio_combined_v1_backup.json)",
+      "Bash(cp portfolio_combined_v2.json portfolio_combined.json)",
+      "Bash(python weekly_memo.py --test --holding \"IAMGOLD\" --no-email --no-memory)",
+      "WebSearch"
+    ]
+  }
+}

@@ -1,0 +1,1396 @@
+{
+  "Public Equities": [
+    {
+      "holding_name": "Equinox Gold Corp.",
+      "ticker": "EQX",
+      "holding_type": "public_equity",
+      "key_persons": [
+        {
+          "name": "Darren Hall",
+          "title": "CEO & Director",
+          "relevance": "New CEO as of July 2025, formerly CEO of Calibre Mining. Driving shift from high-growth consolidator to operational execution and portfolio optimization. Key figure for strategic direction and potential Latin America asset divestitures."
+        },
+        {
+          "name": "Peter Hardie",
+          "title": "CFO",
+          "relevance": "Oversees capital allocation, dividend policy, and buyback execution. Manages balance sheet post-Calibre merger. Initiated inaugural quarterly dividend."
+        },
+        {
+          "name": "David Schummer",
+          "title": "COO",
+          "relevance": "Former EVP Operations, appointed COO concurrent with Hall's CEO appointment. Responsible for operational execution across all mine sites, particularly Greenstone and Valentine ramp-ups."
+        },
+        {
+          "name": "Ross Beaty",
+          "title": "Chairman",
+          "relevance": "Founding chairman, large shareholder, and strategic visionary. His involvement or any change in role would signal a major strategic shift."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Mid-tier gold producer transitioning from high-growth consolidation phase to operational execution under new management. Key catalysts: (1) Greenstone ramp-up to 250-300K oz guided in 2026 at $1,750-$1,850 AISC, (2) Valentine mine achieving nameplate throughput by Q2 2026 with 150-200K oz guided, (3) inaugural dividend + 5% buyback authorization signaling capital return inflection. Key risks: execution risk on two simultaneous mine ramp-ups, potential non-core Latin America asset sales (Brazil classified as discontinued operations), and gold price sensitivity. Company exited 2025 with $430M cash and reduced net debt from ~$1.4B to ~$75M \u2014 balance sheet dramatically improved. Record 922K oz produced in 2025.",
+      "search_terms": [
+        "Equinox Gold",
+        "EQX",
+        "Greenstone Gold Mine",
+        "Valentine Gold Mine",
+        "Calibre Mining merger"
+      ]
+    },
+    {
+      "holding_name": "IAMGOLD Corp.",
+      "ticker": "IAG",
+      "holding_type": "public_equity",
+      "key_persons": [
+        {
+          "name": "Renaud Adams",
+          "title": "President & CEO",
+          "relevance": "Appointed April 2023, formerly CEO of New Gold and Richmont Mines. Leading IAMGOLD through C\u00f4t\u00e9 Gold ramp-up, the company's transformational asset. Any departure would be a significant negative signal given operational complexity."
+        },
+        {
+          "name": "Maarten Theunissen",
+          "title": "CFO",
+          "relevance": "Appointed permanently in March 2023 after serving as interim. Instrumental in securing C\u00f4t\u00e9 construction financing. Manages balance sheet through capital-intensive ramp period."
+        },
+        {
+          "name": "Maryse B\u00e9langer",
+          "title": "Chair of the Board",
+          "relevance": "Former interim CEO. Provides board-level oversight of strategic direction and management accountability."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Mid-tier gold producer with C\u00f4t\u00e9 Gold as the transformational asset \u2014 one of the largest gold mines in Canada. Key catalyst is successful ramp-up and achievement of steady-state production and costs at C\u00f4t\u00e9. Monitor for: production guidance updates, AISC trajectory, and any capital raise or balance sheet concerns as the company transitions from construction-phase to free cash flow generation. Gold price thesis is a secondary driver.",
+      "search_terms": [
+        "IAMGOLD",
+        "IAG",
+        "C\u00f4t\u00e9 Gold",
+        "C\u00f4t\u00e9 mine ramp-up"
+      ]
+    },
+    {
+      "holding_name": "VanEck Gold Miners ETF",
+      "ticker": "GDX",
+      "holding_type": "fund",
+      "key_persons": [
+        {
+          "name": "Jan van Eck",
+          "title": "CEO, VanEck",
+          "relevance": "Firm leadership \u2014 relevant only if structural changes to the fund or fee adjustments are announced."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Passive gold miners index ETF providing broad exposure to senior gold producers. Likely held as a core allocation to the gold mining sector alongside single-name positions (EQX, IAG). Key drivers: gold spot price, sector-wide cost trends (energy, labor), and M&A activity among constituents. Monitor for: significant index rebalancing, large inflow/outflow shifts signaling institutional positioning, and any fee or structure changes.",
+      "search_terms": [
+        "GDX",
+        "VanEck Gold Miners",
+        "gold miners ETF",
+        "gold mining sector"
+      ]
+    },
+    {
+      "holding_name": "Celcuity Inc.",
+      "ticker": "CELC",
+      "holding_type": "public_equity",
+      "key_persons": [
+        {
+          "name": "Brian Sullivan",
+          "title": "CEO & Co-Founder",
+          "relevance": "Founder-CEO with serial entrepreneurship track record (Sterilmed sold to J&J for $330M, Recovery Engineering sold to P&G for $265M). Driving FDA strategy, commercial launch preparation, and partnering discussions for ex-US markets. His public statements on VIKTORIA-1 mutant cohort data and PDUFA preparations are high-signal."
+        },
+        {
+          "name": "Vicky Hahne",
+          "title": "CFO",
+          "relevance": "Manages cash runway ($441.5M at year-end 2025, guided to fund through 2027). Any departure or replacement would signal financing risk. Monitor for ATM usage under the $400M S-3ASR shelf filed January 2026."
+        },
+        {
+          "name": "Eldon Mayer",
+          "title": "Chief Commercial Officer",
+          "relevance": "Leading commercial launch build-out for gedatolisib. His team's readiness is critical for revenue generation post-approval. Sales force and payer outreach largely completed per Q4 2025 call."
+        },
+        {
+          "name": "Charles (Chip) Romp",
+          "title": "Board Member (added Feb 2026)",
+          "relevance": "CEO of Secura Bio, 25+ years oncology commercialization experience. Board addition signals confidence in near-term launch. His involvement may indicate partnering or acquisition interest."
+        }
+      ],
+      "investment_context": "Binary FDA event play. Position based on VIKTORIA-1 Phase 3 trial of gedatolisib (pan-PI3K/mTOR inhibitor) in HR+/HER2- metastatic breast cancer. NDA accepted with Priority Review under Real-Time Oncology Review Program. PDUFA date: July 17, 2026. Near-term catalysts in sequence: (1) VIKTORIA-1 PIK3CA mutant cohort top-line data expected Q2 2026 \u2014 will report whether statistical significance was achieved, (2) PDUFA decision July 17, (3) potential supplemental NDA for mutant population, (4) European submission targeted Q4 2026. Key risks: CRL or advisory committee pushback on efficacy/safety, dilutive financing via ATM ($400M shelf), and competitive PI3K landscape. Cash position of $441.5M funds operations through 2027 per CFO. Company expanding commercial team and has largely completed launch infrastructure. Also monitoring VIKTORIA-2 (first-line) and CELC-G-201 (prostate cancer with darolutamide) for pipeline optionality.",
+      "search_terms": [
+        "Celcuity",
+        "CELC",
+        "gedatolisib",
+        "VIKTORIA-1",
+        "VIKTORIA-2",
+        "PDUFA",
+        "PI3K inhibitor",
+        "HR+ HER2- breast cancer"
+      ]
+    },
+    {
+      "holding_name": "JPMorgan Equity Premium Income ETF",
+      "ticker": "JEPI",
+      "holding_type": "fund",
+      "key_persons": [
+        {
+          "name": "Hamilton Reiner",
+          "title": "Portfolio Manager",
+          "relevance": "Lead PM with 39 years experience. Manages the options overlay strategy (ELN-based S&P 500 call writing). His departure would be a material event for the fund's strategy continuity."
+        },
+        {
+          "name": "Raffaele Zingone",
+          "title": "Portfolio Manager",
+          "relevance": "Co-PM with 35 years experience. Manages equity sleeve construction alongside Reiner."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Income-generating covered call ETF on S&P 500 via equity-linked notes. Likely held for monthly income distribution and lower-volatility equity exposure. ~$45B AUM. Key monitoring points: distribution yield trajectory (currently ~8% annualized), ELN counterparty structure, and fund flow dynamics. Performance will lag in strong equity rallies due to capped upside from call writing. Performs relatively well in flat-to-down markets. Tax drag is a consideration \u2014 most distributions are ordinary income, not qualified dividends. Monitor for any JPM structural changes to the ELN program or changes to the options strategy.",
+      "search_terms": [
+        "JEPI",
+        "JPMorgan Equity Premium Income",
+        "covered call ETF",
+        "Hamilton Reiner"
+      ]
+    },
+    {
+      "holding_name": "KraneShares CSI China Internet ETF",
+      "ticker": "KWEB",
+      "holding_type": "fund",
+      "key_persons": [
+        {
+          "name": "Jonathan Krane",
+          "title": "CEO, KraneShares",
+          "relevance": "Firm leadership \u2014 relevant primarily if structural changes to fund, regulatory concerns, or major AUM shifts occur."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] China internet sector ETF with concentrated exposure to names like Alibaba, Tencent, PDD, JD.com, Baidu, and other Chinese tech/internet platforms. Key drivers: Chinese regulatory policy (tech crackdown status), US-China geopolitical tensions (delisting risk, sanctions), domestic consumption recovery, and AI/tech development in China. Monitor for: PCAOB audit compliance updates, VIE structure regulatory developments, US executive orders affecting Chinese tech investment, and any constituent-level news (e.g., Alibaba restructuring, Tencent gaming approvals). Position is likely a macro/thematic bet on China tech re-rating.",
+      "search_terms": [
+        "KWEB",
+        "KraneShares China Internet",
+        "China tech ETF",
+        "CSI Overseas China Internet",
+        "Chinese ADR"
+      ]
+    },
+    {
+      "holding_name": "Take-Two Interactive Software, Inc.",
+      "ticker": "TTWO",
+      "holding_type": "public_equity",
+      "key_persons": [
+        {
+          "name": "Strauss Zelnick",
+          "title": "Chairman & CEO",
+          "relevance": "Long-tenured CEO since 2011, also manages ZelnickMedia private equity. Strategic visionary behind Take-Two's franchise portfolio. His continued leadership is core to the investment thesis. Any succession planning signals matter."
+        },
+        {
+          "name": "Karl Slatoff",
+          "title": "President",
+          "relevance": "Operational leader managing day-to-day business across labels (Rockstar, 2K, Private Division). Key to execution of GTA VI launch and pipeline management."
+        },
+        {
+          "name": "Lainie Goldstein",
+          "title": "CFO",
+          "relevance": "Manages financial guidance, cost structure, and capital allocation. Key voice on earnings calls for revenue and margin trajectory."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Likely a position built around the GTA VI launch catalyst \u2014 the most anticipated game release in industry history. Rockstar's Grand Theft Auto franchise is the highest-grossing entertainment property ever. Key catalysts: (1) GTA VI release date confirmation and marketing ramp, (2) earnings trajectory as the launch drives a step-function revenue increase, (3) recurring revenue growth from GTA Online, NBA 2K, and other live services. Key risks: further GTA VI delays, execution risk on a massive launch, and elevated valuation ahead of the event. Also monitor Zynga integration progress (acquired 2022), mobile gaming contribution, and any pipeline announcements from 2K or Private Division labels.",
+      "search_terms": [
+        "Take-Two Interactive",
+        "TTWO",
+        "GTA VI",
+        "GTA 6",
+        "Rockstar Games",
+        "Grand Theft Auto"
+      ]
+    },
+    {
+      "holding_name": "Toyota Motor Corp.",
+      "ticker": "TM",
+      "holding_type": "public_equity",
+      "key_persons": [
+        {
+          "name": "Kenta Kon",
+          "title": "President & CEO (effective April 1, 2026)",
+          "relevance": "Incoming CEO, formerly CFO and COO. Close ally and former secretary of Akio Toyoda. First non-engineer CEO since 2009. Appointment signals shift toward financial discipline and operational efficiency. His strategic priorities will define Toyota's direction on EV vs. hybrid mix, capital allocation, and cost management."
+        },
+        {
+          "name": "Koji Sato",
+          "title": "Vice Chairman & Chief Industry Officer (effective April 1, 2026)",
+          "relevance": "Outgoing CEO after 3 years, moving to newly created role focused on broader industry engagement (also chairman of JAMA). Delivered 111% total shareholder return during tenure. His continued involvement in a senior role provides continuity."
+        },
+        {
+          "name": "Akio Toyoda",
+          "title": "Chairman",
+          "relevance": "Grandson of founder, former CEO, controls strategic vision from the chairman role. Kon is a close Toyoda ally \u2014 this transition is widely seen as Toyoda maintaining influence. Any signals about Daisuke Toyoda (Akio's son, senior in software unit) matter for long-term succession."
+        },
+        {
+          "name": "Yoichi Miyazaki",
+          "title": "CFO (succeeding Kon)",
+          "relevance": "Former EVP, assuming CFO role as Kon moves to CEO. Monitor for continuity of financial discipline and capital return policies."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] World's largest automaker by sales, undergoing CEO transition effective April 1, 2026. Key thesis elements: (1) multi-pathway powertrain strategy (hybrid-centric vs. pure EV) has proven prescient as competitors pull back from all-EV timelines, (2) raised FY net profit forecast by 22% to \u00a53.57T despite tariff headwinds, (3) incoming CEO Kon brings financial rigor likely to accelerate capital returns and cost discipline. Key risks: US tariff exposure on vehicle imports, intensifying competition from Chinese OEMs (BYD) in Southeast Asia and emerging markets, and potential strategic misstep on EV timing. Monitor for: tariff policy developments (Toyota planning US hybrid production), market share trends vs. BYD, and any signals about Daisuke Toyoda's corporate ascent.",
+      "search_terms": [
+        "Toyota Motor",
+        "TM",
+        "Kenta Kon CEO",
+        "Toyota EV strategy",
+        "Toyota tariff",
+        "Toyota hybrid",
+        "BYD competition"
+      ]
+    },
+    {
+      "holding_name": "Voyager Technologies, Inc.",
+      "ticker": "VOYG",
+      "holding_type": "public_equity",
+      "key_persons": [
+        {
+          "name": "Dylan Taylor",
+          "title": "Chairman & CEO",
+          "relevance": "Founder, controlling shareholder via Class B super-voting shares (15 votes per share). Former global president of Colliers International. His vision drives the company's M&A-heavy strategy. Dual-class structure means his alignment with minority shareholders is critical to monitor."
+        },
+        {
+          "name": "Matthew Kuta",
+          "title": "Co-Founder",
+          "relevance": "Co-founding partner alongside Taylor. Involved in early-stage strategy and acquisitions."
+        },
+        {
+          "name": "Filipe De Sousa",
+          "title": "CFO",
+          "relevance": "Principal financial officer. Key for understanding burn rate, contract economics, and capital needs. Monitor for any departures or changes given post-IPO reporting complexity."
+        },
+        {
+          "name": "Lance Weber",
+          "title": "Chief Accounting Officer",
+          "relevance": "Principal accounting officer per SEC filings. Relevant for financial reporting integrity during early public company phase."
+        },
+        {
+          "name": "Shoshanna Moody",
+          "title": "Chief Administrative Officer (appointed March 2026)",
+          "relevance": "Newly appointed CAO overseeing enterprise operations, HR, compliance, and risk management. Hire signals scaling efforts. Previously at Instacart and Lyft."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Defense and space technology company, recently IPO'd on NYSE. Operates across three segments: Defense & National Security, Space Solutions, and Starlab Space Stations. Key concerns: (1) convertible note structure and dilution mechanics \u2014 monitor for any conversion events or new issuance, (2) S-8 evergreen share registration (most recent filed March 2026), (3) Class B super-voting structure concentrates control with Taylor, (4) post-IPO execution trajectory \u2014 revenue growth vs. cash burn. Company is in scaling mode (CAO hire, headcount growth). Monitor SEC filings closely \u2014 emerging growth company status means reduced disclosure requirements. Key catalysts would be major defense contract wins, Starlab milestones, or strategic partnerships. Key risks: dilution, governance concentration, and ability to convert pipeline to revenue at scale.",
+      "search_terms": [
+        "Voyager Technologies",
+        "VOYG",
+        "Dylan Taylor",
+        "Starlab Space Station",
+        "Voyager SEC filing",
+        "VOYG convertible",
+        "Voyager defense contracts"
+      ]
+    }
+  ],
+  "Evergreen Funds": [
+    {
+      "holding_name": "Contrarian Emerging Markets LP",
+      "ticker": null,
+      "holding_type": "fund",
+      "key_persons": [
+        {
+          "name": "Xiao Song",
+          "title": "Portfolio Manager, EM Strategy",
+          "relevance": "Has managed the Emerging Markets strategy since its inception in 2006. Joined Contrarian in 2003. His continuity is a core part of the GP's pitch \u2014 any departure would be a significant event warranting reassessment."
+        },
+        {
+          "name": "Jon Bauer",
+          "title": "Founding Partner & PM",
+          "relevance": "Co-founded Contrarian in 1995. Senior PM on the firm's broader distressed/credit strategies. While not directly managing the EM fund, his presence at the firm level signals overall strategic stability."
+        },
+        {
+          "name": "Janice Stanton",
+          "title": "President & Founding Partner",
+          "relevance": "Co-founder, manages corporate investment activities alongside Bauer. Key to firm-level continuity."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Allocation to Contrarian Capital's emerging markets distressed credit/special situations strategy. Fund AUM approximately $600M. Contrarian is a Greenwich-based specialist in opportunistic credit investing, 100% partner-owned with one of the most stable PM teams in the industry (senior team together since 1986). The EM strategy focuses on dislocated credit and special situations in emerging markets. Key monitoring: sovereign/corporate credit events in EM, restructuring activity, fund performance vs. EM credit benchmarks, and any changes to the senior team or fund terms. The value here is manager alpha in illiquid EM credit \u2014 not easily replicable with passive exposure.",
+      "search_terms": [
+        "Contrarian Capital Management",
+        "Contrarian Emerging Markets",
+        "EM distressed credit",
+        "Xiao Song Contrarian"
+      ]
+    },
+    {
+      "holding_name": "Fourthstone QP Opportunity Fund LP",
+      "ticker": null,
+      "holding_type": "fund",
+      "key_persons": [
+        {
+          "name": "L. Phillip Stone IV",
+          "title": "Managing Partner & Portfolio Manager",
+          "relevance": "Founder, sole owner, and decision-maker on all portfolio investments. Reviews holdings daily, weekly, and quarterly. Named one of Institutional Investor's Rising Stars in hedge funds. Previously CIO of Driven Capital Management (family office) and bank equities analyst at a L/S financial sector fund. His continued engagement IS the fund."
+        },
+        {
+          "name": "Amy Morris Stone",
+          "title": "CEO & Co-Founder",
+          "relevance": "Co-founder, board member, firm CEO. Handles investor relations and firm strategy. Previously VP of Strategy & CMO at Save-A-Lot."
+        },
+        {
+          "name": "Robin Anderson",
+          "title": "CFO & CCO",
+          "relevance": "Chief Financial Officer and Chief Compliance Officer. Key operational role. Previously CFO of PetSmart and Save-A-Lot."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Allocation to Fourthstone's flagship long/short financial sector strategy, based in St. Louis. Concentrated specialist in bank equities \u2014 micro-, small-, and mid-cap U.S. banks and thrifts. Variable net exposure with modest leverage, targeting mid-teens net returns. 13-year track record since 2010. Fund uses a combination of buy-and-hold and short-term trading. Key monitoring: U.S. regional/community bank sector health (interest rate sensitivity, credit quality, M&A), Phil Stone's public commentary on bank valuations, fund performance, and any changes to fund terms or capacity. The firm also runs a long-only Small-Cap Financials strategy. Fourthstone has been shortlisted for multiple HFMWeek awards.",
+      "search_terms": [
+        "Fourthstone",
+        "Fourthstone Opportunity Fund",
+        "Phil Stone Fourthstone",
+        "regional bank hedge fund",
+        "community bank investing"
+      ]
+    },
+    {
+      "holding_name": "Janus Henderson Biotech Innovation Fund",
+      "ticker": null,
+      "holding_type": "fund",
+      "key_persons": [
+        {
+          "name": "Andy Acker",
+          "title": "Portfolio Manager, Health Care Team Lead",
+          "relevance": "Senior PM heading the biotech strategy team. Combined with the team, over 67 years of investing experience. His strategic direction drives the fund's sector positioning. Any PM change would be material."
+        },
+        {
+          "name": "Daniel Lyons",
+          "title": "Portfolio Manager",
+          "relevance": "Co-PM on the biotech strategy alongside Acker."
+        },
+        {
+          "name": "Agustin Mohedas",
+          "title": "Portfolio Manager & Research Analyst",
+          "relevance": "PM and analyst focused primarily on the biotech sector. Joined Janus Henderson in 2019 from Eventide Asset Management. Active in public commentary on biopharma catalysts."
+        },
+        {
+          "name": "Vish Sridharan",
+          "title": "Portfolio Manager",
+          "relevance": "Co-PM on the team. Deep scientific background."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Allocation to Janus Henderson's dedicated biotech long/short strategy. The strategy invests across development-stage, early commercial, and profitable biotech companies. Uses a Value at Risk framework to manage the inherent volatility of drug development catalysts. The team scours a universe of 500-600 companies. The fund has closed to new investors at times due to strong performance and capacity management. Key monitoring: FDA approval/rejection cycles, major clinical trial readouts across portfolio holdings, biotech sector sentiment (particularly interest rate sensitivity), and fund capacity decisions. The fund limits position sizes so worst-case portfolio impact doesn't exceed 200bps \u2014 important risk management feature. Biotech does well in declining rate environments.",
+      "search_terms": [
+        "Janus Henderson Biotech",
+        "Andy Acker biotech",
+        "Janus Henderson biotech innovation",
+        "biotech hedge fund"
+      ]
+    },
+    {
+      "holding_name": "Marcho Partners Feeder Fund (Delaware) LP",
+      "ticker": null,
+      "holding_type": "fund",
+      "key_persons": [
+        {
+          "name": "Carl Anderson",
+          "title": "Founder & CIO",
+          "relevance": "Sole founder and Chief Investment Officer. Former partner at Social Capital (Chamath Palihapitiya's firm), previously at Glynn Capital Management and Stonebrook Fund Management. Stanford GSB. His investment judgment IS the product \u2014 a single-manager concentrated fund. Any departure or health issue would necessitate immediate reassessment."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Allocation to Marcho Partners, a London-based hedge fund founded in 2018 that invests in technology stocks outside the US and China \u2014 targeting Europe, Canada, Middle East, India, South America, Japan, and Southeast Asia. Highly concentrated portfolio (top 10 holdings = 100% of 13F). Key holdings include MercadoLibre, Taiwan Semiconductor, Nu Holdings, and DLocal. Fund AUM in the ~$280-370M range based on 13F filings. Key monitoring: performance of ex-US/ex-China tech names, EM fintech developments (MELI, NU), semiconductor cycle (TSM), and any shifts in Anderson's geographic or thematic allocation. This is a high-conviction, concentrated bet on global tech innovation outside the dominant US/China markets.",
+      "search_terms": [
+        "Marcho Partners",
+        "Carl Anderson Marcho",
+        "Marcho Partners 13F",
+        "ex-US tech investing"
+      ]
+    },
+    {
+      "holding_name": "NT Asian Discovery (US) Fund",
+      "ticker": null,
+      "holding_type": "fund",
+      "key_persons": [
+        {
+          "name": "Kenneth Ng",
+          "title": "Co-Founder & CIO",
+          "relevance": "Co-founded NTAsset (Cayman) and has co-managed the fund since its 2006 inception. Former ING Barings research veteran. CEO of the management company. His ground-level approach \u2014 visiting hundreds of companies annually across Asia \u2014 is the fund's core edge. Any succession concerns would be material."
+        },
+        {
+          "name": "John Thompson",
+          "title": "Co-Founder & Portfolio Manager",
+          "relevance": "Co-founded the fund with Ng. Also an ING Barings alum. Based in Bangkok. Together with Ng, has visited over 1,800 companies since inception. His continued involvement is essential to the fund's research-intensive approach."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Allocation to a Bangkok-based Asian small/mid-cap discovery fund with a ~20-year track record. Bottom-up stock picker focused on undervalued small-cap companies in Asia ex-Japan that are under-researched and under-covered. Concentrated portfolio (~25 holdings), low turnover (3-5 year holding periods). AUM approximately $658M in the master fund. The fund targets strong-balance-sheet companies that grow using internally generated cash flow with strong returns on capital. Historical average annual return of ~13-14% since inception. Key monitoring: Asian small-cap market conditions, country-level risks (especially Southeast Asia, India, Indonesia), and any changes to the management team or fund capacity. Fees include a 10-15% performance fee over a 10% hurdle with high-water mark.",
+      "search_terms": [
+        "NTAsian Discovery Fund",
+        "NTAsset Cayman",
+        "Kenneth Ng NTAsian",
+        "Asian small cap fund"
+      ]
+    },
+    {
+      "holding_name": "Quantedge Global Fund (US)",
+      "ticker": null,
+      "holding_type": "fund",
+      "key_persons": [
+        {
+          "name": "Leow Kah Shin",
+          "title": "Co-Founder",
+          "relevance": "Co-founded Quantedge Capital in 2006. Key architect of the firm's systematic quantitative strategy."
+        },
+        {
+          "name": "Chua Choong Tze",
+          "title": "Co-Founder",
+          "relevance": "Co-founded Quantedge Capital in 2006 alongside Leow."
+        },
+        {
+          "name": "Suhaimi Zainul-Abidin",
+          "title": "Senior Leadership",
+          "relevance": "Joined Quantedge in 2013 after being an investor in the fund. Former banking and finance partner at Allen & Gledhill. Represents firm leadership and investor communications."
+        },
+        {
+          "name": "Leonardo Jong",
+          "title": "Portfolio Manager",
+          "relevance": "Oversees portfolio construction and risk management. Active in public commentary on Quantedge's investment approach and risk targeting."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Allocation to Quantedge's flagship systematic quantitative global macro strategy. Singapore-based, 120+ employees, $4B+ AUM. Single-strategy firm \u2014 one fund, one goal. Invests across bonds, equities, commodities, currencies, and insurance-linked securities using statistical models. Ultra-diversified across 200+ instruments. Targets ~25% annualized volatility \u2014 intentionally high-risk, high-return. Expects periodic 10-40% drawdowns as part of the strategy (2008: -23%, 2018: -29%, 2022: -21%). Has delivered ~19-20% net annualized returns since 2006 inception. Employees are collectively the largest investor in the fund \u2014 strong alignment. Key monitoring: major drawdown events, changes to the systematic model or investment universe, regulatory developments (MAS), and any shifts in ILS (insurance-linked securities) exposure. This is NOT an AI-driven strategy despite being systematic/quantitative \u2014 they prioritize deterministic and interpretable outcomes.",
+      "search_terms": [
+        "Quantedge Capital",
+        "Quantedge Global Fund",
+        "Quantedge systematic macro",
+        "Singapore hedge fund Quantedge"
+      ]
+    },
+    {
+      "holding_name": "Verdad Deephaven Fund, L.P.",
+      "ticker": null,
+      "holding_type": "fund",
+      "key_persons": [
+        {
+          "name": "Daniel Rasmussen",
+          "title": "Founder, Managing Partner & CIO",
+          "relevance": "Founded Verdad in 2014. Harvard summa cum laude, Stanford MBA. Previously at Bain Capital PE and Bridgewater Associates. Forbes 30 Under 30. Author of 'The Humble Investor' (2025). Prolific researcher \u2014 publishes weekly research and views Verdad as 'a think tank that manages money.' His intellectual framework drives all of Verdad's strategies. Single-manager key-person risk."
+        },
+        {
+          "name": "Chris Satterthwaite",
+          "title": "Senior Analyst",
+          "relevance": "Senior analyst on the Deephaven multi-asset, multi-strategy fund. Day-to-day research and portfolio support under Rasmussen's oversight."
+        },
+        {
+          "name": "Sam Hanson",
+          "title": "Consulting Economist",
+          "relevance": "Professor at Harvard Business School. Advises on the Deephaven fund's macro and economic framework."
+        },
+        {
+          "name": "Nick Schmitz",
+          "title": "Partner, Japan Portfolio Manager",
+          "relevance": "Manages Verdad's Japan equity exposure, which is a significant component (~$200M+ in Japanese stocks across the firm). Japan small-cap corporate governance reform is a key thematic."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Allocation to Verdad's Deephaven multi-asset, multi-strategy long/short hedge fund. AUM ~$92-132M in the Deephaven fund specifically, firm-wide over $1B. Verdad's core philosophy: rigorous quantitative research applied practically. The Deephaven fund is the firm's 'global multi-strategy' product designed to maximize returns and minimize drawdowns through a contrarian approach to the business cycle. Verdad's broader intellectual framework centers on replicating private equity returns in public markets (leveraged small value stocks), Japanese corporate governance reform, and skepticism of illiquid alternatives. Key monitoring: Rasmussen's weekly research publications (high signal for positioning shifts), fund performance, expansion into new strategies (recently launched Japan small-cap fund), and any changes to firm AUM or team. Rasmussen is vocal publicly \u2014 his X/Twitter and research letters are valuable leading indicators of positioning.",
+      "search_terms": [
+        "Verdad Advisers",
+        "Dan Rasmussen Verdad",
+        "Verdad Deephaven Fund",
+        "Verdad weekly research",
+        "Verdad Japan equities"
+      ]
+    }
+  ],
+  "Direct Investments (Part 1)": [
+    {
+      "holding_name": "Brisas Holdings LLC",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Rohan Kamdar",
+          "title": "Co-Founder",
+          "relevance": "Co-founded Brisas with Lucho Gazcon. Primary contact and operational lead. Drives expansion strategy (Hamptons to NYC). His vision and execution are the business."
+        },
+        {
+          "name": "Lucho Gazcon",
+          "title": "Co-Founder",
+          "relevance": "Co-founder alongside Kamdar. Brings the design/lifestyle aesthetic and Acapulco-inspired padel heritage narrative. Core to brand identity."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Early-stage investment in a padel-focused lifestyle and wellness brand. Founded in East Hampton as the area's first padel club, now expanded to a second location at CityView Racquet Club in NYC. Concept combines padel courts, wellness (sauna, cold plunge, fitness), retail (branded apparel line), and community programming (pottery, yoga, events). Membership model with tiered pricing. Padel is the fastest-growing sport globally. Key monitoring: membership growth and retention, expansion cadence (new locations), unit economics per location, brand partnerships (e.g., Hamptons/Palm Beach tourism collaborations), competitive landscape in premium padel/racquet club space, and any follow-on funding rounds. Key risk: early-stage execution risk, seasonal East Hampton demand, and whether the lifestyle brand concept translates to year-round urban markets.",
+      "search_terms": [
+        "Brisas padel",
+        "Brisas East Hampton",
+        "Brisas CityView NYC",
+        "padel club New York",
+        "Rohan Kamdar Brisas"
+      ]
+    },
+    {
+      "holding_name": "Coniglio Palm Beach",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Christina Coniglio",
+          "title": "Founder & Creative Director",
+          "relevance": "Sole founder and creative force behind the brand. Designs all collections. Her personal brand and Palm Beach family connections (Coniglio restaurant family, mother is Palm Beach Mayor) are central to the brand's identity and retail partnerships."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a luxury fashion/lifestyle brand rooted in Palm Beach heritage. Known for 'Free Size' adjustable-fit designs, hand-dyed fabrics, and bold, unisex resort-inspired patterns. Products manufactured in India, Turkey, and China using certified fair trade vendors. Retail presence includes flagship in Palm Beach (139 North County Road), a Charleston location, and e-commerce. Major brand partnerships include Bloomingdale's (Carousel pop-up at 59th Street and Aventura), Hamptons pop-ups, and an exclusive tourism partnership with The Palm Beaches (destination marketing org). 105K Instagram followers. Key monitoring: retail expansion, wholesale partnerships, revenue trajectory, brand collaborations, and any follow-on funding. Key risk: founder-dependent brand, consumer discretionary sensitivity, and scaling beyond Palm Beach niche.",
+      "search_terms": [
+        "Coniglio Palm Beach",
+        "Christina Coniglio fashion",
+        "Coniglio Bloomingdales",
+        "Free Size Palm Beach"
+      ]
+    },
+    {
+      "holding_name": "Fleur du Mal",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Jennifer Zuccarini",
+          "title": "Founder & CEO",
+          "relevance": "Founder and creative lead. Previously founded Kiki de Montparnasse. Her design vision and luxury positioning drive the brand's differentiation in the lingerie/ready-to-wear market."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a luxury lingerie and ready-to-wear fashion brand based in New York. Known for elevated, fashion-forward lingerie that bridges intimates and outerwear. Sells direct-to-consumer via e-commerce and own retail, plus wholesale through high-end department stores (Nordstrom, Net-a-Porter, Ssense). Key monitoring: revenue growth, DTC vs. wholesale mix, brand partnerships, celebrity placements, and any follow-on funding rounds. Competitive set includes Kiki de Montparnasse, La Perla, Agent Provocateur. Key risk: luxury consumer spending sensitivity, inventory management in a fashion business, and scaling challenge for niche luxury brands.",
+      "search_terms": [
+        "Fleur du Mal",
+        "Jennifer Zuccarini",
+        "Fleur du Mal lingerie",
+        "Fleur du Mal funding"
+      ]
+    },
+    {
+      "holding_name": "PureXtracts",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Adam Yader",
+          "title": "Founder & CEO",
+          "relevance": "Founded PureXtracts in 2011. Over 20 years in cannabis industry. Drives product innovation, distribution partnerships, and brand strategy. Key person risk \u2014 he IS the business."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a California-based premium cannabis extraction and vape cartridge company. Pioneer of light hydrocarbon extraction in California. Founded 2011, one of the longest-tenured brands in legal cannabis. Key brands: P2 (high-potency true-to-strain cartridges), Preserve (cured resin single-origin cartridges). Distribution through HERBL (850+ CA retailers). Expanding to hemp-derived products and East Coast markets (New York). Sustainability focus with biodegradable hemp-based packaging. Key monitoring: California cannabis market conditions (pricing compression, tax burden, illicit market competition), distribution expansion, new product launches, federal cannabis legislation, and any M&A activity. Key risk: California cannabis market remains extremely challenging \u2014 tax, regulatory, and oversupply headwinds. 11-50 employees per LinkedIn.",
+      "search_terms": [
+        "PureXtracts",
+        "PureXtracts cannabis",
+        "Adam Yader PureXtracts",
+        "P2 vape cartridge",
+        "Preserve cannabis cartridge",
+        "HERBL distribution"
+      ]
+    },
+    {
+      "holding_name": "Clear Street",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Chris Ferraro",
+          "title": "CEO & Co-Founder",
+          "relevance": "Co-founded Clear Street to modernize capital markets clearing and settlement infrastructure. Former head of prime brokerage at a major bank. His relationships with institutional clients and regulatory approach are central to the growth thesis."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a fintech/capital markets infrastructure company building modern clearing, settlement, and prime brokerage technology. Clear Street is positioning itself as the technology-forward alternative to legacy clearing firms. Has raised significant venture capital. Key monitoring: client acquisition (hedge funds, broker-dealers), regulatory approvals and compliance, technology platform development, competitive positioning vs. legacy clearers (Pershing, Goldman, etc.), and any IPO or follow-on funding signals. Key risk: regulatory complexity of clearing/settlement, concentrated counterparty risk, and capital-intensive business model. This is a bet on the modernization of capital markets plumbing.",
+      "search_terms": [
+        "Clear Street",
+        "Clear Street fintech",
+        "Clear Street clearing",
+        "Clear Street prime brokerage",
+        "Clear Street funding"
+      ]
+    },
+    {
+      "holding_name": "Commonwealth Fusion Systems",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Bob Mumgaard",
+          "title": "CEO & Co-Founder",
+          "relevance": "Co-founded CFS as an MIT spinout. PhD plasma physicist. Drives the company's technical roadmap and fundraising. His credibility with investors and the scientific community is central to continued capital access."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a fusion energy company spun out of MIT. Developing compact fusion reactors using high-temperature superconducting (HTS) magnets. Achieved a key milestone in 2021 with a record-breaking HTS magnet demonstration. Building SPARC, a net-energy fusion device, targeting first plasma in the mid-2020s, with ARC as the commercial power plant design. Has raised billions in venture capital (investors include Google, Bill Gates's Breakthrough Energy, Tiger Global, others). Key monitoring: SPARC construction and commissioning milestones, technical validation of net energy gain, regulatory developments for fusion energy, competitive landscape (TAE Technologies, Helion, etc.), and any follow-on funding rounds or government grants. Key risk: deep tech with long time-to-revenue, capital-intensive, scientific/engineering risk remains despite milestone progress. This is a long-duration, high-conviction bet on fusion becoming commercially viable.",
+      "search_terms": [
+        "Commonwealth Fusion Systems",
+        "CFS fusion",
+        "SPARC fusion",
+        "Bob Mumgaard CFS",
+        "CFS funding round",
+        "fusion energy company"
+      ]
+    },
+    {
+      "holding_name": "Connected Cannabis Co. / Alien Labs",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Caleb Counts",
+          "title": "Co-Founder & CEO, Connected Cannabis",
+          "relevance": "Co-founded Connected. Drives overall corporate strategy, multi-state expansion, and brand portfolio management."
+        },
+        {
+          "name": "Ted Lidie",
+          "title": "Founder, Alien Labs",
+          "relevance": "Founded Alien Labs, which was acquired by/partnered with Connected. Known for genetics and cultivation innovation. His continued involvement in product quality is key to brand premium."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a leading California premium cannabis brand portfolio. Connected Cannabis Co. is known for top-shelf flower, and Alien Labs (founded by Ted Lidie) is a cult-favorite genetics-driven brand. Together they represent one of the strongest brand portfolios in legal cannabis. Multi-state expansion underway. Key monitoring: expansion into new state markets (licensing, cultivation, retail), brand strength and pricing power, California market conditions, any M&A activity (acquirer or target), and federal cannabis legislation. Key risk: same California headwinds as PureXtracts \u2014 tax burden, oversupply, illicit market. Brand premium is a differentiator but operating margins in cannabis remain challenged.",
+      "search_terms": [
+        "Connected Cannabis",
+        "Alien Labs cannabis",
+        "Connected Cannabis expansion",
+        "Caleb Counts Connected",
+        "Ted Lidie Alien Labs"
+      ]
+    },
+    {
+      "holding_name": "Cylinder Health, Inc.",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "[CEO \u2014 to be confirmed]",
+          "title": "CEO",
+          "relevance": "[To be populated with current CEO name and relevance]"
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a B2B2C digital health company. Cylinder Health provides virtual-first musculoskeletal and pain management solutions to employers and health plans. Key monitoring: client acquisition (employer contracts, health plan partnerships), clinical outcomes data, competitive landscape (Hinge Health, Sword Health, Omada), and any follow-on funding or M&A activity. Digital MSK is a large and growing market. Key risk: competitive intensity in digital health, customer acquisition costs, and path to profitability.",
+      "search_terms": [
+        "Cylinder Health",
+        "Cylinder Health digital",
+        "Cylinder Health funding",
+        "digital MSK health"
+      ]
+    },
+    {
+      "holding_name": "Electramet",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "[CEO \u2014 to be confirmed]",
+          "title": "CEO",
+          "relevance": "[To be populated]"
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in an electrochemical metals recovery and water treatment technology company. Electramet's technology selectively recovers valuable metals (copper, nickel, zinc, etc.) from industrial wastewater streams while simultaneously treating the water. Key monitoring: commercial deployments, customer pipeline, technology validation, strategic partnerships with mining/industrial companies, and any follow-on funding. Positioned at the intersection of critical minerals supply chain and water treatment \u2014 both are secular growth themes. Key risk: deep tech commercialization risk, capital-intensive customer deployments, and dependence on mining/industrial capex cycles.",
+      "search_terms": [
+        "Electramet",
+        "Electramet metals recovery",
+        "electrochemical water treatment",
+        "Electramet funding"
+      ]
+    },
+    {
+      "holding_name": "FullStory",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Scott Voigt",
+          "title": "CEO & Co-Founder",
+          "relevance": "Co-founded FullStory. Drives product strategy and go-to-market. His continued leadership through the growth stage is important for execution continuity."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a digital experience analytics (DXI) platform. FullStory provides session replay, heatmaps, and behavioral analytics to help companies understand how users interact with their websites and apps. Competes with Glassbox, Quantum Metric, Heap (now part of Contentsquare), and others. Previously raised significant venture capital at a high valuation. Key monitoring: ARR growth, enterprise customer wins, competitive positioning (especially post-Contentsquare/Heap merger), product development (AI-driven insights), and any M&A or IPO signals. Key risk: competitive consolidation in the DXI space, potential valuation compression from peak private market levels, and enterprise sales cycle sensitivity to macro.",
+      "search_terms": [
+        "FullStory",
+        "FullStory analytics",
+        "FullStory funding",
+        "digital experience analytics",
+        "Scott Voigt FullStory"
+      ]
+    }
+  ],
+  "Direct Investments (Part 2)": [
+    {
+      "holding_name": "Halloween Video Game (Gun Media)",
+      "ticker": null,
+      "holding_type": "other",
+      "structure_note": "Revenue royalty \u2014 not equity. Counterparty is Gun Media Holdings, Inc.",
+      "key_persons": [
+        {
+          "name": "Wes Keltner",
+          "title": "CEO, Gun Interactive (Gun Media)",
+          "relevance": "CEO of Gun Media/Gun Interactive, the co-publisher of the Halloween game. Previously led Friday the 13th: The Game. His operational decisions and studio relationships directly affect the game's commercial success and therefore royalty revenue."
+        },
+        {
+          "name": "Charles Brungardt",
+          "title": "CEO, IllFonic",
+          "relevance": "CEO of IllFonic, the developer and primary publisher. IllFonic's execution quality and post-launch support are critical to the game's longevity and revenue generation."
+        },
+        {
+          "name": "Malek Akkad",
+          "title": "President, Compass International Pictures",
+          "relevance": "Producer of the Halloween franchise. Controls the IP license. Any licensing disputes or franchise decisions could affect the game's availability."
+        },
+        {
+          "name": "John Carpenter",
+          "title": "Executive Producer",
+          "relevance": "Original film creator serving as executive producer on the game. His involvement lends franchise authenticity and marketing credibility."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Revenue royalty on Halloween: The Game, an asymmetrical multiplayer horror game based on John Carpenter's 1978 film. Developed by IllFonic, co-published by Gun Interactive, in partnership with Compass International Pictures and Further Front. Release date: September 8, 2026 on PS5, Xbox Series X|S, and PC (Steam/Epic). The game features 1v4 asymmetrical multiplayer (Michael Myers vs. Haddonfield survivors), single-player story mode, and offline bots. Built in Unreal Engine 5. The game just debuted a playable demo at PAX East (March 2026) and set a Guinness World Record for largest Michael Myers cosplay gathering (254 people). Key monitoring: pre-release hype metrics (wishlists, social engagement, demo reception), launch day sales, player count trajectory post-launch, critical reception, DLC/live service plans, and any issues with the IP license or developer (IllFonic has a mixed reputation for post-launch support based on prior titles). Royalty cash flows are directly tied to game revenue. Key risk: IllFonic's track record on game longevity \u2014 both Friday the 13th and Killer Klowns from Outer Space had post-launch support concerns.",
+      "search_terms": [
+        "Halloween video game",
+        "Halloween The Game",
+        "Gun Media Halloween",
+        "IllFonic Halloween",
+        "Halloween game release date",
+        "Halloween game sales"
+      ]
+    },
+    {
+      "holding_name": "Magic Spoon",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Gabi Lewis",
+          "title": "Co-Founder & CEO",
+          "relevance": "Co-founded Magic Spoon. Previously co-founded Exo (cricket protein bars). Drives brand strategy, retail expansion, and fundraising. Serial CPG entrepreneur."
+        },
+        {
+          "name": "Greg Sewitz",
+          "title": "Co-Founder",
+          "relevance": "Co-founded Magic Spoon alongside Lewis. Previously co-founded Exo."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a high-protein, low-sugar cereal brand targeting health-conscious consumers nostalgic for childhood cereal. DTC-first brand that has expanded into major retail (Target, Walmart, Kroger, etc.). Key monitoring: retail distribution expansion, revenue growth, competitive dynamics in the better-for-you cereal category (competitors like Catalina Crunch, Three Wishes), new product extensions (bars, treats), and any follow-on funding or exit signals. Key risk: CPG brand competition, retail shelf space battles, and scaling manufacturing while maintaining margins.",
+      "search_terms": [
+        "Magic Spoon",
+        "Magic Spoon cereal",
+        "Gabi Lewis Magic Spoon",
+        "Magic Spoon funding",
+        "Magic Spoon retail expansion"
+      ]
+    },
+    {
+      "holding_name": "Spotter",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Aaron DeBevoise",
+          "title": "Co-Founder & CEO",
+          "relevance": "Founded Spotter in 2019. Previously co-founded Machinima and StyleHaul (YouTube MCNs). Drives strategy around creator licensing, AI tools (Spotter Studio), and brand/advertising partnerships. His vision for 'Creator TV' as an alternative to traditional media is the core thesis."
+        },
+        {
+          "name": "Nic Paul",
+          "title": "Co-Founder & President/COO",
+          "relevance": "Co-founder and operational leader. Manages day-to-day operations and creator deal execution."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in the leading creator economy financing and technology platform. Spotter licenses YouTube creators' back catalogs in exchange for upfront capital, then monetizes the ad revenue. Has deployed ~$940M+ to 735+ YouTube channels generating 88B+ monthly watch-time minutes. Valued at $1.7B (2022 Series D led by SoftBank). Total funding $762M. Amazon acquired a minority stake in 2024 and formed a strategic partnership. Recently launched Spotter Studio (AI-powered content creation tools) and Spotter Ads (brand/creator matchmaking). Key monitoring: creator deal flow, Amazon partnership developments, Spotter Studio adoption, advertising revenue, any IPO signals, and competitive landscape (Jellysmack). Positioning around 'Creator TV' \u2014 long-form creator content as a mainstream media alternative. Key risk: YouTube platform dependency, creator retention (licensing terms expire after ~5 years), and execution on the transition from pure financing to a full-stack creator platform.",
+      "search_terms": [
+        "Spotter creator economy",
+        "Aaron DeBevoise Spotter",
+        "Spotter YouTube licensing",
+        "Spotter Amazon partnership",
+        "Spotter Studio AI",
+        "Spotter funding"
+      ]
+    },
+    {
+      "holding_name": "Kalderos",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Angie Franks",
+          "title": "CEO",
+          "relevance": "Current CEO, health tech veteran who succeeded founder Jeremy Docken. Overseeing rapid customer growth and platform expansion across manufacturers, state Medicaid programs, and covered entities."
+        },
+        {
+          "name": "Jeremy Docken",
+          "title": "Co-Founder",
+          "relevance": "Co-founded Kalderos in 2016. Drove the initial product and fundraising. His continued involvement or any departure would signal strategic direction changes."
+        },
+        {
+          "name": "Tim Brown",
+          "title": "COO",
+          "relevance": "Appointed COO in January 2024. Drives operational excellence and platform scalability."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a Chicago-based SaaS company that created the first dedicated drug discount management platform. Addresses the $250B+ annual market in pharmaceutical discounts and rebates (340B program, Medicaid, commercial). Has identified over $1B in inaccurate discount requests. Total funding ~$76-108M from Bain Capital Ventures, Mercato Partners, Alumni Ventures, and others. Key monitoring: customer wins (manufacturers, state Medicaid, covered entities), platform expansion (340B Pay, Discount Hub, commercial monitoring), regulatory developments (340B program changes, Inflation Reduction Act implementation), and any follow-on funding. Key risk: healthcare regulatory complexity, long sales cycles, and potential pushback from stakeholders benefiting from the current opaque system.",
+      "search_terms": [
+        "Kalderos",
+        "Kalderos drug discount",
+        "Kalderos 340B",
+        "Angie Franks Kalderos",
+        "drug discount management platform"
+      ]
+    },
+    {
+      "holding_name": "Lila Sciences",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "[CEO/Founder \u2014 to be confirmed]",
+          "title": "CEO",
+          "relevance": "[To be populated from GP communications or cap table]"
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Early-stage/Series A investment in Lila Sciences. Key monitoring: follow-on funding rounds, competitive landscape developments, any public signals of traction or pivots, and key person moves. Details on the specific technology, thesis, and catalysts to be built out from your IC notes.",
+      "search_terms": [
+        "Lila Sciences",
+        "Lila Sciences funding",
+        "Lila Sciences AI"
+      ]
+    },
+    {
+      "holding_name": "Parasight System, Inc.",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "structure_note": "Convertible notes \u2014 past maturity.",
+      "key_persons": [
+        {
+          "name": "[CEO \u2014 to be confirmed]",
+          "title": "CEO",
+          "relevance": "[To be populated]"
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Convertible note position past maturity. Key question is conversion vs. repayment and the company's current financial position. Monitoring for any public signals \u2014 press releases, funding announcements, legal filings \u2014 that indicate the company's trajectory. Details to be built out from your direct communications with the company.",
+      "search_terms": [
+        "Parasight System",
+        "Parasight Inc",
+        "Parasight System funding"
+      ]
+    },
+    {
+      "holding_name": "Proven Software",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "[CEO \u2014 to be confirmed]",
+          "title": "CEO",
+          "relevance": "[To be populated \u2014 unable to identify the specific entity from public sources. Please provide company details, industry, and key persons from your records.]"
+        }
+      ],
+      "investment_context": "[TO BE POPULATED \u2014 insufficient public information to draft. Please provide: company description, industry, stage, and investment thesis.]",
+      "search_terms": [
+        "Proven Software"
+      ]
+    },
+    {
+      "holding_name": "Raydiant",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Bobby Marhamat",
+          "title": "CEO",
+          "relevance": "Brought on as CEO in 2019 (previously COO at Revel Systems). Drives go-to-market strategy, enterprise client acquisition, and product expansion from digital signage into a full 'Experience OS' platform."
+        },
+        {
+          "name": "Tuan Ho",
+          "title": "Co-Founder",
+          "relevance": "Founded the company (originally as Mira) in 2017 alongside venture studio Atomic. Previously co-founded Philo (internet TV). Technical vision behind the platform."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a San Francisco-based in-location experience platform (originally digital signage). Raydiant's 'Experience OS' manages digital content, applications, and analytics across physical displays for ~4,500-5,500 brands including Chick-Fil-A, Red Bull, Johnson & Johnson, Nestl\u00e9, Sunglass Hut, and Wahlburgers. Total funding ~$50-54M from 8VC, Atomic Ventures, Lerer Hippeau, Mark Wahlberg, Bloomberg Beta, and others. Has made strategic acquisitions (Sightcorp for AI analytics, Hoopla for employee experience). Key monitoring: ARR growth, enterprise customer wins, expansion beyond digital signage into broader in-store analytics and employee engagement, and any follow-on funding. Key risk: competitive digital signage market, enterprise sales cycles, and scaling beyond SMB to true enterprise.",
+      "search_terms": [
+        "Raydiant",
+        "Raydiant digital signage",
+        "Bobby Marhamat Raydiant",
+        "Raydiant Experience OS",
+        "Raydiant funding"
+      ]
+    },
+    {
+      "holding_name": "SpaceX",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Elon Musk",
+          "title": "CEO & CTO",
+          "relevance": "Founder, CEO, and chief engineer. His leadership, public statements, and dual role in government (DOGE) create both opportunity and key-person risk. SpaceX's valuation and execution are deeply tied to his vision and involvement."
+        },
+        {
+          "name": "Gwynne Shotwell",
+          "title": "President & COO",
+          "relevance": "Long-tenured operational leader managing day-to-day business, customer relationships, and government contracts. Her continued presence provides operational stability."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in the world's most valuable private company. SpaceX operates across three major business lines: launch services (Falcon 9, Falcon Heavy, Starship), Starlink (satellite internet constellation with 4M+ subscribers), and Starship development (next-gen heavy-lift vehicle). Key monitoring: Starship test flight milestones, Starlink subscriber growth and revenue, government contract wins (NASA, DoD), any IPO or Starlink spinoff signals, secondary market valuation trends, and Elon Musk's activities/public statements (including DOGE role and political engagement). Key risk: Musk key-person risk and distraction, Starship development timeline, regulatory risk (FAA launch approvals, FCC spectrum), and geopolitical exposure.",
+      "search_terms": [
+        "SpaceX",
+        "Starship test flight",
+        "Starlink subscribers",
+        "SpaceX valuation",
+        "SpaceX IPO",
+        "SpaceX contract"
+      ]
+    },
+    {
+      "holding_name": "Thought Machine",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Paul Taylor",
+          "title": "Founder & CEO",
+          "relevance": "Founded Thought Machine in 2014. Former Google engineer (led Google Now speech technology after Google acquired his startup Phonetic Arts in 2010). Previously founded Rhetorical Systems (acquired by Nuance). Serial deep-tech entrepreneur. His technical credibility and banking client relationships are core to the business."
+        },
+        {
+          "name": "Andy Maguire",
+          "title": "Chairman",
+          "relevance": "Former HSBC Group COO. Joined as Chairman after the Series B. Provides banking industry credibility and board-level governance."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in a London-based cloud-native core banking technology company. Products: Vault Core (core banking engine using smart contracts) and Vault Payments (global payments processing). Total funding $706M across 7 rounds. Valued at $2.7B (Series D, 2022). Major clients include Lloyds Banking Group, Standard Chartered, Intesa Sanpaolo, JP Morgan Chase, SEB, and others across 20+ countries. Revenue \u00a347.8M as of FY2023. ~519 employees. Offices in London, New York, Singapore, Sydney, Melbourne. Key monitoring: new banking client wins, revenue growth trajectory, geographic expansion (LatAm, ASEAN), any follow-on funding or IPO signals, and competitive dynamics vs. 10x Banking, Mambu, and Temenos. Key risk: enterprise sales cycle length, path to profitability (still in growth mode), and core banking replacement cycles are inherently slow (multi-year implementations).",
+      "search_terms": [
+        "Thought Machine",
+        "Paul Taylor Thought Machine",
+        "Vault Core banking",
+        "Thought Machine client",
+        "Thought Machine funding",
+        "cloud native core banking"
+      ]
+    },
+    {
+      "holding_name": "VulcanForms",
+      "ticker": null,
+      "holding_type": "private_equity",
+      "key_persons": [
+        {
+          "name": "Martin C. Feldmann",
+          "title": "CEO & Co-Founder",
+          "relevance": "Co-founded VulcanForms as an MIT spinout. Drives commercialization strategy, customer acquisition, and manufacturing scale-up."
+        },
+        {
+          "name": "John Hart",
+          "title": "Co-Founder & Chief Technology Advisor",
+          "relevance": "MIT professor, co-founder. Drives the underlying additive manufacturing technology and IP. His academic research pipeline feeds the company's innovation roadmap."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Investment in an MIT-spinout additive manufacturing (metal 3D printing) company. VulcanForms has developed proprietary laser powder bed fusion technology for high-volume production of metal parts at industrial scale. Targeting aerospace, defense, medical, and industrial markets. Has raised significant venture capital. Key monitoring: manufacturing facility utilization, customer contract wins, technology validation milestones, competitive landscape (Desktop Metal, Velo3D, Nikon SLM), and any follow-on funding. Key risk: deep tech commercialization risk, capital-intensive manufacturing buildout, and adoption cycle for metal additive manufacturing at production scale vs. traditional manufacturing.",
+      "search_terms": [
+        "VulcanForms",
+        "VulcanForms additive manufacturing",
+        "VulcanForms funding",
+        "metal 3D printing production",
+        "VulcanForms MIT"
+      ]
+    }
+  ],
+  "Drawdown Funds": [
+    {
+      "holding_name": "Backed Encore 1 LP",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Backed VC",
+      "key_persons": [
+        {
+          "name": "Alexander Brunicki",
+          "title": "Founder & General Partner",
+          "relevance": "Founded Backed VC in 2015. Drives fund strategy and seed-stage investment decisions across European deep tech and enterprise software."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] LP commitment in a Backed VC fund vehicle. Backed VC is a London-based seed-stage venture firm investing in European founders with global ambitions. Focus areas include deep tech, biotech, fintech, enterprise SaaS, and advanced manufacturing. Recently closed \u20ac86M Fund III (November 2025), reaching 100 European deep tech investments. Key monitoring: portfolio company milestones, follow-on funding rounds for portfolio companies, fund-level distributions, and any GP team changes.",
+      "search_terms": [
+        "Backed VC",
+        "Backed VC portfolio",
+        "Backed VC fund",
+        "European seed venture"
+      ]
+    },
+    {
+      "holding_name": "Backed 2 LP",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Backed VC",
+      "key_persons": [
+        {
+          "name": "Alexander Brunicki",
+          "title": "Founder & General Partner",
+          "relevance": "Same as Backed Encore 1 \u2014 founder driving strategy."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Second LP commitment in a Backed VC fund vehicle \u2014 likely Fund II vintage. Same GP and strategy as Encore 1. Monitor for portfolio company outcomes, exits, and distributions.",
+      "search_terms": [
+        "Backed VC",
+        "Backed VC Fund II",
+        "Backed 2"
+      ]
+    },
+    {
+      "holding_name": "BC Wood Real Estate Fund III, L.P.",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "BC Wood Properties",
+      "key_persons": [
+        {
+          "name": "King Offutt",
+          "title": "President & COO",
+          "relevance": "Operational leader of BC Wood Properties. Oversees acquisitions and property management across the portfolio."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] LP commitment in a Lexington, KY-based value-add retail real estate fund. BC Wood Properties has been in business 28+ years, focuses on acquisition and operation of value-add retail shopping centers in the Midwest and Southeast US. Fund III has acquired properties including Newport Shopping Center and Newport Plaza in Kentucky. Portfolio contains national anchor retail tenants and grocery-anchored properties. Ranked in Top 75 US shopping center owners by portfolio size. Key monitoring: occupancy rates, tenant credit quality, acquisition activity, retail sector health, and distribution cadence. Notably local to Louisville \u2014 you likely have direct visibility into the assets.",
+      "search_terms": [
+        "BC Wood Properties",
+        "BC Wood Real Estate Fund",
+        "Lexington real estate fund",
+        "BC Wood shopping center"
+      ]
+    },
+    {
+      "holding_name": "Big League Advance Fund IV LP",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Big League Advantage LLC",
+      "key_persons": [
+        {
+          "name": "Michael Schwimer",
+          "title": "Founder & CEO",
+          "relevance": "Former Philadelphia Phillies pitcher. Founded BLA in 2016. Drives athlete deal sourcing, analytics, and fund strategy. His reputation and athlete relationships are central. Currently defending lawsuits from Fernando Tatis Jr. \u2014 key legal risk."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] LP commitment in Fund IV of Big League Advantage, which provides upfront capital to athletes (primarily minor league baseball players and NIL-eligible college athletes) in exchange for a percentage of future professional earnings (typically 1-10%). Not a loan \u2014 structured as an investment. Prior funds: Fund I ($26M), Fund II ($130M), Fund III ($250M target). 700+ athletes signed, $190M+ invested, ~100 players have reached MLB. Most notable deal: Fernando Tatis Jr. received $2M for 10% of future earnings \u2014 now subject to active litigation in California (Tatis claims BLA is an unlicensed lender). Key monitoring: athlete call-ups to MLB/NFL, Tatis lawsuit developments, regulatory risk (California finance lender licensing), new athlete signings, and fund performance/distributions. Expanding into NIL deals with college football/basketball. Key risk: regulatory/legal challenges, athlete performance variance, and reputational risk from Tatis litigation.",
+      "search_terms": [
+        "Big League Advance",
+        "Big League Advantage",
+        "Michael Schwimer BLA",
+        "BLA athlete fund",
+        "Tatis Big League Advance lawsuit",
+        "BLA Fund IV"
+      ]
+    },
+    {
+      "holding_name": "Braemont Partners I LP",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Braemont Partners",
+      "key_persons": [
+        {
+          "name": "[GP/Managing Partner \u2014 to be confirmed]",
+          "title": "Managing Partner",
+          "relevance": "[To be populated \u2014 limited public information available. Please provide GP details from your subscription documents.]"
+        }
+      ],
+      "investment_context": "[TO BE POPULATED \u2014 insufficient public information to draft. Please provide: GP description, strategy, vintage, and investment thesis.]",
+      "search_terms": [
+        "Braemont Partners"
+      ]
+    },
+    {
+      "holding_name": "HighPost Capital Fund I, L.P.",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "HighPost Capital",
+      "key_persons": [
+        {
+          "name": "David Moross",
+          "title": "Co-Founder & Managing Partner",
+          "relevance": "Co-founded HighPost Capital. Previously CEO of Tribune Broadcasting and senior executive at Providence Equity Partners. Drives deal sourcing and fund strategy."
+        },
+        {
+          "name": "Mark Bezos",
+          "title": "Co-Founder & Managing Partner",
+          "relevance": "Co-founded HighPost. Brother of Jeff Bezos. Brings brand recognition, consumer insight, and access to high-profile deal flow. Previously at Robin Hood Foundation."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] LP commitment in HighPost Capital's debut fund. NYC-based growth equity / consumer-focused PE firm co-founded by David Moross and Mark Bezos. Invests in consumer brands, media, and technology companies. Notable investments include Spotter (also in your portfolio directly), which HighPost has backed. Key monitoring: portfolio company performance, exits, follow-on investments, and any overlap with your direct holdings (e.g., Spotter). Key risk: debut fund, consumer sector sensitivity.",
+      "search_terms": [
+        "HighPost Capital",
+        "David Moross HighPost",
+        "Mark Bezos HighPost",
+        "HighPost Capital Fund I"
+      ]
+    },
+    {
+      "holding_name": "Incline Energy Partners III LP",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Incline Energy Partners",
+      "key_persons": [
+        {
+          "name": "[GP/Managing Partner \u2014 to be confirmed]",
+          "title": "Managing Partner",
+          "relevance": "[To be populated from your subscription documents.]"
+        }
+      ],
+      "investment_context": "[TO BE REFINED] LP commitment in an energy-focused PE fund (Fund III vintage). Likely focused on upstream, midstream, or energy services investments. Key monitoring: oil & gas prices, energy policy developments, fund-level capital calls and distributions, and portfolio company performance. Note: appears twice in your list \u2014 please confirm whether this is a single commitment or two separate commitments (e.g., different series or tranches).",
+      "search_terms": [
+        "Incline Energy Partners",
+        "Incline Energy Fund III",
+        "energy private equity"
+      ]
+    },
+    {
+      "holding_name": "Presidio View Capital",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Presidio View Capital",
+      "key_persons": [
+        {
+          "name": "[GP/Managing Partner \u2014 to be confirmed]",
+          "title": "Managing Partner",
+          "relevance": "[To be populated from your subscription documents.]"
+        }
+      ],
+      "investment_context": "[TO BE REFINED] LP commitment in Presidio View Capital Fund I. Key monitoring: portfolio company milestones, capital calls, distributions, and GP updates. Details to be populated from your records.",
+      "search_terms": [
+        "Presidio View Capital"
+      ]
+    },
+    {
+      "holding_name": "Presidio View Capital Fund II",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Presidio View Capital",
+      "key_persons": [
+        {
+          "name": "[GP/Managing Partner \u2014 to be confirmed]",
+          "title": "Managing Partner",
+          "relevance": "[Same GP as Fund I \u2014 to be populated.]"
+        }
+      ],
+      "investment_context": "[TO BE REFINED] LP commitment in Presidio View Capital's second fund. Same GP as above. Monitor for portfolio company updates and distributions.",
+      "search_terms": [
+        "Presidio View Capital Fund II"
+      ]
+    },
+    {
+      "holding_name": "Red Dot Capital Partners Fund III",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Red Dot Capital Partners",
+      "key_persons": [
+        {
+          "name": "[GP/Managing Partner \u2014 to be confirmed]",
+          "title": "Managing Partner",
+          "relevance": "[To be populated. Red Dot Capital Partners is likely an Israel-focused or Israel-linked VC/growth equity firm. Please confirm from your subscription documents.]"
+        }
+      ],
+      "investment_context": "[TO BE REFINED] LP commitment in Red Dot Capital Partners Fund III. Likely Israel-focused or Israel-linked technology venture/growth equity. Key monitoring: Israeli tech ecosystem developments, geopolitical risk, portfolio company milestones, and fund distributions.",
+      "search_terms": [
+        "Red Dot Capital Partners",
+        "Red Dot Capital Fund III",
+        "Israel venture capital"
+      ]
+    },
+    {
+      "holding_name": "Silverhawk Incline Energy",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Silverhawk / Incline Energy",
+      "key_persons": [
+        {
+          "name": "[GP/Managing Partner \u2014 to be confirmed]",
+          "title": "Managing Partner",
+          "relevance": "[To be populated. Appears related to Incline Energy Partners \u2014 possibly a co-investment vehicle or feeder fund.]"
+        }
+      ],
+      "investment_context": "[TO BE REFINED] LP commitment in what appears to be a Silverhawk/Incline Energy vehicle. Possibly a co-investment or feeder structure related to the Incline Energy Partners funds. Key monitoring: same energy sector dynamics as Incline Energy Partners III.",
+      "search_terms": [
+        "Silverhawk Incline Energy",
+        "Silverhawk energy fund"
+      ]
+    },
+    {
+      "holding_name": "Silverhawk Incline Energy II",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Silverhawk / Incline Energy",
+      "key_persons": [
+        {
+          "name": "[GP/Managing Partner \u2014 to be confirmed]",
+          "title": "Managing Partner",
+          "relevance": "[Same as above \u2014 second vintage.]"
+        }
+      ],
+      "investment_context": "[TO BE REFINED] LP commitment in a second Silverhawk/Incline Energy vehicle. Same monitoring framework as above.",
+      "search_terms": [
+        "Silverhawk Incline Energy II"
+      ]
+    },
+    {
+      "holding_name": "Waverley",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Waverley",
+      "key_persons": [
+        {
+          "name": "[GP/Managing Partner \u2014 to be confirmed]",
+          "title": "Managing Partner",
+          "relevance": "[To be populated \u2014 'Waverley' is a common fund name. Please confirm the specific GP, strategy, and vintage from your subscription documents.]"
+        }
+      ],
+      "investment_context": "[TO BE POPULATED \u2014 insufficient public information to identify the specific entity. Please provide: full fund name, GP, strategy, vintage, and investment thesis.]",
+      "search_terms": [
+        "Waverley fund"
+      ]
+    }
+  ],
+  "Miscellaneous & Special Situations": [
+    {
+      "holding_name": "Cogito Corp. \u2014 Senior Liquidation Preference (Verint/Thoma Bravo)",
+      "ticker": null,
+      "holding_type": "other",
+      "structure_note": "Senior liquidation preference position in Cogito Corp. Cogito was acquired by Verint (Oct 2024), which was subsequently acquired by Thoma Bravo (Nov 2025). Payouts still owed.",
+      "key_persons": [
+        {
+          "name": "Mike Lipps",
+          "title": "Chairman & Interim CEO, Verint (Thoma Bravo Operating Partner)",
+          "relevance": "Currently running the combined Verint/Calabrio entity post-Thoma Bravo acquisition. Decision-maker on legacy obligations including Cogito-related payouts."
+        },
+        {
+          "name": "Mike Hoffmann",
+          "title": "Partner, Thoma Bravo",
+          "relevance": "Led the Thoma Bravo side of the Verint acquisition. His team's financial engineering and liability management decisions could directly impact Cogito liq pref payouts."
+        },
+        {
+          "name": "Joshua Feast",
+          "title": "Founder & CEO, Cogito (now at Verint)",
+          "relevance": "Cogito's founder. May have insight into or influence over the resolution of legacy investor obligations post-acquisition."
+        }
+      ],
+      "investment_context": "Senior liquidation preference position in Cogito Corp., a Boston-based AI company specializing in real-time coaching and emotional intelligence for contact centers. Acquisition chain: Cogito was acquired by Verint on October 11, 2024 for $38.2M upfront plus up to $23.2M in contingent consideration tied to performance targets through October 2026 (total deal value ~$61.4M). Verint was then acquired by Thoma Bravo on November 26, 2025 in an all-cash deal at $20.50/share (~$2B enterprise value) and immediately merged with Calabrio. The senior liq pref payout obligation should have survived the Cogito-to-Verint acquisition, but with Thoma Bravo now owning Verint as a private entity, enforcement and recovery dynamics have changed. Key monitoring: (1) any Thoma Bravo or Verint filings/communications regarding legacy Cogito obligations, (2) the October 2026 contingent consideration deadline \u2014 performance targets must be met for the additional $23.2M, (3) any litigation or disputes related to Cogito investor payouts, (4) Thoma Bravo's track record on honoring legacy obligations post-take-private. Key risk: Thoma Bravo has significant leverage as a private owner to delay, restructure, or dispute legacy payout obligations. Legal counsel may be needed to enforce the liq pref claim.",
+      "search_terms": [
+        "Cogito Corp Verint acquisition",
+        "Verint Thoma Bravo acquisition",
+        "Cogito investor payout",
+        "Verint Calabrio merger",
+        "Thoma Bravo Verint",
+        "Cogito contingent consideration"
+      ]
+    },
+    {
+      "holding_name": "Bourbon Barrels (Wilderness Trail / Campari)",
+      "ticker": null,
+      "holding_type": "real_asset",
+      "structure_note": "Physical bourbon barrels stored at Wilderness Trail Distillery, which was acquired by Wild Turkey/Campari Group.",
+      "key_persons": [
+        {
+          "name": "Shane Baker",
+          "title": "Co-Founder & Master Distiller, Wilderness Trail",
+          "relevance": "Co-founded Wilderness Trail. His continued involvement post-Campari acquisition matters for production quality and barrel program continuity."
+        },
+        {
+          "name": "Pat Heist",
+          "title": "Co-Founder, Wilderness Trail",
+          "relevance": "Co-founded alongside Baker. Fermentation science background."
+        },
+        {
+          "name": "Bob Kunze-Concewitz",
+          "title": "CEO, Campari Group",
+          "relevance": "Campari Group CEO overseeing Wild Turkey and now Wilderness Trail. His strategic decisions on the bourbon portfolio, pricing, and barrel programs affect the value of stored inventory."
+        }
+      ],
+      "investment_context": "[TO BE REFINED] Physical ownership of bourbon barrels produced by and stored at Wilderness Trail Distillery in Danville, Kentucky. Wilderness Trail was acquired by Wild Turkey (a Campari Group brand), creating a new ownership dynamic for barrel storage and access. The value of barrel inventory is driven by bourbon market pricing, aging trajectory, and the broader spirits market. Key monitoring: (1) Campari Group earnings and any commentary specific to Wild Turkey, Wilderness Trail, or the Kentucky bourbon segment, (2) bourbon industry macro trends \u2014 demand, pricing, inventory levels, export trends, tariff impacts (especially EU/UK), (3) any changes to Wilderness Trail's barrel storage program or terms post-Campari acquisition, (4) Kentucky bourbon tourism, craft whiskey trends, and competitive dynamics. Also monitor TTB (Alcohol and Tobacco Tax and Trade Bureau) regulatory developments.",
+      "search_terms": [
+        "Wilderness Trail distillery Campari",
+        "Wild Turkey Campari bourbon",
+        "bourbon barrel market",
+        "bourbon industry trends",
+        "Kentucky bourbon pricing",
+        "bourbon tariff",
+        "spirits industry 2026",
+        "Campari Group earnings bourbon"
+      ]
+    },
+    {
+      "holding_name": "Mercato Partners (Co-Investor Monitoring)",
+      "ticker": null,
+      "holding_type": "other",
+      "structure_note": "Fund co-investor \u2014 Mercato Partners is a co-investor in portfolio holdings Kalderos and Cylinder Health. Not a direct LP commitment, but GP-level news is relevant.",
+      "key_persons": [
+        {
+          "name": "Ryan Dolan",
+          "title": "Managing Director, Mercato Partners",
+          "relevance": "Leads growth equity investments at Mercato. His activity and public commentary may signal co-investor intelligence on shared portfolio companies."
+        }
+      ],
+      "investment_context": "Mercato Partners is a Salt Lake City-based growth equity firm that co-invested alongside us in Kalderos and Cylinder Health. Not a direct fund commitment, but monitoring Mercato's fund-level news provides co-investor intelligence \u2014 any Mercato portfolio company exits, new fund raises, or team changes could signal shifts in their support for shared holdings. Key monitoring: Mercato fund performance, any news about their Kalderos or Cylinder Health board seats or follow-on investments, and GP team stability.",
+      "search_terms": [
+        "Mercato Partners",
+        "Mercato Partners fund",
+        "Mercato Partners growth equity",
+        "Mercato Partners Kalderos"
+      ]
+    },
+    {
+      "holding_name": "Dauntless Ventures (SPV Sponsor \u2014 Lila Sciences)",
+      "ticker": null,
+      "holding_type": "other",
+      "structure_note": "SPV sponsor \u2014 Dauntless Ventures sponsored the SPV through which we invested in Lila Sciences. Monitoring only from the perspective of co-investor in that single name.",
+      "key_persons": [
+        {
+          "name": "[Dauntless GP \u2014 to be confirmed]",
+          "title": "Managing Partner",
+          "relevance": "[To be populated. Only relevant insofar as they manage the SPV and have a relationship with Lila Sciences.]"
+        }
+      ],
+      "investment_context": "Dauntless Ventures is the sponsor of the SPV through which we invested in Lila Sciences. Monitoring is narrowly scoped: only news about Dauntless that relates to the Lila Sciences investment, such as follow-on SPVs, Lila-specific updates communicated through Dauntless, or any changes to the SPV structure or terms. Not monitoring Dauntless's broader portfolio.",
+      "search_terms": [
+        "Dauntless Ventures Lila Sciences",
+        "Dauntless Ventures SPV"
+      ]
+    },
+    {
+      "holding_name": "Joule Ventures Fund V",
+      "ticker": null,
+      "holding_type": "fund",
+      "fund_structure": "drawdown",
+      "gp": "Joule Ventures",
+      "key_persons": [
+        {
+          "name": "[GP/Managing Partner \u2014 to be confirmed]",
+          "title": "Managing Partner",
+          "relevance": "[To be populated from your subscription documents.]"
+        }
+      ],
+      "investment_context": "[TO BE REFINED] LP commitment in Joule Ventures Fund V. Key monitoring: portfolio company milestones, capital calls, distributions, and GP updates. Details to be populated from your records.",
+      "search_terms": [
+        "Joule Ventures",
+        "Joule Ventures Fund V"
+      ]
+    },
+    {
+      "holding_name": "Partners Capital (Discretionary Mandate)",
+      "ticker": null,
+      "holding_type": "other",
+      "structure_note": "Separately managed account under discretionary mandate by Partners Capital. Not monitoring individual holdings \u2014 only firm-level news from a client perspective.",
+      "key_persons": [
+        {
+          "name": "Arjun Raghavan",
+          "title": "CEO, Partners Capital",
+          "relevance": "CEO of Partners Capital. Firm-level leadership and strategic direction."
+        }
+      ],
+      "investment_context": "Partners Capital is a global outsourced investment office (OCIO) managing a discretionary portfolio on our behalf. We do NOT need weekly updates on the individual holdings within the Partners Capital mandate. Instead, monitor for: (1) firm-level news \u2014 leadership changes, AUM growth or redemptions, key hires or departures, (2) any regulatory or compliance issues, (3) major thought leadership or market outlook publications from Partners Capital, (4) any changes to their investment strategy or asset allocation framework that would affect our mandate. This is client-relationship monitoring, not position-level monitoring.",
+      "search_terms": [
+        "Partners Capital",
+        "Partners Capital investment office",
+        "Partners Capital OCIO",
+        "Partners Capital AUM"
+      ]
+    },
+    {
+      "holding_name": "Kentucky Truffle Farm (Black Summer Truffles)",
+      "ticker": null,
+      "holding_type": "real_asset",
+      "structure_note": "Early-stage truffle cultivation operation in Kentucky growing black summer truffles (Tuber aestivum).",
+      "key_persons": [],
+      "investment_context": "Startup truffle farming operation in Kentucky targeting black summer truffles (Tuber aestivum). This is an agricultural venture requiring long lead times \u2014 truffle-inoculated trees typically take 5-8 years to produce. Key monitoring: (1) truffle market pricing and demand trends (global and domestic), (2) US truffle cultivation developments \u2014 other domestic farms, university research (especially University of Tennessee, NC State, and UK agricultural extension), (3) Kentucky agricultural regulations, grants, and incentive programs, (4) climate and soil conditions affecting truffle production in the Southeast/Appalachian region, (5) import/export trends for European truffles that affect domestic pricing, (6) any USDA or state ag department programs relevant to specialty crop cultivation, (7) truffle tourism and direct-to-consumer market opportunities. Key risk: agricultural production risk (long gestation, weather, soil pH management), limited domestic truffle farming expertise, and market development for a niche product.",
+      "search_terms": [
+        "black summer truffle cultivation",
+        "truffle farming United States",
+        "Tuber aestivum cultivation",
+        "Kentucky agriculture specialty crops",
+        "truffle market price",
+        "truffle farming Southeast US",
+        "USDA specialty crop grant",
+        "Kentucky truffle"
+      ]
+    }
+  ]
+}
