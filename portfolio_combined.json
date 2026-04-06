@@ -6774,310 +6774,54 @@
       "holding_name": "Lila Sciences",
       "display_name": "Lila Sciences",
       "asset_type": "direct_investment",
-      "subtype": "biotech_venture",
+      "subtype": "ai_scientific_platform",
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Lila Sciences, Inc.",
+        "domicile": "Cambridge, MA, USA"
       },
       "aliases": [
-        "Lila Sciences"
+        "Lila Sciences",
+        "Lila",
+        "Lila AI",
+        "Lila Scientific Superintelligence"
       ],
       "description": {
-        "one_line": "Early-stage biotech or life sciences company at Series A funding stage."
+        "one_line": "Flagship Pioneering-incubated AI scientific superintelligence platform building autonomous research labs for life, chemical, and materials sciences; $550M total raised ($200M seed + $350M Series A) at $1.3B+ valuation; investors include Flagship, General Catalyst, Braidwell, Collective Global, ARK Venture Fund, ADIA (Abu Dhabi sovereign wealth), State of Michigan; CRISPR pioneer George Church as Chief Scientist; designs/optimizes mRNA, proteins, antibodies, cell therapies, small molecules via automated discovery loops. Co-investment with Dauntless Ventures."
       },
       "investment_context": {
-        "thesis_summary": "Backing innovative life sciences technology with potential for significant market impact. Success depends on execution through follow-on funding rounds and validation of core technology.",
-        "why_we_own_it": "Direct investment in early-stage life sciences with strong founding team and differentiated technology approach.",
-        "key_debate": "Can Lila Sciences achieve clinical/commercial validation and secure Series B funding before capital runway exhausted?",
+        "thesis_summary": "Backing the pursuit of 'scientific superintelligence' — fully autonomous AI labs that automate the scientific method at unprecedented scale and speed. Founded 2023 in Flagship Pioneering's labs by Geoffrey von Maltzahn (GP at Flagship, co-founded companies with $10B+ aggregate market cap). $550M total raised: $200M seed (Flagship, General Catalyst, March Capital, ARK Venture, ADIA) plus $350M Series A (Braidwell, Collective Global co-led). Unicorn at $1.3B+ valuation. George Church (CRISPR pioneer) as Chief Scientist. Platform designs/optimizes mRNA, proteins, antibodies, cell therapies, and small molecules. Business model: partner with Flagship portfolio companies and external biotechs to accelerate their discovery pipelines — Lila does not develop its own therapeutics. AI Science Factories run experiments nonstop with robotics, sensors, and specialized AI models. Co-invested alongside Dauntless Ventures.",
+        "why_we_own_it": "Direct investment in frontier AI-driven scientific discovery platform with world-class founding team (von Maltzahn, Church), Flagship Pioneering pedigree, unicorn valuation, and massive institutional backing including sovereign wealth. Co-invested with Dauntless Ventures.",
+        "key_debate": "Can Lila's autonomous lab model generate commercially valuable discoveries fast enough to justify $1.3B+ valuation, and will external biotech partnerships scale beyond the Flagship ecosystem?",
         "risk_tags": [
-          "early_stage",
-          "funding_risk",
-          "execution_risk",
-          "technology_validation",
-          "competitive_landscape",
-          "key_person_dependency"
+          "deep_tech_execution",
+          "ai_model_risk",
+          "partnership_dependency",
+          "capital_intensive",
+          "valuation_premium",
+          "scientific_validation",
+          "flagship_ecosystem_concentration",
+          "regulatory_uncertainty"
         ],
         "thesis_keywords": [
-          "Series A",
-          "follow-on funding",
-          "clinical validation",
-          "market traction",
-          "competitive positioning",
-          "founding team"
-        ]
-      },
-      "monitoring_profile": {
-        "priority_event_types": [
-          "financing",
-          "executive_change",
-          "m_and_a",
-          "operational_update",
-          "regulatory_action"
-        ],
-        "secondary_event_types": [
-          "litigation",
-          "sector_signal",
-          "strategy_shift"
-        ],
-        "recency_days": 14,
-        "memory_days": 30
-      },
-      "key_people": [],
-      "search_config": {
-        "search_terms_include": [
-          "Lila Sciences",
-          "Lila Sciences funding",
-          "Lila Sciences AI"
-        ],
-        "search_terms_exclude": [
-          "Lila (apparel)",
-          "Lila (cosmetics)",
-          "Lila (consumer brand)"
-        ],
-        "disambiguation_terms": [
-          "life sciences",
-          "biotech",
-          "Series A",
-          "direct investment"
-        ],
-        "preferred_source_types": [
-          "primary",
-          "regulatory",
-          "major_financial_press"
-        ],
-        "preferred_source_domains": [],
-        "blocked_source_domains": [],
-        "search_strategy": "direct_investment_standard"
-      },
-      "workflow_config": {
-        "enable_web_search": true,
-        "enable_person_monitoring": true,
-        "enable_sector_context": true,
-        "emit_executive_summary": true,
-        "emit_team_memo": true,
-        "include_in_weekly_run": true
-      },
-      "notes": {
-        "analyst_notes": "",
-        "known_false_positive_patterns": []
-      }
-    },
-    {
-      "holding_id": "parasight_system",
-      "holding_name": "Parasight System, Inc.",
-      "display_name": "Parasight System",
-      "asset_type": "direct_investment",
-      "subtype": "convertible_note",
-      "status": "active",
-      "priority_tier": "medium",
-      "identifiers": {
-        "ticker": "",
-        "exchange": ""
-      },
-      "aliases": [
-        "Parasight System",
-        "Parasight System,",
-        "Parasight System, Inc."
-      ],
-      "description": {
-        "one_line": "Parasight System, Inc. — direct investment via convertible note instrument."
-      },
-      "investment_context": {
-        "thesis_summary": "Convertible note past maturity requires clarification on conversion versus repayment intent and company financial health. Success hinges on company trajectory signals and debt resolution path.",
-        "why_we_own_it": "Direct equity upside exposure through convertible instrument with embedded conversion rights.",
-        "key_debate": "Will company convert note to equity or repay in cash? Financial position determines outcome.",
-        "risk_tags": [
-          "maturity_overhang",
-          "liquidity_risk",
-          "conversion_uncertainty",
-          "company_trajectory",
-          "debt_resolution"
-        ],
-        "thesis_keywords": [
-          "convertible_note",
-          "maturity",
-          "conversion_vs_repayment",
-          "financial_position",
-          "funding_announcements",
-          "legal_filings",
-          "press_releases"
-        ]
-      },
-      "monitoring_profile": {
-        "priority_event_types": [
-          "financing",
-          "executive_change",
-          "m_and_a",
-          "operational_update",
-          "regulatory_action"
-        ],
-        "secondary_event_types": [
-          "litigation",
-          "sector_signal",
-          "strategy_shift"
-        ],
-        "recency_days": 14,
-        "memory_days": 30
-      },
-      "key_people": [],
-      "search_config": {
-        "search_terms_include": [
-          "Parasight System",
-          "Parasight Inc",
-          "Parasight System funding"
-        ],
-        "search_terms_exclude": [
-          "parasight_research",
-          "parasight_consulting",
-          "parasight_technology_unrelated"
-        ],
-        "disambiguation_terms": [
-          "Parasight System Inc",
-          "convertible debt",
-          "past maturity",
-          "conversion rights",
-          "direct investment"
-        ],
-        "preferred_source_types": [
-          "primary",
-          "regulatory",
-          "major_financial_press"
-        ],
-        "preferred_source_domains": [],
-        "blocked_source_domains": [],
-        "search_strategy": "direct_investment_standard"
-      },
-      "workflow_config": {
-        "enable_web_search": true,
-        "enable_person_monitoring": true,
-        "enable_sector_context": true,
-        "emit_executive_summary": true,
-        "emit_team_memo": true,
-        "include_in_weekly_run": true
-      },
-      "notes": {
-        "structure_note": "Convertible notes — past maturity.",
-        "analyst_notes": "",
-        "known_false_positive_patterns": []
-      }
-    },
-    {
-      "holding_id": "proven_software",
-      "holding_name": "Proven Software",
-      "display_name": "Proven Software",
-      "asset_type": "direct_investment",
-      "subtype": "",
-      "status": "active",
-      "priority_tier": "medium",
-      "identifiers": {
-        "ticker": "",
-        "exchange": ""
-      },
-      "aliases": [
-        "Proven Software"
-      ],
-      "description": {
-        "one_line": ""
-      },
-      "investment_context": {
-        "thesis_summary": "[TO BE POPULATED — insufficient public information to draft. Please provide: company description, industry, stage, and investment thesis.]",
-        "why_we_own_it": "",
-        "key_debate": "",
-        "risk_tags": [],
-        "thesis_keywords": []
-      },
-      "monitoring_profile": {
-        "priority_event_types": [
-          "financing",
-          "executive_change",
-          "m_and_a",
-          "operational_update",
-          "regulatory_action"
-        ],
-        "secondary_event_types": [
-          "litigation",
-          "sector_signal",
-          "strategy_shift"
-        ],
-        "recency_days": 14,
-        "memory_days": 30
-      },
-      "key_people": [],
-      "search_config": {
-        "search_terms_include": [
-          "Proven Software"
-        ],
-        "search_terms_exclude": [
-          "reddit",
-          "stocktwits",
-          "price target roundup",
-          "job posting",
-          "sponsored content"
-        ],
-        "disambiguation_terms": [],
-        "preferred_source_types": [
-          "primary",
-          "regulatory",
-          "major_financial_press"
-        ],
-        "preferred_source_domains": [],
-        "blocked_source_domains": [],
-        "search_strategy": "direct_investment_standard"
-      },
-      "workflow_config": {
-        "enable_web_search": true,
-        "enable_person_monitoring": true,
-        "enable_sector_context": true,
-        "emit_executive_summary": true,
-        "emit_team_memo": true,
-        "include_in_weekly_run": true
-      },
-      "notes": {
-        "analyst_notes": "",
-        "known_false_positive_patterns": []
-      }
-    },
-    {
-      "holding_id": "raydiant",
-      "holding_name": "Raydiant",
-      "display_name": "Raydiant",
-      "asset_type": "direct_investment",
-      "subtype": "saas_platform",
-      "status": "active",
-      "priority_tier": "medium",
-      "identifiers": {
-        "ticker": "",
-        "exchange": ""
-      },
-      "aliases": [
-        "Raydiant"
-      ],
-      "description": {
-        "one_line": "San Francisco in-location experience platform managing digital content and analytics across physical retail displays."
-      },
-      "investment_context": {
-        "thesis_summary": "Raydiant's Experience OS captures growing demand for unified digital signage and in-store analytics across enterprise retail. Success depends on expanding beyond SMB into true enterprise while competing in crowded signage market.",
-        "why_we_own_it": "Direct investment in high-growth SaaS platform with strong brand traction and strategic M&A to expand TAM.",
-        "key_debate": "Can Raydiant defend market position against entrenched signage players while scaling enterprise sales beyond 5,500 SMB customers?",
-        "risk_tags": [
-          "competitive_market",
-          "enterprise_sales_cycles",
-          "smb_concentration",
-          "software_churn",
-          "capital_intensive_growth",
-          "follow_on_dilution"
-        ],
-        "thesis_keywords": [
-          "ARR_growth",
-          "enterprise_customer_wins",
-          "digital_signage",
-          "in_store_analytics",
-          "employee_engagement",
-          "follow_on_funding",
-          "Experience_OS",
-          "retail_tech"
+          "scientific_superintelligence",
+          "autonomous_labs",
+          "ai_drug_discovery",
+          "flagship_pioneering",
+          "geoffrey_von_maltzahn",
+          "george_church",
+          "550M_total_raised",
+          "1_3B_valuation",
+          "braidwell",
+          "collective_global",
+          "adia_sovereign_wealth",
+          "mRNA_optimization",
+          "protein_design",
+          "antibody_discovery",
+          "ai_science_factory",
+          "series_a_350m",
+          "dauntless_ventures_coinvestor"
         ]
       },
       "monitoring_profile": {
@@ -7098,11 +6842,11 @@
       },
       "key_people": [
         {
-          "person_id": "raydiant_bobby_marhamat",
-          "name": "Bobby Marhamat",
-          "title": "CEO",
+          "person_id": "lila_sciences_geoffrey_von_maltzahn",
+          "name": "Geoffrey von Maltzahn",
+          "title": "CEO & Co-Founder",
           "priority": "high",
-          "relevance": "Brought on as CEO in 2019 (previously COO at Revel Systems). Drives go-to-market strategy, enterprise client acquisition, and product expansion from digital signage into a full 'Experience OS' platform.",
+          "relevance": "Co-founded Lila Sciences in 2023. General Partner at Flagship Pioneering since 2009. PhD Biomedical Engineering/Medical Physics from MIT. Co-founded companies with $10B+ aggregate market cap including Generate:Biomedicines, Tessera Therapeutics, Sana Biotechnology (SANA), Seres Therapeutics (MCRB), Indigo Agriculture. His Flagship network and track record are central to Lila's partnership model and capital access.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -7111,46 +6855,66 @@
           ]
         },
         {
-          "person_id": "raydiant_tuan_ho",
-          "name": "Tuan Ho",
-          "title": "Co-Founder",
+          "person_id": "lila_sciences_george_church",
+          "name": "George Church",
+          "title": "Chief Scientist",
           "priority": "high",
-          "relevance": "Founded the company (originally as Mira) in 2017 alongside venture studio Atomic. Previously co-founded Philo (internet TV). Technical vision behind the platform.",
+          "relevance": "CRISPR pioneer and Harvard/MIT professor. One of the most prominent scientists in genomics and synthetic biology. His involvement lends scientific credibility and attracts top talent. Advisory/scientific leadership role.",
           "monitor_for": [
             "departure",
-            "appointment",
-            "insider_transaction",
             "public_comments"
+          ]
+        },
+        {
+          "person_id": "lila_sciences_noubar_afeyan",
+          "name": "Noubar Afeyan",
+          "title": "Chairman",
+          "priority": "medium",
+          "relevance": "Founder and CEO of Flagship Pioneering. Co-founder of Moderna. Chairman of Lila Sciences. His continued sponsorship within the Flagship ecosystem is critical to Lila's access to portfolio company partnerships and follow-on capital.",
+          "monitor_for": [
+            "public_comments",
+            "appointment"
           ]
         }
       ],
       "search_config": {
         "search_terms_include": [
-          "Raydiant",
-          "Raydiant digital signage",
-          "Bobby Marhamat Raydiant",
-          "Raydiant Experience OS",
-          "Raydiant funding"
+          "Lila Sciences",
+          "Lila Sciences funding",
+          "Lila Sciences AI",
+          "Lila autonomous labs",
+          "Geoffrey von Maltzahn Lila",
+          "George Church Lila",
+          "Lila Flagship Pioneering",
+          "scientific superintelligence Lila"
         ],
         "search_terms_exclude": [
-          "radiant",
-          "ray_diant",
-          "radio_ant"
+          "Lila apparel",
+          "Lila cosmetics",
+          "Lila consumer brand",
+          "Lila flower",
+          "Lila name"
         ],
         "disambiguation_terms": [
-          "Experience_OS",
-          "digital_signage",
-          "Sightcorp_acquisition",
-          "Hoopla_acquisition",
-          "8VC",
-          "Mark_Wahlberg"
+          "Lila Sciences AI platform",
+          "Flagship Pioneering Lila",
+          "autonomous research labs",
+          "scientific superintelligence",
+          "Geoffrey von Maltzahn"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "lila.ai",
+          "fiercebiotech.com",
+          "biopharmadive.com",
+          "bloomberg.com",
+          "flagshippioneering.com",
+          "pharmaphorum.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -7163,9 +6927,448 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment with Dauntless Ventures. NOTE: Original entry was a placeholder describing generic early-stage biotech — substantially enriched. Lila Sciences is a Flagship Pioneering-incubated AI scientific superintelligence platform. $550M total raised at $1.3B+ unicorn valuation. George Church (CRISPR pioneer) is Chief Scientist. Business model is partnership-based — Lila does not develop its own therapeutics.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
+    },
+    {
+      "holding_id": "parasight_system",
+      "holding_name": "Parasight System, Inc.",
+      "display_name": "Parasight System",
+      "asset_type": "direct_investment",
+      "subtype": "convertible_note",
+      "status": "active",
+      "priority_tier": "medium",
+      "identifiers": {
+        "entity_name": "Parasight System, Inc.",
+        "domicile": "Lexington, KY, USA"
+      },
+      "aliases": [
+        "Parasight System",
+        "Parasight System, Inc.",
+        "Parasight",
+        "MEP Equine Solutions",
+        "Parasight AIO"
+      ],
+      "description": {
+        "one_line": "Lexington, KY-based veterinary diagnostics company; AI-powered All-in-One (AIO) analyzer for fecal, blood, and mucosal diagnostics across equine, companion animal, and livestock; 8 U.S. patents, 14 peer-reviewed studies, ~500 veterinary practice customers; FlowsightAI and HemasightAI platforms for heartworm, Lyme, giardia detection; formerly MEP Equine Solutions (renamed 2018). Investment via convertible note (past maturity)."
+      },
+      "investment_context": {
+        "thesis_summary": "Veterinary diagnostics company with AI-powered automated analyzer (AIO) serving ~500 veterinary practices. Technology provides 4-10x more accurate results than traditional methods via antigen-based fluorescence detection and AI. 8 U.S. patents, 14 peer-reviewed studies. Product line expanding from equine fecal egg counts to multi-species diagnostics (FlowsightAI for heartworm/Lyme/giardia, HemasightAI for blood analysis). ~$7M raised from Bluegrass Angels, Keyhorse Capital, Strike Ventures, Awesome Fund, and others. Founded 2014 in Lexington, KY (originally as MEP Equine Solutions). Investment is via convertible note past maturity — conversion vs. repayment path needs monitoring.",
+        "why_we_own_it": "Direct equity upside exposure via convertible note in veterinary diagnostics company with defensible IP (8 patents), proven clinical validation, and expanding multi-species product platform. Lexington, KY-based with equine industry ties.",
+        "key_debate": "Can Parasight scale beyond equine niche into broader companion animal and livestock markets with FlowsightAI/HemasightAI, and what is the resolution path for the convertible note past maturity?",
+        "risk_tags": [
+          "maturity_overhang",
+          "liquidity_risk",
+          "conversion_uncertainty",
+          "company_trajectory",
+          "debt_resolution",
+          "equine_market_niche",
+          "product_expansion_risk",
+          "competitive_diagnostics"
+        ],
+        "thesis_keywords": [
+          "aio_analyzer",
+          "flowsight_ai",
+          "hemasight_ai",
+          "fecal_egg_count",
+          "veterinary_diagnostics",
+          "ai_fluorescence_detection",
+          "8_us_patents",
+          "500_vet_practices",
+          "equine_diagnostics",
+          "companion_animal_expansion",
+          "convertible_note",
+          "maturity_overhang",
+          "lexington_ky"
+        ]
+      },
+      "monitoring_profile": {
+        "priority_event_types": [
+          "financing",
+          "executive_change",
+          "m_and_a",
+          "operational_update",
+          "regulatory_action"
+        ],
+        "secondary_event_types": [
+          "litigation",
+          "sector_signal",
+          "strategy_shift"
+        ],
+        "recency_days": 14,
+        "memory_days": 30
+      },
+      "key_people": [
+        {
+          "person_id": "parasight_eric_hauck",
+          "name": "Eric Hauck",
+          "title": "CEO, President & Co-Founder",
+          "priority": "high",
+          "relevance": "Co-founded MEP Equine Solutions (now Parasight System) in 2014 in Lexington, KY. Drives commercialization, fundraising, and product expansion strategy. Key counterparty for convertible note resolution.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "parasight_paul_slusarewicz",
+          "name": "Paul Slusarewicz",
+          "title": "Chief Scientific Officer & Co-Founder",
+          "priority": "medium",
+          "relevance": "PhD. Co-founded the company. Leads scientific development and the AI-powered diagnostic platform. Core to IP and patent portfolio.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "parasight_martin_nielsen",
+          "name": "Martin K. Nielsen",
+          "title": "Co-Founder",
+          "priority": "medium",
+          "relevance": "PhD, DVM. World-renowned parasitologist and co-founder. Provides scientific credibility and clinical research validation. Academic affiliations underpin the 14 peer-reviewed studies.",
+          "monitor_for": [
+            "departure",
+            "public_comments"
+          ]
+        }
+      ],
+      "search_config": {
+        "search_terms_include": [
+          "Parasight System",
+          "Parasight veterinary",
+          "Parasight AIO analyzer",
+          "Eric Hauck Parasight",
+          "FlowsightAI",
+          "HemasightAI",
+          "Parasight funding"
+        ],
+        "search_terms_exclude": [
+          "parasight_research_unrelated",
+          "parasight_consulting",
+          "the_parasight_different_company"
+        ],
+        "disambiguation_terms": [
+          "Parasight System Lexington KY",
+          "veterinary diagnostics AI",
+          "fecal egg count automated",
+          "MEP Equine Solutions",
+          "equine parasite detection"
+        ],
+        "preferred_source_types": [
+          "primary",
+          "regulatory",
+          "major_financial_press"
+        ],
+        "preferred_source_domains": [
+          "parasightsystem.com",
+          "thehorse.com",
+          "veterinary-practice.com",
+          "dvm360.com"
+        ],
+        "blocked_source_domains": [],
+        "search_strategy": "direct_investment_standard"
+      },
+      "workflow_config": {
+        "enable_web_search": true,
+        "enable_person_monitoring": true,
+        "enable_sector_context": true,
+        "emit_executive_summary": true,
+        "emit_team_memo": true,
+        "include_in_weekly_run": true
+      },
+      "notes": {
+        "structure_note": "Convertible notes — past maturity.",
+        "analyst_notes": "Lexington, KY-based veterinary diagnostics company (formerly MEP Equine Solutions). ~500 vet practice customers. 8 U.S. patents, 14 peer-reviewed studies. Expanding from equine to multi-species with FlowsightAI/HemasightAI. Convertible note past maturity — monitor for conversion/repayment resolution.",
+        "known_false_positive_patterns": []
+      },
+      "last_updated": "2026-04-06"
+    },
+    {
+      "holding_id": "proven_software",
+      "holding_name": "Proven Software",
+      "display_name": "Proven Software",
+      "asset_type": "direct_investment",
+      "subtype": "healthcare_saas",
+      "status": "active",
+      "priority_tier": "medium",
+      "identifiers": {
+        "entity_name": "Proven Software, Inc.",
+        "domicile": "Washington, DC, USA"
+      },
+      "aliases": [
+        "Proven Software",
+        "Proven Software Inc",
+        "ProvenEHR",
+        "Proven EHR"
+      ],
+      "description": {
+        "one_line": "AI-native EHR platform for behavioral health, intellectual/developmental disabilities (ID/D), and physical therapy; founded 2023 by Matthew Dorman (founder of Credible Behavioral Health, merged with Qualifacts in 2020) and Jessie Jameson; ProvenEHR features AI-powered scheduling, documentation automation, practice intelligence, and automated claims management; team has 20+ years of experience scaling behavioral health EHR to 500+ partners across 38 states."
+      },
+      "investment_context": {
+        "thesis_summary": "AI-native EHR platform targeting behavioral health, ID/D, and physical therapy — markets underserved by legacy EHR systems. Founded 2023 by Matthew Dorman, who previously built Credible Behavioral Health into the 2nd largest behavioral health EHR (500+ partners, 38 states, $4B+ in annual Medicaid/Medicare claims processed) before merging with Qualifacts (Warburg Pincus/Martis Capital, 2020). Co-founded with Jessie Jameson (ex-Credible sales operations). ProvenEHR is AI-native from the ground up — not a legacy system with AI bolted on — featuring automated scheduling, documentation reduction, practice intelligence (real-time analytics/forecasting), and claims scrubbing. Lower cost than legacy alternatives. Early stage with second-time founder advantage.",
+        "why_we_own_it": "Direct investment in second-time founder building next-generation healthcare SaaS with proven domain expertise, deep industry relationships from Credible, and AI-native architecture targeting underserved behavioral health and therapy markets.",
+        "key_debate": "Can Proven Software acquire customers fast enough against entrenched legacy EHR vendors (including Dorman's former Qualifacts/Credible) while scaling an AI-native platform, and when does the company reach revenue inflection?",
+        "risk_tags": [
+          "early_stage",
+          "customer_acquisition",
+          "competitive_legacy_ehr",
+          "founder_dependency",
+          "capital_intensive",
+          "healthcare_sales_cycle",
+          "regulatory_compliance"
+        ],
+        "thesis_keywords": [
+          "proven_ehr",
+          "ai_native_ehr",
+          "behavioral_health_ehr",
+          "id_d_ehr",
+          "physical_therapy_ehr",
+          "matthew_dorman",
+          "credible_behavioral_health",
+          "qualifacts",
+          "practice_intelligence",
+          "documentation_automation",
+          "claims_management",
+          "second_time_founder",
+          "medicaid_medicare_claims"
+        ]
+      },
+      "monitoring_profile": {
+        "priority_event_types": [
+          "financing",
+          "executive_change",
+          "m_and_a",
+          "operational_update",
+          "regulatory_action"
+        ],
+        "secondary_event_types": [
+          "litigation",
+          "sector_signal",
+          "strategy_shift"
+        ],
+        "recency_days": 14,
+        "memory_days": 30
+      },
+      "key_people": [
+        {
+          "person_id": "proven_software_matthew_dorman",
+          "name": "Matthew M. Dorman",
+          "title": "Founder",
+          "priority": "high",
+          "relevance": "Founded Proven Software in 2023. Previously founded Credible Behavioral Health (2000), built it into the 2nd largest behavioral health EHR (500+ partners, 38 states, $4B+ annual claims). Credible merged with Qualifacts (Warburg Pincus/Martis Capital) in 2020. Also brings Fortune 500 experience from Lockheed Martin and investment banking background. Actively involved in sales and growth investment strategy.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "proven_software_jessie_jameson",
+          "name": "Jessie Jameson",
+          "title": "CEO & Co-Founder",
+          "priority": "high",
+          "relevance": "Co-founded Proven Software in April 2023. Previously Director of Sales Operations at Credible Behavioral Health (2016-2021) and Manager of Sales Operations at Mindbody. Brings deep understanding of behavioral health EHR sales cycles and customer needs from Credible tenure.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "insider_transaction",
+            "public_comments"
+          ]
+        }
+      ],
+      "search_config": {
+        "search_terms_include": [
+          "Proven Software",
+          "ProvenEHR",
+          "Proven Software EHR",
+          "Matthew Dorman Proven",
+          "Jessie Jameson Proven",
+          "Proven behavioral health EHR",
+          "Proven Software funding"
+        ],
+        "search_terms_exclude": [
+          "proven_software_solutions_canada",
+          "proven_behavior_solutions",
+          "proven_software_unrelated"
+        ],
+        "disambiguation_terms": [
+          "Proven Software Inc EHR",
+          "AI-native behavioral health",
+          "ProvenEHR platform",
+          "Matthew Dorman Credible"
+        ],
+        "preferred_source_types": [
+          "primary",
+          "regulatory",
+          "major_financial_press"
+        ],
+        "preferred_source_domains": [
+          "provensoftware.com",
+          "healthcaredive.com",
+          "fiercehealthcare.com",
+          "bhbusiness.com",
+          "openminds.com"
+        ],
+        "blocked_source_domains": [],
+        "search_strategy": "direct_investment_standard"
+      },
+      "workflow_config": {
+        "enable_web_search": true,
+        "enable_person_monitoring": true,
+        "enable_sector_context": true,
+        "emit_executive_summary": true,
+        "emit_team_memo": true,
+        "include_in_weekly_run": true
+      },
+      "notes": {
+        "analyst_notes": "Founded 2023 by Matthew Dorman (previously founded Credible Behavioral Health, 2nd largest behavioral health EHR, merged with Qualifacts/Warburg Pincus/Martis Capital in 2020). Co-founded with Jessie Jameson (ex-Credible sales ops). AI-native EHR targeting behavioral health, ID/D, and physical therapy. Early stage — second-time founder advantage with deep domain expertise.",
+        "known_false_positive_patterns": []
+      },
+      "last_updated": "2026-04-06"
+    },
+    {
+      "holding_id": "raydiant",
+      "holding_name": "Raydiant Oximetry",
+      "display_name": "Raydiant Oximetry",
+      "asset_type": "direct_investment",
+      "subtype": "medical_device",
+      "status": "active",
+      "priority_tier": "medium",
+      "identifiers": {
+        "entity_name": "Raydiant Oximetry, Inc.",
+        "domicile": "San Ramon, CA, USA"
+      },
+      "aliases": [
+        "Raydiant Oximetry",
+        "Raydiant Oximetry Inc",
+        "Lumerah"
+      ],
+      "description": {
+        "one_line": "Clinical-stage medical device company developing Lumerah, a noninvasive transabdominal fetal pulse oximeter with FDA Breakthrough Device designation; GE HealthCare joint development partnership (May 2025); $25.7M raised including Series B led by Avestria Ventures with March of Dimes Innovation Fund investment; FDA IDE approved for Early Feasibility Study; founded 2015 by Neil Ray, MD."
+      },
+      "investment_context": {
+        "thesis_summary": "Clinical-stage medtech developing Lumerah, a noninvasive fetal pulse oximeter that directly measures fetal blood oxygen saturation through the mother's abdomen. Addresses the longstanding limitation of fetal heart rate (FHR) monitors, which have high false-positive rates leading to unnecessary C-sections. Preclinical trials show 80% improvement in diagnostic accuracy vs FHR monitors. FDA Breakthrough Device designation fast-tracks approval; IDE approved for Early Feasibility Study (April 2024). GE HealthCare joint development partnership (May 2025) to integrate into GE's fetal monitoring and digital perinatal surveillance platforms. $25.7M raised across 14 rounds; Series B kicked off with March of Dimes Innovation Fund investment, led by Avestria Ventures with VCapital, KOFA Healthcare, Band of Angels, and others. NIH and NSF non-dilutive funding also received. Founded 2015 in San Ramon, CA.",
+        "why_we_own_it": "Direct investment in FDA Breakthrough Device-designated fetal monitoring technology with potential to reduce unnecessary C-sections. GE HealthCare partnership validates clinical pathway and provides commercialization channel.",
+        "key_debate": "Can Raydiant Oximetry successfully complete the FDA Early Feasibility Study and achieve regulatory clearance, and does the GE HealthCare partnership provide a viable commercial pathway at scale?",
+        "risk_tags": [
+          "fda_approval_risk",
+          "clinical_trial_execution",
+          "capital_intensive",
+          "early_stage_medtech",
+          "reimbursement_uncertainty",
+          "single_product_dependency",
+          "commercial_partnership_execution"
+        ],
+        "thesis_keywords": [
+          "lumerah",
+          "fetal_pulse_oximetry",
+          "fda_breakthrough_device",
+          "fda_ide",
+          "ge_healthcare_partnership",
+          "noninvasive_fetal_monitoring",
+          "c_section_reduction",
+          "maternal_health",
+          "march_of_dimes",
+          "avestria_ventures",
+          "series_b",
+          "biophotonics",
+          "machine_learning",
+          "early_feasibility_study",
+          "transabdominal_sensor"
+        ]
+      },
+      "monitoring_profile": {
+        "priority_event_types": [
+          "financing",
+          "executive_change",
+          "m_and_a",
+          "operational_update",
+          "regulatory_action"
+        ],
+        "secondary_event_types": [
+          "litigation",
+          "sector_signal",
+          "strategy_shift"
+        ],
+        "recency_days": 14,
+        "memory_days": 30
+      },
+      "key_people": [
+        {
+          "person_id": "raydiant_neil_ray",
+          "name": "Neil Ray",
+          "title": "Founder & CEO",
+          "priority": "high",
+          "relevance": "Founded Raydiant Oximetry in 2015. Pediatric anesthesiologist who identified the clinical gap in fetal distress detection. Drives regulatory strategy (FDA Breakthrough Device, IDE), GE HealthCare partnership, and fundraising. His clinical background and FDA relationships are thesis-critical.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "insider_transaction",
+            "public_comments"
+          ]
+        }
+      ],
+      "search_config": {
+        "search_terms_include": [
+          "Raydiant Oximetry",
+          "Lumerah fetal oximeter",
+          "Neil Ray Raydiant",
+          "Raydiant Oximetry FDA",
+          "Raydiant GE HealthCare",
+          "fetal pulse oximetry Raydiant",
+          "Raydiant Oximetry funding"
+        ],
+        "search_terms_exclude": [
+          "Raydiant digital signage",
+          "Raydiant Experience OS",
+          "Bobby Marhamat",
+          "raydiant_retail",
+          "raydiant_saas"
+        ],
+        "disambiguation_terms": [
+          "Raydiant Oximetry fetal monitoring",
+          "Lumerah pulse oximeter",
+          "noninvasive fetal oxygen",
+          "San Ramon CA medtech",
+          "FDA Breakthrough Device fetal"
+        ],
+        "preferred_source_types": [
+          "primary",
+          "regulatory",
+          "major_financial_press"
+        ],
+        "preferred_source_domains": [
+          "raydiantoximetry.com",
+          "massdevice.com",
+          "fiercebiotech.com",
+          "globenewswire.com",
+          "medtechinnovator.org"
+        ],
+        "blocked_source_domains": [],
+        "search_strategy": "direct_investment_standard"
+      },
+      "workflow_config": {
+        "enable_web_search": true,
+        "enable_person_monitoring": true,
+        "enable_sector_context": true,
+        "emit_executive_summary": true,
+        "emit_team_memo": true,
+        "include_in_weekly_run": true
+      },
+      "notes": {
+        "analyst_notes": "NOTE: Original entry was entirely incorrect — described Raydiant (digital signage SaaS). Corrected to Raydiant Oximetry (clinical-stage fetal pulse oximetry medical device). FDA Breakthrough Device designation. GE HealthCare joint development partnership (May 2025). Series B underway with March of Dimes Innovation Fund anchor.",
+        "known_false_positive_patterns": [
+          "Raydiant (digital signage/retail SaaS company) — completely different company"
+        ]
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "spacex",
@@ -7176,19 +7379,22 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Space Exploration Technologies Corp.",
+        "domicile": "Hawthorne, CA, USA"
       },
       "aliases": [
-        "SpaceX"
+        "SpaceX",
+        "Space Exploration Technologies",
+        "SpaceX Starlink",
+        "SpaceX xAI"
       ],
       "description": {
-        "one_line": "Private aerospace and satellite internet company operating launch services, Starlink constellation, and next-generation heavy-lift vehicle."
+        "one_line": "Private aerospace and satellite internet company; $800B valuation (Dec 2025 tender) with 2026 IPO planned at potential $1.5T target; Starlink reached 10M subscribers (Feb 2026) with ~$10B revenue; Starship program achieved 11 test flights (6 successes) with FAA approval for 25 launches/year; merged with xAI (Feb 2026) creating world's most valuable private company at ~$1.25T combined. Co-investment via 137 Ventures."
       },
       "investment_context": {
-        "thesis_summary": "SpaceX dominates commercial spaceflight and is building a global satellite internet network. Growth driven by launch cadence, Starlink subscriber monetization, and government contracts; valuation supported by technological moat and market leadership.",
-        "why_we_own_it": "Exposure to secular growth in commercial space, satellite internet, and defense spending; positioned for IPO or spinoff liquidity event.",
-        "key_debate": "Can Starship succeed on timeline and at cost? Will Musk's distraction harm execution? IPO timing and regulatory headwinds?",
+        "thesis_summary": "SpaceX dominates commercial spaceflight and is building a global satellite internet network. Valuation trajectory: $210B (Jun 2024) → $350B (May 2025) → $800B (Dec 2025 tender at $421/share). IPO planned for Q2 2026 at potential $1.5T valuation, aiming to raise $30B+. Starlink is the primary revenue engine: 10M subscribers (Feb 2026), ~$10B revenue in 2025, profitability achieved in 2024 with margins climbing to projected 25% by 2026. Starship: 11 test flights (6 successes), FAA approved 25 launches/year from Starbase, Block 3 version and Florida LC-39A launches planned for 2026. Merged with xAI (Feb 2026), creating ~$1.25T combined entity. Gwynne Shotwell (President/COO) running day-to-day operations across Falcon, Starlink, Starship, and xAI integration. Co-invested via 137 Ventures (spun out of Founders Fund, $5B+ AUM, provides structured liquidity via tender offer access).",
+        "why_we_own_it": "Exposure to secular growth in commercial space, satellite internet (10M+ subscribers), and defense spending; positioned for blockbuster 2026 IPO. Co-invested via 137 Ventures providing tender offer access.",
+        "key_debate": "Can SpaceX justify $1.5T IPO valuation as it integrates xAI, scales Starship to operational cadence, and maintains Starlink margin expansion? What is the impact of Musk's political and business complexity on execution and public market reception?",
         "risk_tags": [
           "key_person_risk",
           "regulatory_risk",
@@ -7196,7 +7402,11 @@
           "geopolitical_risk",
           "FAA_approval_risk",
           "spectrum_risk",
-          "execution_risk"
+          "execution_risk",
+          "xai_integration_risk",
+          "ipo_execution_risk",
+          "starship_development_timeline",
+          "valuation_premium"
         ],
         "thesis_keywords": [
           "Starship_test_flights",
@@ -7208,7 +7418,19 @@
           "IPO_signals",
           "secondary_valuation",
           "Musk_distraction",
-          "DOGE_role"
+          "DOGE_role",
+          "800B_valuation",
+          "1_5T_ipo_target",
+          "tender_offer_421",
+          "10M_starlink_subscribers",
+          "10B_starlink_revenue",
+          "xai_merger",
+          "137_ventures_coinvestor",
+          "q2_2026_ipo",
+          "block_3_starship",
+          "25_launches_per_year",
+          "faa_starbase_approval",
+          "florida_lc39a"
         ]
       },
       "monitoring_profile": {
@@ -7233,7 +7455,7 @@
           "name": "Elon Musk",
           "title": "CEO & CTO",
           "priority": "high",
-          "relevance": "Founder, CEO, and chief engineer. His leadership, public statements, and dual role in government (DOGE) create both opportunity and key-person risk. SpaceX's valuation and execution are deeply tied to his vision and involvement.",
+          "relevance": "Founder, CEO, and chief engineer. His leadership, public statements, political involvement (DOGE), and dual role across SpaceX/Tesla/xAI create both opportunity and key-person risk. Driving $1.5T IPO ambition and xAI integration. SpaceX's valuation and execution are deeply tied to his vision.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -7246,9 +7468,21 @@
           "name": "Gwynne Shotwell",
           "title": "President & COO",
           "priority": "high",
-          "relevance": "Long-tenured operational leader managing day-to-day business, customer relationships, and government contracts. Her continued presence provides operational stability.",
+          "relevance": "President & COO since early SpaceX days (employee #7). Oversees day-to-day operations across Falcon, Starlink, Starship, and xAI integration following Feb 2026 merger. Expected to lead the company through its blockbuster 2026 IPO. Featured on TIME cover (March 2026). Her continued presence provides essential operational stability amid Musk's multi-company complexity.",
           "monitor_for": [
             "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "spacex_137_ventures",
+          "name": "137 Ventures (Justin Fishner-Wolfson)",
+          "title": "Co-Investor",
+          "priority": "medium",
+          "relevance": "Multi-strategy VC firm spun out of Founders Fund. $5B+ AUM. Provides structured liquidity to founders/executives via tender offers and direct secondaries. SpaceX is a core portfolio holding. Founded 2011 by Justin Fishner-Wolfson and S. Alexander Jacobson. Raised $350M Fund V.",
+          "monitor_for": [
+            "public_comments",
             "appointment"
           ]
         }
@@ -7260,7 +7494,12 @@
           "Starlink subscribers",
           "SpaceX valuation",
           "SpaceX IPO",
-          "SpaceX contract"
+          "SpaceX contract",
+          "SpaceX xAI merger",
+          "SpaceX tender offer",
+          "SpaceX Starlink revenue",
+          "Gwynne Shotwell SpaceX",
+          "SpaceX 2026 IPO"
         ],
         "search_terms_exclude": [
           "SpaceX_Starlink_stock",
@@ -7281,7 +7520,14 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "spacenews.com",
+          "nasaspaceflight.com",
+          "techcrunch.com",
+          "bloomberg.com",
+          "fortune.com",
+          "space.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -7294,9 +7540,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment via 137 Ventures (Founders Fund spinout, $5B+ AUM) providing tender offer access. Valuation: $800B (Dec 2025 tender at $421/share). IPO planned Q2 2026 targeting $1.5T. Merged with xAI Feb 2026. Starlink: 10M subs, ~$10B revenue. Starship: 11 flights, FAA approved 25/year.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "thought_machine",
@@ -7307,19 +7554,22 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Thought Machine Group Limited",
+        "domicile": "London, UK"
       },
       "aliases": [
-        "Thought Machine"
+        "Thought Machine",
+        "Thought Machine Group",
+        "Vault Core",
+        "Vault Payments"
       ],
       "description": {
-        "one_line": "Cloud-native core banking platform serving global financial institutions with modular, API-first architecture."
+        "one_line": "Cloud-native core banking platform (Vault Core, Vault Payments) serving global Tier 1 banks including JPMorgan Chase, Lloyds, Intesa Sanpaolo, Standard Chartered; named Leader in 2025 Gartner Magic Quadrant for Retail Core Banking (highest Ability to Execute); $706M total raised at $2.7B valuation (Series D led by Temasek, Morgan Stanley, Intesa); 100% successful deployment record; Mastercard payments partnership. Co-investment with Backed VC."
       },
       "investment_context": {
-        "thesis_summary": "Thought Machine captures secular shift toward cloud-native banking infrastructure. Key thesis: large banks modernizing legacy cores creates multi-billion TAM; $2.7B valuation justified by $47.8M revenue, 20+ enterprise clients, and proven tech (smart contracts, payments).",
-        "why_we_own_it": "Exposure to fintech infrastructure consolidation and enterprise banking digital transformation at scale.",
-        "key_debate": "Can Thought Machine achieve profitability given long enterprise sales cycles, sticky incumbents (Temenos, FIS), and capital intensity of core banking implementations?",
+        "thesis_summary": "Thought Machine captures secular shift toward cloud-native banking infrastructure. Vault Core and Vault Payments serve the world's largest banks — JPMorgan Chase, Lloyds Banking Group, Intesa Sanpaolo, Standard Chartered, SEB, and more. Named Leader in 2025 Gartner Magic Quadrant for Retail Core Banking with highest Ability to Execute score. $706M total raised at $2.7B valuation (Series D led by Temasek with Morgan Stanley, Intesa; earlier rounds from Eurazeo, ING, JPMorgan, Lloyds, SEB). Record-breaking sales growth in 2025, now supporting more Tier 1 banks than any other next-gen provider. Vault Payments launched with Mastercard card issuing/processing and Bpifrance SEPA instant payments. Key partnerships with Unisys (end-to-end core + branch) and DXC Technology (core + payments). 100% successful deployment record. £47.8M revenue (2023). JPMorgan Chase is a critical client and investor — any changes to this relationship are high-priority signals. Co-invested alongside Backed VC (seed investor, European seed fund with 5 unicorns including Thought Machine).",
+        "why_we_own_it": "Exposure to fintech infrastructure consolidation and enterprise banking digital transformation at scale. Gartner Leader validation and Tier 1 bank roster (especially JPMorgan) de-risk the technology thesis. Co-invested with Backed VC.",
+        "key_debate": "Can Thought Machine achieve profitability given long enterprise sales cycles, sticky incumbents (Temenos, FIS), and capital intensity of core banking implementations, and does the Vault Payments expansion create a second growth vector?",
         "risk_tags": [
           "long_enterprise_sales_cycles",
           "path_to_profitability",
@@ -7327,7 +7577,10 @@
           "competitive_intensity",
           "regulatory_risk",
           "customer_concentration",
-          "execution_risk"
+          "execution_risk",
+          "profitability_timeline",
+          "payments_product_adoption",
+          "uk_fintech_market_sentiment"
         ],
         "thesis_keywords": [
           "banking_client_wins",
@@ -7338,7 +7591,22 @@
           "cloud_native_banking",
           "core_banking_modernization",
           "payments_processing",
-          "competitive_dynamics"
+          "competitive_dynamics",
+          "vault_payments",
+          "gartner_leader_2025",
+          "temasek_series_d",
+          "706M_total_raised",
+          "2_7B_valuation",
+          "tier_1_banks",
+          "jpmorgan_client",
+          "jpmorgan_relationship",
+          "lloyds_client",
+          "mastercard_partnership",
+          "100pct_deployment_success",
+          "backed_vc_coinvestor",
+          "unisys_partnership",
+          "dxc_partnership",
+          "bpifrance_sepa"
         ]
       },
       "monitoring_profile": {
@@ -7363,7 +7631,7 @@
           "name": "Paul Taylor",
           "title": "Founder & CEO",
           "priority": "high",
-          "relevance": "Founded Thought Machine in 2014. Former Google engineer (led Google Now speech technology after Google acquired his startup Phonetic Arts in 2010). Previously founded Rhetorical Systems (acquired by Nuance). Serial deep-tech entrepreneur. His technical credibility and banking client relationships are core to the business.",
+          "relevance": "Founded Thought Machine in 2014. Former Google engineer (led Google Now speech technology after Google acquired his startup Phonetic Arts in 2010). Previously founded Rhetorical Systems (acquired by Nuance). Serial deep-tech entrepreneur. Grew company to $2.7B valuation with Tier 1 bank clients. Named a Gartner Magic Quadrant Leader under his leadership. His technical credibility and banking client relationships are core to the business.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -7376,9 +7644,20 @@
           "name": "Andy Maguire",
           "title": "Chairman",
           "priority": "high",
-          "relevance": "Former HSBC Group COO. Joined as Chairman after the Series B. Provides banking industry credibility and board-level governance.",
+          "relevance": "Former HSBC Group COO. Joined as Chairman after the Series B. Provides Tier 1 banking industry credibility, board governance, and strategic relationships with target banking clients.",
           "monitor_for": [
             "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "thought_machine_backed_vc",
+          "name": "Backed VC (Andre de Haes / Alex Brunicki)",
+          "title": "Co-Investor (Seed)",
+          "priority": "medium",
+          "relevance": "London-based seed-stage VC, founded 2015 by Andre de Haes and Alex Brunicki. Thought Machine is one of Backed's 5 portfolio unicorns. $100M Fund III closed Nov 2025. 100+ investments across European deep-tech founders. Early believer in cloud-native core banking thesis.",
+          "monitor_for": [
+            "public_comments",
             "appointment"
           ]
         }
@@ -7390,7 +7669,14 @@
           "Vault Core banking",
           "Thought Machine client",
           "Thought Machine funding",
-          "cloud native core banking"
+          "cloud native core banking",
+          "Thought Machine Vault Payments",
+          "Thought Machine Gartner",
+          "Thought Machine Tier 1",
+          "Thought Machine Mastercard",
+          "Thought Machine JPMorgan",
+          "JPMorgan core banking Thought Machine",
+          "Thought Machine JPM partnership"
         ],
         "search_terms_exclude": [
           "thought machine (philosophy)",
@@ -7403,14 +7689,23 @@
           "Lloyds Banking Group",
           "Standard Chartered",
           "JP Morgan Chase",
-          "Series D 2022"
+          "Series D 2022",
+          "JPMorgan Thought Machine core banking",
+          "Thought Machine Gartner Leader"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "thoughtmachine.net",
+          "fintechfutures.com",
+          "sifted.eu",
+          "finovate.com",
+          "bloomberg.com",
+          "gartner.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -7423,9 +7718,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment with Backed VC (seed investor; Thought Machine is one of Backed's 5 unicorns). $706M total raised at $2.7B valuation. Series D led by Temasek, Morgan Stanley, Intesa. Named Leader in 2025 Gartner Magic Quadrant for Retail Core Banking. Tier 1 clients: JPMorgan, Lloyds, Intesa, Standard Chartered, SEB. 100% deployment success rate. IMPORTANT: JPMorgan Chase is a critical client AND investor — any news about the JPM/Thought Machine relationship should be flagged as high priority.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "vulcanforms",
@@ -7436,19 +7732,21 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "VulcanForms Inc.",
+        "domicile": "Burlington, MA, USA"
       },
       "aliases": [
-        "VulcanForms"
+        "VulcanForms",
+        "VulcanForms Inc",
+        "Vulcan Forms"
       ],
       "description": {
-        "one_line": "MIT-spinout metal 3D printing company using laser powder bed fusion for industrial-scale production."
+        "one_line": "MIT-spinout digital metal manufacturing platform using laser powder bed fusion for industrial-scale production; $575M total raised including $220M Series D (Jan 2026, Eclipse/1789 Capital co-led); serving aerospace, defense, medical devices, and consumer electronics; production shipments expected H2 2026; CEO transitioned from co-founder Feldmann to Kevin Kassekert (ex-Tesla/Redwood Materials COO) with Jay Martin (ex-Globus Medical President) as President."
       },
       "investment_context": {
-        "thesis_summary": "Proprietary additive manufacturing technology targeting high-volume aerospace, defense, and medical markets. Success depends on manufacturing scale-up and production-cost competitiveness against traditional methods.",
-        "why_we_own_it": "Direct exposure to deep-tech manufacturing innovation with significant venture backing and addressable industrial markets.",
-        "key_debate": "Can metal additive manufacturing achieve cost parity with traditional manufacturing at production scale?",
+        "thesis_summary": "Proprietary additive manufacturing technology targeting high-volume aerospace, defense, medical device, and consumer electronics markets. $575M total raised including $220M Series D (Jan 2026, Eclipse and 1789 Capital co-led, with Washington Harbour, Fontinalis, IEQ Capital). Demand accelerated in 2025 as customers sought to localize production of critical components. Signed several large commercial agreements across medical devices, defense tech, and consumer electronics. Producing advanced test parts for aerospace including 2kN rocket thruster components using AI-driven engineering software. Production shipments expected H2 2026. Expanding U.S. manufacturing footprint with additional digitally integrated facilities. CEO transitioned from co-founder Feldmann to Kevin Kassekert (25 years manufacturing leadership at Tesla, Redwood Materials, Cypress Semiconductor). Jay Martin (ex-Globus Medical President, scaled from $450M to $2B) appointed President for commercialization.",
+        "why_we_own_it": "Direct exposure to deep-tech manufacturing innovation with $575M venture backing, professional management team (Tesla/Redwood/Globus veterans), and commercial traction across defense, aerospace, and medical verticals.",
+        "key_debate": "Can VulcanForms convert 2025 commercial agreements into production-scale revenue in H2 2026, and does the CEO transition from founder to professional management signal scaling readiness or execution risk?",
         "risk_tags": [
           "deep_tech_commercialization",
           "manufacturing_capex",
@@ -7456,7 +7754,11 @@
           "competitive_intensity",
           "technology_validation",
           "capital_intensive",
-          "market_timing"
+          "market_timing",
+          "ceo_transition",
+          "production_ramp_risk",
+          "defense_contract_dependency",
+          "us_manufacturing_reshoring"
         ],
         "thesis_keywords": [
           "facility_utilization",
@@ -7466,7 +7768,21 @@
           "cost_reduction",
           "competitive_landscape",
           "follow_on_funding",
-          "laser_powder_bed_fusion"
+          "laser_powder_bed_fusion",
+          "575M_total_raised",
+          "series_d_220m",
+          "eclipse_capital",
+          "1789_capital",
+          "kevin_kassekert_ceo",
+          "jay_martin_president",
+          "h2_2026_production",
+          "medical_device_contracts",
+          "defense_tech_contracts",
+          "consumer_electronics",
+          "ai_driven_engineering",
+          "rocket_thruster_components",
+          "us_manufacturing_reshoring",
+          "digital_foundry"
         ]
       },
       "monitoring_profile": {
@@ -7487,11 +7803,11 @@
       },
       "key_people": [
         {
-          "person_id": "vulcanforms_martin_c_feldmann",
-          "name": "Martin C. Feldmann",
-          "title": "CEO & Co-Founder",
+          "person_id": "vulcanforms_kevin_kassekert",
+          "name": "Kevin Kassekert",
+          "title": "CEO",
           "priority": "high",
-          "relevance": "Co-founded VulcanForms as an MIT spinout. Drives commercialization strategy, customer acquisition, and manufacturing scale-up.",
+          "relevance": "Appointed CEO to lead VulcanForms' next phase of growth. 25+ years in high-tech manufacturing. Previously COO at Redwood Materials (grew from startup to world leader in Li-ion battery recycling). Before that, 7+ years at Tesla leading Global Infrastructure Development, HR, and Facilities. Earlier career in semiconductor industry (Cypress Semiconductor, SVTC). BS Mechanical Engineering, MBA Global Management. His manufacturing scale-up expertise is thesis-critical.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -7500,15 +7816,37 @@
           ]
         },
         {
-          "person_id": "vulcanforms_john_hart",
-          "name": "John Hart",
-          "title": "Co-Founder & Chief Technology Advisor",
+          "person_id": "vulcanforms_jay_martin",
+          "name": "Jay Martin",
+          "title": "President",
           "priority": "high",
-          "relevance": "MIT professor, co-founder. Drives the underlying additive manufacturing technology and IP. His academic research pipeline feeds the company's innovation roadmap.",
+          "relevance": "Appointed President for commercialization, sales, and go-to-market. Previously President of Globus Medical, where he oversaw imaging, navigation, and robotic product development — drove fastest launch in medical robotics history, built 250-person org, and scaled company from $450M to $2B. Leads commercial execution across medical devices, defense, and consumer electronics verticals.",
           "monitor_for": [
             "departure",
             "appointment",
-            "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "vulcanforms_martin_c_feldmann",
+          "name": "Martin C. Feldmann",
+          "title": "Co-Founder",
+          "priority": "medium",
+          "relevance": "Co-founded VulcanForms as an MIT spinout in 2015 (MEng '14 from MIT, studied under John Hart). Served as CEO through early scaling. Transitioned CEO role to Kevin Kassekert. His continued involvement in the company provides founding vision continuity.",
+          "monitor_for": [
+            "departure",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "vulcanforms_john_hart",
+          "name": "John Hart",
+          "title": "Co-Founder & Chief Technology Advisor",
+          "priority": "medium",
+          "relevance": "MIT Professor of Mechanical Engineering, co-founder. Drives underlying additive manufacturing technology and IP. His academic research pipeline and MIT lab feed the company's innovation roadmap. VulcanForms originated from his MIT course on additive manufacturing where Feldmann was a student.",
+          "monitor_for": [
+            "departure",
+            "appointment",
             "public_comments"
           ]
         }
@@ -7519,7 +7857,12 @@
           "VulcanForms additive manufacturing",
           "VulcanForms funding",
           "metal 3D printing production",
-          "VulcanForms MIT"
+          "VulcanForms MIT",
+          "VulcanForms Series D",
+          "Kevin Kassekert VulcanForms",
+          "VulcanForms production",
+          "VulcanForms defense aerospace",
+          "VulcanForms Eclipse Capital"
         ],
         "search_terms_exclude": [
           "vulcan_minerals",
@@ -7532,14 +7875,23 @@
           "MIT_spinout",
           "metal_3D_printing",
           "laser_powder_bed",
-          "aerospace_defense_medical"
+          "aerospace_defense_medical",
+          "digital_metal_manufacturing",
+          "Kevin Kassekert CEO"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "vulcanforms.com",
+          "3dprint.com",
+          "voxelmatters.com",
+          "metal-am.com",
+          "additivemanufacturing.media",
+          "bloomberg.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -7552,9 +7904,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "CEO transitioned from co-founder Martin Feldmann to Kevin Kassekert (ex-Tesla/Redwood Materials COO). Jay Martin (ex-Globus Medical President) appointed President for commercialization. $220M Series D closed Jan 2026 (Eclipse/1789 Capital co-led). $575M total raised. Commercial agreements signed in 2025 across medical devices, defense tech, consumer electronics. Production shipments expected H2 2026.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "cogito_senior_liquidation_preference",
