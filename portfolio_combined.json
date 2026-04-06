@@ -4521,27 +4521,31 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Brisas Holdings LLC",
+        "domicile": "New York, USA"
       },
       "aliases": [
         "Brisas Holdings",
-        "Brisas Holdings LLC"
+        "Brisas Holdings LLC",
+        "Brisas Padel",
+        "Brisas at CityView"
       ],
       "description": {
-        "one_line": "Premium padel club and lifestyle wellness brand with membership model and retail component."
+        "one_line": "Premium padel and wellness lifestyle brand operating seasonal courts in East Hampton and year-round facilities at CityView Racquet Club in Long Island City, NYC; combines membership model with wellness amenities and community programming."
       },
       "investment_context": {
-        "thesis_summary": "Capitalize on padel's explosive global growth by building a differentiated lifestyle brand combining courts, wellness amenities, and community. Success hinges on membership retention, unit economics, and replicability beyond seasonal East Hampton.",
-        "why_we_own_it": "Early-stage exposure to fastest-growing sport with lifestyle brand upside and expansion potential.",
-        "key_debate": "Can premium padel-wellness concept sustain year-round urban membership model beyond seasonal Hamptons anchor?",
+        "thesis_summary": "Capitalize on padel's explosive U.S. growth (688+ courts across 31 states, ~50% YoY club growth) by building a differentiated lifestyle brand combining courts, wellness, and community. CityView NYC partnership addresses seasonality risk with year-round, climate-controlled play. Success hinges on membership retention, unit economics across two locations, and brand replicability.",
+        "why_we_own_it": "Early-stage exposure to the fastest-growing racquet sport in the U.S. via a lifestyle-forward brand now operating year-round across two locations with expansion optionality.",
+        "key_debate": "Can Brisas scale beyond the Hamptons-anchor + NYC-partnership model into a replicable multi-location brand, and do unit economics support standalone facilities versus partnership-embedded courts?",
         "risk_tags": [
           "execution_risk",
           "seasonal_demand",
           "market_replication",
           "early_stage",
           "unit_economics",
-          "competitive_intensity"
+          "competitive_intensity",
+          "partner_dependency",
+          "brand_dilution"
         ],
         "thesis_keywords": [
           "padel_growth",
@@ -4551,7 +4555,11 @@
           "wellness_integration",
           "brand_partnerships",
           "lifestyle_brand",
-          "follow_on_funding"
+          "follow_on_funding",
+          "cityview_partnership",
+          "year_round_operations",
+          "padel_US_market_growth",
+          "multi_location_model"
         ]
       },
       "monitoring_profile": {
@@ -4576,7 +4584,7 @@
           "name": "Rohan Kamdar",
           "title": "Co-Founder",
           "priority": "high",
-          "relevance": "Co-founded Brisas with Lucho Gazcon. Primary contact and operational lead. Drives expansion strategy (Hamptons to NYC). His vision and execution are the business.",
+          "relevance": "Co-founded Brisas in January 2024 with Luciano Gazcon. Background in management consultancy and real estate. Primary operational lead driving expansion strategy from seasonal East Hampton origin to year-round NYC via CityView partnership. His execution on multi-location model is thesis-critical.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -4586,14 +4594,26 @@
         },
         {
           "person_id": "brisas_holdings_lucho_gazcon",
-          "name": "Lucho Gazcon",
+          "name": "Luciano 'Lucho' Gazcon",
           "title": "Co-Founder",
           "priority": "high",
-          "relevance": "Co-founder alongside Kamdar. Brings the design/lifestyle aesthetic and Acapulco-inspired padel heritage narrative. Core to brand identity.",
+          "relevance": "Co-founder alongside Kamdar. Columbia University-educated with background in management consultancy and real estate. Brings the design/lifestyle aesthetic and Acapulco-inspired padel heritage narrative that defines brand identity. Core to brand differentiation and creative direction.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "brisas_holdings_jeff_amurao",
+          "name": "Jeff Amurao",
+          "title": "Program Director, CityView NYC",
+          "priority": "medium",
+          "relevance": "Leads Brisas programming at CityView Racquet Club including clinics, tournaments, youth programs, and community events. Key operational hire for NYC expansion.",
+          "monitor_for": [
+            "departure",
+            "appointment",
             "public_comments"
           ]
         }
@@ -4604,7 +4624,11 @@
           "Brisas East Hampton",
           "Brisas CityView NYC",
           "padel club New York",
-          "Rohan Kamdar Brisas"
+          "Rohan Kamdar Brisas",
+          "Brisas padel wellness",
+          "Luciano Gazcon Brisas",
+          "CityView Racquet Club padel",
+          "Brisas membership"
         ],
         "search_terms_exclude": [
           "padel_tennis_equipment_manufacturer",
@@ -4616,14 +4640,24 @@
           "East Hampton padel",
           "CityView Racquet Club NYC",
           "padel wellness sauna",
-          "membership lifestyle club"
+          "membership lifestyle club",
+          "Brisas Long Island City",
+          "padel bubble CityView"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "easthamptonstar.com",
+          "cityviewracquet.com",
+          "brisas.us",
+          "thepadelweekly.com",
+          "padelusa.org",
+          "hauteliving.com",
+          "modernluxury.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -4638,7 +4672,8 @@
       "notes": {
         "analyst_notes": "",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "coniglio_palm_beach",
@@ -4649,25 +4684,29 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Coniglio Palm Beach",
+        "domicile": "Palm Beach, FL, USA"
       },
       "aliases": [
-        "Coniglio Palm Beach"
+        "Coniglio Palm Beach",
+        "Coniglio",
+        "Free Size Palm Beach"
       ],
       "description": {
-        "one_line": "Luxury resort-wear brand with adjustable-fit designs and Palm Beach heritage retail presence."
+        "one_line": "Luxury resort-wear brand built on patented Free Size adjustable-fit designs, fair-trade manufacturing, and Palm Beach heritage; retailing through owned studios (Palm Beach, Charleston, Southampton), Bloomingdale's Carousel pop-ups, Moda Operandi trunk shows, and DTC e-commerce. Co-investment with Andrew Rosen."
       },
       "investment_context": {
-        "thesis_summary": "Direct equity in differentiated fashion brand leveraging adjustable sizing, fair-trade manufacturing, and destination marketing partnerships. Upside hinges on retail expansion and wholesale scaling; downside on founder dependency and discretionary spending sensitivity.",
-        "why_we_own_it": "Early-stage luxury lifestyle brand with defensible IP, curated retail footprint, and strategic partnerships.",
-        "key_debate": "Can Coniglio scale beyond Palm Beach niche without diluting brand identity or founder-led positioning?",
+        "thesis_summary": "Direct equity in differentiated fashion brand leveraging patented Free Size adjustable sizing, fair-trade manufacturing, and destination marketing partnerships including exclusive tourism collaboration with The Palm Beaches. Now multi-channel: owned retail in Palm Beach, Charleston SC, and Southampton NY, plus Bloomingdale's Carousel pop-ups, Moda Operandi, and tNuck wholesale. Upside hinges on wholesale scaling and home-goods category expansion (Androsia batik collaboration); downside on founder dependency and discretionary spending sensitivity. Co-invested alongside Andrew Rosen (Theory co-founder, Rag & Bone Executive Chairman).",
+        "why_we_own_it": "Early-stage luxury lifestyle brand with defensible Free Size IP, expanding multi-channel retail footprint, strategic wholesale partnerships (Bloomingdale's, Moda Operandi), and co-investment alongside proven fashion operator Andrew Rosen.",
+        "key_debate": "Can Coniglio scale beyond Palm Beach niche into a national resort-wear brand through wholesale and home-goods expansion without diluting founder-led brand identity?",
         "risk_tags": [
           "founder_dependent",
           "consumer_discretionary",
           "retail_execution",
           "geographic_concentration",
-          "luxury_market_cyclicality"
+          "luxury_market_cyclicality",
+          "wholesale_dependency",
+          "category_expansion_risk"
         ],
         "thesis_keywords": [
           "retail_expansion",
@@ -4678,7 +4717,14 @@
           "brand_collaborations",
           "revenue_trajectory",
           "destination_marketing",
-          "follow_on_funding"
+          "follow_on_funding",
+          "free_size_ip",
+          "bloomingdales_partnership",
+          "moda_operandi",
+          "home_goods_expansion",
+          "androsia_collaboration",
+          "andrew_rosen_coinvestor",
+          "palm_beaches_tourism_partnership"
         ]
       },
       "monitoring_profile": {
@@ -4703,12 +4749,23 @@
           "name": "Christina Coniglio",
           "title": "Founder & Creative Director",
           "priority": "high",
-          "relevance": "Sole founder and creative force behind the brand. Designs all collections. Her personal brand and Palm Beach family connections (Coniglio restaurant family, mother is Palm Beach Mayor) are central to the brand's identity and retail partnerships.",
+          "relevance": "Sole founder and creative force. SCAD-educated with 16 years of NYC design experience (Calypso St. Barth, LoveShackFancy). Her personal brand and deep Palm Beach family connections — daughter of five-time Palm Beach Mayor Gail Coniglio and restaurateur Frank Coniglio (E.R. Bradley's) — are central to brand identity, retail partnerships, and destination marketing strategy.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
             "public_comments"
+          ]
+        },
+        {
+          "person_id": "coniglio_palm_beach_andrew_rosen",
+          "name": "Andrew Rosen",
+          "title": "Co-Investor",
+          "priority": "medium",
+          "relevance": "Fashion industry veteran and co-investor. Co-founded Theory (1997, sold to Fast Retailing). Executive Chairman of Rag & Bone (appointed May 2024 following Guess/WHP acquisition). Also invested in Alice + Olivia, Veronica Beard, TWP. Brings deep fashion-scaling expertise and wholesale network to Coniglio.",
+          "monitor_for": [
+            "public_comments",
+            "appointment"
           ]
         }
       ],
@@ -4717,7 +4774,11 @@
           "Coniglio Palm Beach",
           "Christina Coniglio fashion",
           "Coniglio Bloomingdales",
-          "Free Size Palm Beach"
+          "Free Size Palm Beach",
+          "Coniglio resort wear",
+          "Coniglio Moda Operandi",
+          "Coniglio Charleston",
+          "Coniglio Southampton"
         ],
         "search_terms_exclude": [
           "rabbit",
@@ -4737,7 +4798,14 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "palmbeachillustrated.com",
+          "gardenandgun.com",
+          "wwd.com",
+          "modaoperandi.com",
+          "bloomingdales.com",
+          "danspapers.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -4750,9 +4818,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment with Andrew Rosen (Theory, Rag & Bone).",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "fleur_du_mal",
@@ -4763,26 +4832,30 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Fleur du Mal",
+        "domicile": "New York, NY, USA"
       },
       "aliases": [
-        "Fleur du Mal"
+        "Fleur du Mal",
+        "Fleur du Mal NYC",
+        "FDM"
       ],
       "description": {
-        "one_line": "Luxury lingerie and ready-to-wear fashion brand with DTC and wholesale distribution."
+        "one_line": "Luxury lingerie, ready-to-wear, and swim brand founded by Jennifer Zuccarini (ex-Kiki de Montparnasse); operating three owned boutiques (Nolita, Williamsburg, West Hollywood) plus wholesale through Bloomingdale's, Saks, Net-a-Porter, and Selfridges. Co-investment with Andrew Rosen."
       },
       "investment_context": {
-        "thesis_summary": "High-end intimates brand with fashion-forward positioning and omnichannel reach. Success depends on DTC growth, wholesale partnerships, and luxury consumer resilience.",
-        "why_we_own_it": "Direct exposure to luxury fashion with strong brand identity and multi-channel distribution model.",
-        "key_debate": "Can niche luxury brand scale profitably while managing inventory and weather luxury spending cycles?",
+        "thesis_summary": "High-end intimates brand with fashion-forward positioning and expanding omnichannel reach. Achieved 25% YoY revenue growth with two new retail locations in 2025 (Williamsburg, joining Nolita and West Hollywood). Celebrity placements (Taylor Swift) drive brand awareness. Success depends on continued DTC growth, wholesale deepening (Bloomingdale's, Saks, Net-a-Porter, Selfridges), international expansion, and luxury consumer resilience. Co-invested alongside Andrew Rosen.",
+        "why_we_own_it": "Direct exposure to luxury fashion with strong brand identity, proven 25% YoY growth trajectory, expanding three-store retail footprint, major wholesale partnerships, and celebrity-driven brand momentum. Co-invested with Andrew Rosen.",
+        "key_debate": "Can Fleur du Mal sustain high growth rates while expanding retail footprint and managing inventory across DTC, wholesale, and international channels in a cyclical luxury market?",
         "risk_tags": [
           "luxury_cyclicality",
           "inventory_management",
           "fashion_competition",
           "scaling",
           "consumer_discretionary",
-          "supply_chain"
+          "supply_chain",
+          "celebrity_dependency",
+          "retail_expansion_capex"
         ],
         "thesis_keywords": [
           "DTC_revenue",
@@ -4791,7 +4864,14 @@
           "celebrity_placements",
           "follow_on_funding",
           "luxury_consumer_spending",
-          "retail_expansion"
+          "retail_expansion",
+          "williamsburg_expansion",
+          "taylor_swift_placement",
+          "25pct_yoy_growth",
+          "andrew_rosen_coinvestor",
+          "swim_category",
+          "three_store_footprint",
+          "international_expansion"
         ]
       },
       "monitoring_profile": {
@@ -4816,12 +4896,23 @@
           "name": "Jennifer Zuccarini",
           "title": "Founder & CEO",
           "priority": "high",
-          "relevance": "Founder and creative lead. Previously founded Kiki de Montparnasse. Her design vision and luxury positioning drive the brand's differentiation in the lingerie/ready-to-wear market.",
+          "relevance": "Founder (2012) and CEO. Previously founded Kiki de Montparnasse. Named to Inc.'s 2026 Female Founders 500 List. Her design vision and luxury positioning drive brand differentiation across lingerie, ready-to-wear, and swim. Led 25% YoY growth and expansion to three retail locations.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
             "public_comments"
+          ]
+        },
+        {
+          "person_id": "fleur_du_mal_andrew_rosen",
+          "name": "Andrew Rosen",
+          "title": "Co-Investor",
+          "priority": "medium",
+          "relevance": "Fashion industry veteran and co-investor. Co-founded Theory (1997, sold to Fast Retailing). Executive Chairman of Rag & Bone. Also invested in Alice + Olivia, Veronica Beard, TWP. Brings deep fashion-scaling expertise and wholesale relationships.",
+          "monitor_for": [
+            "public_comments",
+            "appointment"
           ]
         }
       ],
@@ -4830,14 +4921,19 @@
           "Fleur du Mal",
           "Jennifer Zuccarini",
           "Fleur du Mal lingerie",
-          "Fleur du Mal funding"
+          "Fleur du Mal funding",
+          "Fleur du Mal retail",
+          "Fleur du Mal wholesale",
+          "Fleur du Mal Williamsburg",
+          "Zuccarini fashion"
         ],
         "search_terms_exclude": [
           "flower",
           "floral",
           "French_brand",
           "perfume",
-          "cosmetics"
+          "cosmetics",
+          "Baudelaire"
         ],
         "disambiguation_terms": [
           "luxury_lingerie",
@@ -4851,7 +4947,14 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "wwd.com",
+          "fashionista.com",
+          "businessoffashion.com",
+          "vmagazine.com",
+          "bloomingdales.com",
+          "net-a-porter.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -4864,9 +4967,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment with Andrew Rosen (Theory, Rag & Bone).",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "purextracts",
@@ -4877,19 +4981,22 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "PureXtracts",
+        "domicile": "California, USA"
       },
       "aliases": [
-        "PureXtracts"
+        "PureXtracts",
+        "PX Vape",
+        "P2 Vape",
+        "Preserve Cannabis"
       ],
       "description": {
-        "one_line": "California-based premium cannabis extraction and vape cartridge company founded in 2011."
+        "one_line": "California-based premium cannabis extraction and vape cartridge company founded in 2011; brands include P2 (terpene-forward CCELL cartridges) and Preserve (cured resin); distributed through HERBL to 850+ retailers and Petalfast sales/marketing accelerator. Co-investment with Kip Clifton / Presidio View Capital."
       },
       "investment_context": {
-        "thesis_summary": "Leading light hydrocarbon extraction innovator with established brands (P2, Preserve) and 850+ retail distribution. Thesis hinges on market consolidation, geographic expansion (NY), and hemp product diversification offsetting California's challenging regulatory and tax environment.",
-        "why_we_own_it": "Long-tenured cannabis brand with differentiated extraction technology and distribution scale in expanding legal market.",
-        "key_debate": "Can PureXtracts' premium positioning and geographic expansion overcome California's persistent tax, regulatory, and oversupply headwinds?",
+        "thesis_summary": "Leading light hydrocarbon extraction innovator with established brands (P2, Preserve) and 850+ retail distribution via HERBL exclusive partnership plus Petalfast sales accelerator. Thesis hinges on defending premium positioning amid California's persistent challenges — excise tax rolled back to 15% through 2028 (AB 564) but annual sales declining toward sub-$4B, wholesale flower at ~$300/lb, and accelerating industry consolidation. Geographic expansion (NY) and hemp product diversification provide optionality. Co-invested alongside Kip Clifton / Presidio View Capital.",
+        "why_we_own_it": "Long-tenured cannabis brand with differentiated extraction technology, dual distribution partnerships (HERBL + Petalfast), and premium positioning in a consolidating market. Co-invested with Presidio View Capital.",
+        "key_debate": "Can PureXtracts' premium vape positioning and distribution partnerships sustain margins as California cannabis sales decline for a third consecutive year and consolidation accelerates?",
         "risk_tags": [
           "california_cannabis_oversupply",
           "tax_burden",
@@ -4898,7 +5005,8 @@
           "pricing_compression",
           "federal_legalization_uncertainty",
           "distribution_dependency",
-          "market_consolidation"
+          "market_consolidation",
+          "distribution_partner_risk"
         ],
         "thesis_keywords": [
           "cannabis_extraction",
@@ -4910,7 +5018,12 @@
           "East_Coast_expansion",
           "New_York_cannabis",
           "M&A_activity",
-          "federal_cannabis_legislation"
+          "federal_cannabis_legislation",
+          "petalfast_accelerator",
+          "excise_tax_reform",
+          "AB_564",
+          "industry_consolidation",
+          "presidio_view_coinvestor"
         ]
       },
       "monitoring_profile": {
@@ -4935,12 +5048,23 @@
           "name": "Adam Yader",
           "title": "Founder & CEO",
           "priority": "high",
-          "relevance": "Founded PureXtracts in 2011. Over 20 years in cannabis industry. Drives product innovation, distribution partnerships, and brand strategy. Key person risk — he IS the business.",
+          "relevance": "Founded PureXtracts in 2011 with 20+ years in cannabis industry. Pioneered first CCELL cartridge in California (P2, 2017). Drives product innovation, distribution partnerships (HERBL exclusive, Petalfast accelerator), and brand strategy. Key person risk — he IS the business.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
             "public_comments"
+          ]
+        },
+        {
+          "person_id": "purextracts_kip_clifton",
+          "name": "Kip Clifton",
+          "title": "Co-Investor (Presidio View Capital)",
+          "priority": "medium",
+          "relevance": "Managing Director and Co-Founder of Presidio View Capital, one of the first VC firms exclusively focused on cannabis. Wharton-educated. Also co-investor in Connected Cannabis/Alien Labs. Brings cannabis-specific deal sourcing and operational network.",
+          "monitor_for": [
+            "public_comments",
+            "appointment"
           ]
         }
       ],
@@ -4951,7 +5075,9 @@
           "Adam Yader PureXtracts",
           "P2 vape cartridge",
           "Preserve cannabis cartridge",
-          "HERBL distribution"
+          "HERBL distribution",
+          "PureXtracts Petalfast",
+          "PureXtracts California vape"
         ],
         "search_terms_exclude": [
           "pure extracts water",
@@ -4972,7 +5098,13 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "mjbizdaily.com",
+          "cannabisbusinesstimes.com",
+          "leafly.com",
+          "hightimes.com",
+          "mgmagazine.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -4985,9 +5117,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment with Kip Clifton / Presidio View Capital. Also co-invested with Clifton in Connected Cannabis/Alien Labs.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "clear_street",
@@ -4998,26 +5131,31 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Clear Street Group Inc.",
+        "domicile": "New York, NY, USA"
       },
       "aliases": [
-        "Clear Street"
+        "Clear Street",
+        "Clear Street Group",
+        "CSIG"
       ],
       "description": {
-        "one_line": "Fintech infrastructure company modernizing clearing, settlement, and prime brokerage for capital markets."
+        "one_line": "Cloud-native financial infrastructure company modernizing clearing, settlement, and prime brokerage; ~$1B net revenue expected for 2025 with $157M net income through 9 months; filed for Nasdaq IPO at ~$12B valuation in January 2026 but withdrew in February citing market conditions. Pre-IPO round led by Baillie Gifford and SBI Holdings."
       },
       "investment_context": {
-        "thesis_summary": "Clear Street is a technology-forward alternative to legacy clearing firms, positioned to capture market share as institutional clients demand modern solutions. Success depends on client acquisition and regulatory approval.",
-        "why_we_own_it": "Bet on capital markets modernization and disruption of legacy clearing infrastructure through venture-backed fintech.",
-        "key_debate": "Can Clear Street overcome regulatory complexity and compete against entrenched clearers with massive scale advantages?",
+        "thesis_summary": "Cloud-native alternative to legacy clearing firms, now a profitable, high-growth platform with ~$1B expected 2025 net revenue (vs $464M in 2024) and $157M net income through 9 months. Filed S-1 for Nasdaq IPO (ticker CSIG) at ~$12B valuation in January 2026 but withdrew in February after cutting deal size 65% amid market volatility. Pre-IPO round closed at $12B valuation (Baillie Gifford, SBI Holdings). CEO transition from co-founder Chris Pento to Ed Tilly (former Cboe CEO, grew Cboe market cap from $2B to $18B). Success now depends on IPO re-filing timing, continued client acquisition, and maintaining growth trajectory in volatile market conditions.",
+        "why_we_own_it": "Early bet on capital markets modernization now validated — profitable, ~$1B revenue, $12B pre-IPO valuation represents massive appreciation from entry. IPO withdrawn but expected to refile when market conditions improve.",
+        "key_debate": "When does Clear Street refile its IPO, and can it sustain ~125% revenue growth and profitability to justify $12B valuation amid market volatility and AI disruption concerns?",
         "risk_tags": [
           "regulatory_complexity",
           "counterparty_risk",
           "capital_intensive",
           "execution_risk",
-          "competitive_moat",
-          "concentrated_clients"
+          "concentrated_clients",
+          "ipo_timing_risk",
+          "valuation_compression",
+          "ceo_transition",
+          "market_volatility"
         ],
         "thesis_keywords": [
           "client_acquisition",
@@ -5028,7 +5166,18 @@
           "IPO_signals",
           "capital_markets_infrastructure",
           "prime_brokerage",
-          "settlement_modernization"
+          "settlement_modernization",
+          "ipo_filing",
+          "CSIG_ticker",
+          "nasdaq_listing",
+          "12B_valuation",
+          "baillie_gifford",
+          "sbi_holdings",
+          "ed_tilly_ceo",
+          "cboe_veteran",
+          "revenue_growth_125pct",
+          "profitable_fintech",
+          "ipo_withdrawn"
         ]
       },
       "monitoring_profile": {
@@ -5049,15 +5198,38 @@
       },
       "key_people": [
         {
-          "person_id": "clear_street_chris_ferraro",
-          "name": "Chris Ferraro",
-          "title": "CEO & Co-Founder",
+          "person_id": "clear_street_ed_tilly",
+          "name": "Ed Tilly",
+          "title": "CEO & President",
           "priority": "high",
-          "relevance": "Co-founded Clear Street to modernize capital markets clearing and settlement infrastructure. Former head of prime brokerage at a major bank. His relationships with institutional clients and regulatory approach are central to the growth thesis.",
+          "relevance": "Became CEO in late 2024 after serving as President from July 2024. Former CEO of Cboe Global Markets for a decade, where he grew market cap from $2B to $18B and led the BATS Global Markets acquisition. Northwestern economics grad. Leading Clear Street through IPO process and continued scaling. His capital markets credibility and public-company experience are critical for the IPO thesis.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "clear_street_chris_pento",
+          "name": "Chris Pento",
+          "title": "Co-Founder & Board Member",
+          "priority": "medium",
+          "relevance": "Co-founded Clear Street in 2018 with Sachin Kumar. 30+ years financial services experience. Served as CEO until end of 2024, then transitioned to executive/partner role at White Bay (co-founder Uriel Cohen's family office). Built Clear Street from inception to $2B+ enterprise.",
+          "monitor_for": [
+            "public_comments",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "clear_street_sachin_kumar",
+          "name": "Sachin Kumar",
+          "title": "Co-Founder",
+          "priority": "medium",
+          "relevance": "Co-founded Clear Street in 2018 with Chris Pento. Technology architect behind the cloud-native platform that differentiates Clear Street from legacy clearers.",
+          "monitor_for": [
+            "departure",
+            "appointment",
             "public_comments"
           ]
         }
@@ -5068,12 +5240,18 @@
           "Clear Street fintech",
           "Clear Street clearing",
           "Clear Street prime brokerage",
-          "Clear Street funding"
+          "Clear Street funding",
+          "Clear Street IPO",
+          "CSIG stock",
+          "Ed Tilly Clear Street",
+          "Clear Street Group"
         ],
         "search_terms_exclude": [
           "clear_street_capital_management",
           "clearstreet_mutual_fund",
-          "clearview_street"
+          "clearview_street",
+          "clear_street_address",
+          "street_clearing_snow"
         ],
         "disambiguation_terms": [
           "clearing_settlement",
@@ -5087,7 +5265,14 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "bloomberg.com",
+          "marketsmedia.com",
+          "techcrunch.com",
+          "seekingalpha.com",
+          "investmentnews.com",
+          "clearstreet.io"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -5100,9 +5285,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "IPO filed Jan 2026 at ~$12B valuation, withdrawn Feb 19 2026 citing market conditions. Expected to refile. CEO transitioned from co-founder Chris Pento to Ed Tilly (ex-Cboe CEO) in late 2024. NOTE: Original entry incorrectly listed 'Chris Ferraro' as CEO — corrected to Chris Pento/Ed Tilly.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "commonwealth_fusion_systems",
@@ -5113,26 +5299,33 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Commonwealth Fusion Systems",
+        "domicile": "Devens, MA, USA"
       },
       "aliases": [
-        "Commonwealth Fusion Systems"
+        "Commonwealth Fusion Systems",
+        "CFS",
+        "CFS Fusion",
+        "SPARC Fusion"
       ],
       "description": {
-        "one_line": "MIT-spun fusion energy company developing compact reactors using high-temperature superconducting magnets."
+        "one_line": "MIT-spun fusion energy company developing compact tokamak reactors using high-temperature superconducting (HTS) magnets; ~$3B raised to date including $863M Series B2 (Aug 2025) from Nvidia, Google, Breakthrough Energy, Khosla, and others; SPARC device under assembly in Devens, MA with first plasma targeted 2026 and net energy (Q>1) in 2027; ARC commercial 400MW plant planned in Virginia for early 2030s with 200MW Google PPA signed. Co-investment via Tokamak Investors SPV led by Mark Platshon / Icebreaker Ventures / Redwoods Climate Capital."
       },
       "investment_context": {
-        "thesis_summary": "Long-duration bet on fusion becoming commercially viable via Commonwealth Fusion's SPARC net-energy device and ARC power plant. Backed by strong venture capital and proven technical milestones despite deep tech execution risk.",
-        "why_we_own_it": "High-conviction conviction play on fusion energy commercialization with proven technical progress and world-class backing.",
-        "key_debate": "Can SPARC achieve net energy gain on schedule? Will fusion clear regulatory hurdles and reach grid parity economically?",
+        "thesis_summary": "Long-duration bet on fusion commercialization via CFS's SPARC net-energy device (first plasma 2026, Q>1 targeted 2027) and ARC 400MW commercial plant (Virginia, early 2030s). ~$3B raised to date — roughly one-third of all private fusion capital globally. $863M Series B2 (Aug 2025) from Nvidia NVentures, Google, Morgan Stanley Counterpoint Global, Druckenmiller, Brevan Howard, Khosla, Breakthrough Energy, and Japanese consortium (Mitsui, Mitsubishi). Google signed landmark 200MW PPA for ARC plant. Nvidia partnering on AI-assisted reactor design (Siemens also collaborating). DOE validated magnet technology; first of 18 toroidal field magnets installed Jan 2026. 1,000+ employees. Co-invested via Tokamak Investors SPV organized by Mark Platshon (Icebreaker Ventures / Redwoods Climate Capital).",
+        "why_we_own_it": "High-conviction play on fusion energy commercialization with world-class investor backing (~$3B raised), proven technical milestones (DOE-validated HTS magnets), and commercial validation (Google 200MW PPA). Co-invested via Mark Platshon's Tokamak Investors SPV.",
+        "key_debate": "Can SPARC achieve first plasma in 2026 and net energy gain (Q>1) in 2027 on schedule, and will ARC's economics at 400MW scale achieve grid parity to justify early-2030s commercial deployment?",
         "risk_tags": [
           "deep_tech_execution",
           "long_time_to_revenue",
           "capital_intensive",
           "scientific_engineering_risk",
           "regulatory_uncertainty",
-          "competition_from_private_fusion_startups"
+          "competition_from_private_fusion_startups",
+          "construction_delay",
+          "supply_chain_hts_magnets",
+          "grid_interconnection",
+          "ppa_execution"
         ],
         "thesis_keywords": [
           "SPARC",
@@ -5142,7 +5335,19 @@
           "fusion milestone",
           "first plasma",
           "commercial fusion power plant",
-          "venture capital funding"
+          "venture capital funding",
+          "google_ppa",
+          "nvidia_nventures",
+          "series_b2_863m",
+          "3B_total_raised",
+          "toroidal_field_magnets",
+          "devens_campus",
+          "virginia_arc_plant",
+          "400MW_capacity",
+          "doe_milestone_program",
+          "tokamak_investors_spv",
+          "mark_platshon_coinvestor",
+          "siemens_ai_partnership"
         ]
       },
       "monitoring_profile": {
@@ -5167,12 +5372,23 @@
           "name": "Bob Mumgaard",
           "title": "CEO & Co-Founder",
           "priority": "high",
-          "relevance": "Co-founded CFS as an MIT spinout. PhD plasma physicist. Drives the company's technical roadmap and fundraising. His credibility with investors and the scientific community is central to continued capital access.",
+          "relevance": "Co-founded CFS as an MIT spinout. PhD in Applied Plasma Physics from MIT (Alcator C-Mod research). BS Mechanical Engineering and BS Engineering Physics from University of Nebraska. Grown company to 1,000+ employees and ~$3B raised. Drives technical roadmap (SPARC/ARC), fundraising, and strategic partnerships (Google PPA, Nvidia, Siemens). His credibility with investors and the scientific community is central to continued capital access and commercial partnerships.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
             "public_comments"
+          ]
+        },
+        {
+          "person_id": "commonwealth_fusion_mark_platshon",
+          "name": "Mark Platshon",
+          "title": "Co-Investor (Icebreaker Ventures / Redwoods Climate Capital)",
+          "priority": "medium",
+          "relevance": "Managing Partner at Redwoods Climate Capital and Co-Founder/MD of Icebreaker Ventures (family office VC). Stanford MBA. Former MD at VantagePoint Venture Partners (cleantech). Organized Tokamak Investors SPV (~$40M, 2021 Series B) to co-invest in CFS. Deep cleantech/energy investing network.",
+          "monitor_for": [
+            "public_comments",
+            "appointment"
           ]
         }
       ],
@@ -5183,7 +5399,11 @@
           "SPARC fusion",
           "Bob Mumgaard CFS",
           "CFS funding round",
-          "fusion energy company"
+          "fusion energy company",
+          "CFS SPARC magnet",
+          "CFS ARC Virginia",
+          "Commonwealth Fusion Google",
+          "CFS Nvidia"
         ],
         "search_terms_exclude": [
           "Commonwealth Fusion Systems stock",
@@ -5203,7 +5423,14 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "cfs.energy",
+          "techcrunch.com",
+          "bloomberg.com",
+          "fortune.com",
+          "technologyreview.com",
+          "world-nuclear-news.org"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -5216,9 +5443,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment via Tokamak Investors SPV organized by Mark Platshon (Icebreaker Ventures / Redwoods Climate Capital). SPV raised ~$40M into CFS Series B (2021). SPARC first plasma targeted 2026, net energy 2027. ARC commercial plant planned Virginia early 2030s.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "connected_cannabis_co_alien_labs",
@@ -5229,19 +5457,23 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Connected International Inc.",
+        "domicile": "Sacramento, CA, USA"
       },
       "aliases": [
-        "Connected Cannabis Co. / Alien Labs"
+        "Connected Cannabis Co. / Alien Labs",
+        "Connected Cannabis",
+        "Alien Labs",
+        "Connected International",
+        "Smoken Promises"
       ],
       "description": {
-        "one_line": "Premium California cannabis brand portfolio with multi-state expansion ambitions."
+        "one_line": "Premium vertically integrated cannabis brand portfolio (Connected, Alien Labs, Smoken Promises) operating in California, Arizona, and Florida; expanding to New York (FLUENT partnership, 68K sq ft Buffalo facility) and Pennsylvania (Insa partnership, March 2026). Co-investment with Kip Clifton / Presidio View Capital."
       },
       "investment_context": {
-        "thesis_summary": "Strong brand portfolio (Alien Labs cult following, top-shelf flower) provides pricing power and differentiation. Multi-state expansion offers growth, but California tax/oversupply headwinds and margin pressure remain structural challenges.",
-        "why_we_own_it": "Leading brand portfolio with genetics-driven positioning and multi-state growth optionality.",
-        "key_debate": "Can brand premium sustain margins amid California oversupply, illicit competition, and high tax burden?",
+        "thesis_summary": "Strong brand portfolio — Alien Labs cult genetics following, Connected premium flower, and new Smoken Promises lifestyle sub-brand (Broken Promises collab) — provides pricing power across five state markets. Multi-state expansion accelerating: NY via FLUENT cultivation partnership (68K sq ft Buffalo facility, Q4 2025 launch), PA via Insa (March 2026). California tax relief (AB 564, excise back to 15% through 2028) provides modest headwind relief, but annual sales declining and consolidation intensifying. Co-invested alongside Kip Clifton / Presidio View Capital.",
+        "why_we_own_it": "Leading genetics-driven brand portfolio with proven multi-state replication model, now operating or launching across five states. Co-invested with Presidio View Capital.",
+        "key_debate": "Can Connected's brand premium sustain margins as it scales to five states amid California's structural decline, and does the licensing-partnership model (FLUENT, Insa, Trulieve) generate adequate economics versus vertical ownership?",
         "risk_tags": [
           "california_oversupply",
           "illicit_competition",
@@ -5249,7 +5481,10 @@
           "tax_burden",
           "margin_pressure",
           "licensing_execution",
-          "federal_prohibition"
+          "federal_prohibition",
+          "partnership_economics",
+          "multi_state_execution",
+          "brand_sub_licensing"
         ],
         "thesis_keywords": [
           "state_licensing",
@@ -5260,7 +5495,15 @@
           "flower_quality",
           "multi_state_msa",
           "m_and_a_target",
-          "cannabis_legislation"
+          "cannabis_legislation",
+          "fluent_new_york",
+          "insa_pennsylvania",
+          "smoken_promises",
+          "broken_promises_collab",
+          "five_state_operations",
+          "trulieve_florida",
+          "AB_564_tax_relief",
+          "presidio_view_coinvestor"
         ]
       },
       "monitoring_profile": {
@@ -5285,7 +5528,7 @@
           "name": "Caleb Counts",
           "title": "Co-Founder & CEO, Connected Cannabis",
           "priority": "high",
-          "relevance": "Co-founded Connected. Drives overall corporate strategy, multi-state expansion, and brand portfolio management.",
+          "relevance": "Co-founded Connected. Drives overall corporate strategy, multi-state expansion (CA, AZ, FL, NY, PA), and brand portfolio management including Smoken Promises lifestyle sub-brand launch. Leading transition from California-centric operator to five-state platform via licensing partnerships.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -5298,12 +5541,23 @@
           "name": "Ted Lidie",
           "title": "Founder, Alien Labs",
           "priority": "high",
-          "relevance": "Founded Alien Labs, which was acquired by/partnered with Connected. Known for genetics and cultivation innovation. His continued involvement in product quality is key to brand premium.",
+          "relevance": "Founded Alien Labs in 2014. Cannabis industry since 2009 (dispensary management). Known for genetics obsession and cultivation innovation — hand-pollinates selections for proprietary strain development. His continued involvement in product quality across all markets is key to brand premium. Cultural architect blending skate/counter-culture aesthetics into brand identity.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
             "public_comments"
+          ]
+        },
+        {
+          "person_id": "connected_cannabis_kip_clifton",
+          "name": "Kip Clifton",
+          "title": "Co-Investor (Presidio View Capital)",
+          "priority": "medium",
+          "relevance": "Managing Director and Co-Founder of Presidio View Capital, one of the first cannabis-focused VC firms. Wharton-educated. Also co-investor in PureXtracts. Brings cannabis-specific deal sourcing and operational network.",
+          "monitor_for": [
+            "public_comments",
+            "appointment"
           ]
         }
       ],
@@ -5313,13 +5567,20 @@
           "Alien Labs cannabis",
           "Connected Cannabis expansion",
           "Caleb Counts Connected",
-          "Ted Lidie Alien Labs"
+          "Ted Lidie Alien Labs",
+          "Connected Cannabis FLUENT",
+          "Connected Cannabis Insa",
+          "Smoken Promises cannabis",
+          "Connected Cannabis Pennsylvania"
         ],
         "search_terms_exclude": [
           "cannabis_sativa",
           "cannabis_pharma",
           "hemp_cbd",
-          "cannabis_testing"
+          "cannabis_testing",
+          "connected_car",
+          "connected_device",
+          "connected_health"
         ],
         "disambiguation_terms": [
           "Alien_Labs",
@@ -5333,7 +5594,14 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "mjbizdaily.com",
+          "cannabisbusinesstimes.com",
+          "leafly.com",
+          "hightimes.com",
+          "honeysucklemag.com",
+          "headset.io"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -5346,40 +5614,43 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment with Kip Clifton / Presidio View Capital. Also co-invested with Clifton in PureXtracts.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "cylinder_health",
       "holding_name": "Cylinder Health, Inc.",
       "display_name": "Cylinder Health",
       "asset_type": "direct_investment",
-      "subtype": "digital_health",
+      "subtype": "digital_health_gi",
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Cylinder Health, Inc.",
+        "domicile": "Chicago, IL, USA"
       },
       "aliases": [
         "Cylinder Health",
-        "Cylinder Health,",
-        "Cylinder Health, Inc."
+        "Cylinder Health, Inc.",
+        "Cylinder"
       ],
       "description": {
-        "one_line": "Virtual-first musculoskeletal and pain management platform serving employers and health plans."
+        "one_line": "Virtual-first digital digestive health platform serving employers and health plans via B2B2C model; personalized clinician-backed GI care for ~100K members; $77.9M raised including $31M Series B led by Mercato Partners (Sep 2023); acquired Dieta Health (AI-powered stool imaging) in March 2025. Co-investment with Mercato Partners."
       },
       "investment_context": {
-        "thesis_summary": "Digital MSK market is large and growing. Cylinder Health's B2B2C model targeting employers/health plans offers scale, but competitive intensity and CAC are key risks to monitor.",
-        "why_we_own_it": "Exposure to high-growth digital health segment with defensible employer/health plan relationships.",
-        "key_debate": "Can Cylinder Health sustain unit economics and differentiate against well-funded competitors like Hinge and Sword?",
+        "thesis_summary": "Digital digestive health market addresses $136B+ cost burden. Cylinder's B2B2C model targets self-funded employers and health plans with personalized, clinician-backed GI care. $77.9M raised including $31M Series B led by Mercato Partners. ~100K members served to date. Acquired Dieta Health (AI stool imaging, March 2025) to expand diagnostic capabilities. Competitive intensity from broader digital health players is key risk. Co-invested alongside Mercato Partners.",
+        "why_we_own_it": "Exposure to high-growth digital digestive health segment with defensible employer/health plan relationships and AI-enhanced diagnostic capabilities. Co-invested with Mercato Partners.",
+        "key_debate": "Can Cylinder sustain unit economics and differentiate in the digital health space as it scales employer/health plan contracts and integrates Dieta Health's AI diagnostics?",
         "risk_tags": [
           "competitive_intensity",
           "customer_acquisition_cost",
           "path_to_profitability",
           "market_saturation",
-          "digital_health_crowding"
+          "gi_health_competition",
+          "ai_integration_risk",
+          "acquisition_integration"
         ],
         "thesis_keywords": [
           "client_acquisition",
@@ -5388,7 +5659,15 @@
           "clinical_outcomes",
           "competitive_landscape",
           "follow_on_funding",
-          "M&A_activity"
+          "M&A_activity",
+          "digestive_health",
+          "gi_care",
+          "dieta_health_acquisition",
+          "ai_stool_imaging",
+          "100k_members",
+          "series_b_mercato",
+          "mercato_partners_coinvestor",
+          "136B_cost_burden"
         ]
       },
       "monitoring_profile": {
@@ -5407,13 +5686,42 @@
         "recency_days": 14,
         "memory_days": 30
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "cylinder_health_bill_snyder",
+          "name": "Bill Snyder",
+          "title": "Founder & CEO",
+          "priority": "high",
+          "relevance": "Founded Cylinder Health in 2021. Previously led commercial and payer partnerships at Virta Health and served in leadership roles at Humana overseeing its $500M IL market. Drives employer/health plan sales, product strategy, and the Dieta Health integration.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "cylinder_health_kimon_angelides",
+          "name": "Kimon Angelides",
+          "title": "Co-Founder",
+          "priority": "medium",
+          "relevance": "Co-founded Cylinder Health in 2021 with Bill Snyder.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
           "Cylinder Health",
           "Cylinder Health digital",
           "Cylinder Health funding",
-          "digital MSK health"
+          "Cylinder digestive health",
+          "Bill Snyder Cylinder",
+          "Cylinder Dieta Health",
+          "Cylinder employer health plan"
         ],
         "search_terms_exclude": [
           "cylinder_gas",
@@ -5422,8 +5730,8 @@
         ],
         "disambiguation_terms": [
           "Cylinder Health Inc",
-          "virtual musculoskeletal",
-          "digital pain management",
+          "virtual digestive health",
+          "digital GI care",
           "employer health benefits",
           "B2B2C health platform"
         ],
@@ -5432,7 +5740,13 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "cylinderhealth.com",
+          "fiercehealthcare.com",
+          "healthcaredive.com",
+          "hitconsultant.net",
+          "mercatopartners.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -5445,9 +5759,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment with Mercato Partners (led $31M Series B). NOTE: Original entry incorrectly described as musculoskeletal/pain management — corrected to digestive/GI health platform. Acquired Dieta Health (AI stool imaging) March 2025.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "electramet",
@@ -5458,26 +5773,29 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "ElectraMet",
+        "domicile": "Lexington, KY, USA"
       },
       "aliases": [
-        "Electramet"
+        "Electramet",
+        "ElectraMet"
       ],
       "description": {
-        "one_line": "Electrochemical technology company recovering valuable metals from industrial wastewater while treating water."
+        "one_line": "Electrochemical technology company recovering valuable metals from industrial wastewater using membrane-free, chemical-free electrode systems; serving semiconductor, EV battery recycling, defense, medical device, and mining sectors; $25M+ raised including $10M Series C (Jan 2025, led by Veriten NexTen); expanding internationally to Asia and Europe."
       },
       "investment_context": {
-        "thesis_summary": "Secular growth play at intersection of critical minerals recovery and water treatment. Technology addresses both supply chain and environmental needs with defensible IP.",
-        "why_we_own_it": "Exposure to critical minerals and water treatment secular trends with deep tech upside potential.",
-        "key_debate": "Can technology scale commercially before capital constraints or mining cycle downturn derail momentum?",
+        "thesis_summary": "Secular growth play at intersection of critical minerals recovery and water treatment. Proprietary electrochemical filter uses carbon-based electrodes to recover metals with >99% selectivity — membrane-free, chemical-free, on-site. Serving semiconductor, EV battery recycling, defense, medical devices, and mining. $25M+ total raised including $10M Series C (Jan 2025, led by Veriten NexTen, with HG Ventures and KY Science & Technology Corp). Expanding internationally to Asia (water recycling priority) and Europe. Oxidant abatement business emerging as potentially larger than metals recovery. Founded 2014 at University of Kentucky, NSF was first investor.",
+        "why_we_own_it": "Exposure to critical minerals and water treatment secular trends with defensible electrochemical IP, proven commercial deployments across multiple industries, and international expansion underway.",
+        "key_debate": "Can ElectraMet scale international operations and oxidant abatement business before capital constraints or mining cycle downturn derail momentum, and will semiconductor/EV battery recycling demand sustain growth trajectory?",
         "risk_tags": [
           "commercialization_risk",
           "capex_intensive",
           "deep_tech",
           "mining_cycle_dependent",
           "customer_concentration",
-          "funding_dependent"
+          "funding_dependent",
+          "international_expansion_risk",
+          "oxidant_abatement_pivot"
         ],
         "thesis_keywords": [
           "commercial_deployments",
@@ -5487,7 +5805,16 @@
           "metals_recovery",
           "wastewater_treatment",
           "critical_minerals",
-          "follow_on_funding"
+          "follow_on_funding",
+          "semiconductor_wastewater",
+          "ev_battery_recycling",
+          "oxidant_abatement",
+          "asia_expansion",
+          "series_c_veriten",
+          "hg_ventures",
+          "electrochemical_filter",
+          "99pct_selectivity",
+          "nsf_funded"
         ]
       },
       "monitoring_profile": {
@@ -5506,13 +5833,55 @@
         "recency_days": 14,
         "memory_days": 30
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "electramet_keith_jacobs",
+          "name": "Keith Jacobs",
+          "title": "CEO",
+          "priority": "high",
+          "relevance": "CEO since 2022, previously President/COO and early advisor/investor. MIT BS Mechanical Engineering. Founded Jacobs Automation (iTRAK robotics), sold to Rockwell Automation in 2014. Prior experience at GE Aviation, International Paper, RA Jones & Co. Brings scale-up and exit experience to a deep-tech company.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "electramet_cameron_lippert",
+          "name": "Cameron Lippert",
+          "title": "Co-Founder & Chief Innovation Officer",
+          "priority": "high",
+          "relevance": "Co-founded ElectraMet in 2014 with James Landon. Classically trained chemist turned scientific entrepreneur. Drives product innovation and R&D. Core to the company's electrochemical IP and technical differentiation.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "electramet_james_landon",
+          "name": "James Landon",
+          "title": "Co-Founder & CTO",
+          "priority": "high",
+          "relevance": "Co-founded ElectraMet in 2014 with Cameron Lippert. Leads technology development and the core electrochemical platform. His continued involvement in R&D is essential to maintaining the technical edge.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
           "Electramet",
           "Electramet metals recovery",
           "electrochemical water treatment",
-          "Electramet funding"
+          "Electramet funding",
+          "ElectraMet semiconductor",
+          "ElectraMet battery recycling",
+          "Keith Jacobs ElectraMet",
+          "ElectraMet Series C"
         ],
         "search_terms_exclude": [
           "electra_metals",
@@ -5530,7 +5899,13 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "electramet.com",
+          "hgventures.com",
+          "veriten.com",
+          "pfonline.com",
+          "semiconductorengineering.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -5543,9 +5918,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Founded 2014 at University of Kentucky. NSF was first investor. $10M Series C closed Jan 2025 led by Veriten NexTen. International expansion to Asia and Europe underway. Oxidant abatement emerging as potentially larger business line than metals recovery.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "fullstory",
@@ -5671,27 +6047,33 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Gun Media Holdings, Inc.",
+        "domicile": "Lexington, KY, USA"
       },
       "aliases": [
         "Halloween Video Game",
-        "Halloween Video Game (Gun Media)"
+        "Halloween Video Game (Gun Media)",
+        "Halloween: The Game",
+        "Halloween Game 2026"
       ],
       "description": {
-        "one_line": "Revenue royalty on Halloween: The Game, a 1v4 asymmetrical multiplayer horror title launching September 2026."
+        "one_line": "Revenue royalty on Halloween: The Game, a 1v4 asymmetrical multiplayer + standalone singleplayer horror title developed by IllFonic on Unreal Engine 5 and co-published by Gun Interactive; launching September 8, 2026 on PS5, Xbox Series X|S, and PC (Steam/Epic); John Carpenter serving as executive producer; IP licensed from Compass International Pictures (Malek Akkad)."
       },
       "investment_context": {
-        "thesis_summary": "Exposure to indie horror game upside via revenue royalty. Success hinges on launch execution, player retention, and IllFonic's post-launch support track record.",
-        "why_we_own_it": "Leveraged bet on horror gaming IP and asymmetrical multiplayer trend with defined royalty cash flow.",
-        "key_debate": "Will IllFonic sustain post-launch engagement and content support, or repeat Friday the 13th/Killer Klowns longevity failures?",
+        "thesis_summary": "Exposure to indie horror game upside via revenue royalty on Gun Media Holdings. Halloween: The Game launches September 8, 2026 across PS5, Xbox Series X|S, and PC (Steam/Epic). Developed by IllFonic (Friday the 13th, Predator: Hunting Grounds, Ghostbusters, Killer Klowns) on Unreal Engine 5 with both 1v4 asymmetrical multiplayer and standalone singleplayer campaign ('The Night He Came Home'). John Carpenter as executive producer adds franchise authenticity. Gameplay revealed at Gamescom 2025 and PlayStation showcase. Success hinges on launch execution, critical reception, community sentiment, player retention, and IllFonic's post-launch live-service support track record.",
+        "why_we_own_it": "Leveraged bet on horror gaming IP via defined royalty cash flow, with dual revenue streams from multiplayer live-service and singleplayer campaign. Strong IP (Halloween 1978) with original creator involvement.",
+        "key_debate": "Will IllFonic sustain post-launch engagement and live-service content, or repeat the player-retention challenges seen with Friday the 13th and Killer Klowns? Does singleplayer campaign provide meaningful revenue diversification beyond multiplayer?",
         "risk_tags": [
           "developer_execution_risk",
           "IP_licensing_risk",
           "post_launch_support_risk",
           "player_retention_risk",
           "revenue_volatility",
-          "competitive_crowding"
+          "competitive_crowding",
+          "singleplayer_attach_rate",
+          "platform_fee_exposure",
+          "horror_game_saturation",
+          "community_backlash_risk"
         ],
         "thesis_keywords": [
           "Halloween game launch",
@@ -5702,7 +6084,21 @@
           "live service sustainability",
           "DLC monetization",
           "critical reception",
-          "pre-release hype metrics"
+          "pre-release hype metrics",
+          "september_8_2026_launch",
+          "unreal_engine_5",
+          "singleplayer_campaign",
+          "the_night_he_came_home",
+          "gamescom_2025_reveal",
+          "ps5_xbox_pc",
+          "steam_wishlist",
+          "michael_myers",
+          "haddonfield",
+          "community_sentiment",
+          "steam_reviews",
+          "reddit_sentiment",
+          "discord_community",
+          "player_count_tracking"
         ]
       },
       "monitoring_profile": {
@@ -5719,15 +6115,21 @@
           "sector_signal"
         ],
         "recency_days": 14,
-        "memory_days": 30
+        "memory_days": 30,
+        "community_monitoring": {
+          "platforms": ["reddit", "steam_reviews", "discord", "twitter"],
+          "sentiment_signals": ["player_count_drops", "review_bombing", "content_drought_complaints", "matchmaking_issues", "developer_communication_gaps"],
+          "key_subreddits": ["HalloweenTheGame"],
+          "steamdb_tracking": true
+        }
       },
       "key_people": [
         {
           "person_id": "halloween_video_game_wes_keltner",
           "name": "Wes Keltner",
-          "title": "CEO, Gun Interactive (Gun Media)",
+          "title": "Co-Founder & CEO, Gun Interactive",
           "priority": "high",
-          "relevance": "CEO of Gun Media/Gun Interactive, the co-publisher of the Halloween game. Previously led Friday the 13th: The Game. His operational decisions and studio relationships directly affect the game's commercial success and therefore royalty revenue.",
+          "relevance": "Co-founded Gun Interactive (formerly Gun Media) with Ronnie Hobbs in 2010 in Lexington, KY. Serves as CEO/Game Design/Audio & Art Director. Previously led Friday the 13th: The Game and The Texas Chain Saw Massacre. His operational decisions, studio relationships, and creative direction directly affect the game's commercial success and royalty revenue. Counterparty principal for the royalty agreement.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -5740,7 +6142,7 @@
           "name": "Charles Brungardt",
           "title": "CEO, IllFonic",
           "priority": "high",
-          "relevance": "CEO of IllFonic, the developer and primary publisher. IllFonic's execution quality and post-launch support are critical to the game's longevity and revenue generation.",
+          "relevance": "CEO and Co-Founder of IllFonic (founded 2007 with Kedhrin Gonzales). BS Computer Science from University of San Francisco. Previously worked in music production (Raphael Saadiq). IllFonic has developed Friday the 13th: The Game, Predator: Hunting Grounds, Ghostbusters: Spirits Unleashed, and Killer Klowns from Outer Space. His studio's execution quality, Unreal Engine 5 proficiency, and post-launch live-service support are critical to the game's longevity and revenue generation.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -5778,7 +6180,15 @@
           "Gun Media Halloween",
           "IllFonic Halloween",
           "Halloween game release date",
-          "Halloween game sales"
+          "Halloween game sales",
+          "Halloween game September 2026",
+          "IllFonic Halloween gameplay",
+          "Halloween game Steam",
+          "Michael Myers video game",
+          "Halloween game Reddit",
+          "Halloween game Discord",
+          "Halloween game player count",
+          "Halloween game review"
         ],
         "search_terms_exclude": [
           "Halloween horror movies",
@@ -5792,14 +6202,27 @@
           "Halloween 1978 IP",
           "asymmetrical multiplayer game",
           "September 2026 release",
-          "Compass International Pictures"
+          "Compass International Pictures",
+          "Halloween game subreddit",
+          "Halloween game Steam reviews"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
-          "major_financial_press"
+          "major_financial_press",
+          "community_forum"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "ign.com",
+          "gamerant.com",
+          "bloody-disgusting.com",
+          "gameinformer.com",
+          "gamesradar.com",
+          "store.steampowered.com",
+          "dreadcentral.com",
+          "reddit.com",
+          "steamdb.info"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "special_situation_standard"
       },
@@ -5813,7 +6236,7 @@
       },
       "notes": {
         "structure_note": "Revenue royalty — not equity. Counterparty is Gun Media Holdings, Inc.",
-        "analyst_notes": "",
+        "analyst_notes": "Revenue royalty — not equity. Counterparty is Gun Media Holdings, Inc. Game launches September 8, 2026 on PS5, Xbox Series X|S, PC (Steam/Epic). Includes both 1v4 multiplayer and standalone singleplayer campaign. Developed on UE5 by IllFonic. Community sentiment is a key revenue driver — monitor Reddit, Steam reviews, Discord, and player count trends closely around launch and post-launch windows.",
         "known_false_positive_patterns": []
       },
       "special_situation_profile": {
@@ -5827,9 +6250,15 @@
           "live service sustainability",
           "DLC monetization",
           "critical reception",
-          "pre-release hype metrics"
+          "pre-release hype metrics",
+          "Steam review score",
+          "Reddit community sentiment",
+          "Discord player feedback",
+          "content update cadence",
+          "matchmaking quality"
         ]
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "magic_spoon",
@@ -5840,19 +6269,20 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Magic Spoon",
+        "domicile": "New York, NY, USA"
       },
       "aliases": [
-        "Magic Spoon"
+        "Magic Spoon",
+        "Magic Spoon Cereal"
       ],
       "description": {
-        "one_line": "Direct investment in a direct-to-consumer high-protein, low-sugar cereal brand with retail expansion."
+        "one_line": "High-protein, low-sugar cereal and snack brand scaling from DTC into nationwide retail (Target, Walmart, Kroger, Albertsons — 6,800+ stores); product line expanded to cereal, Treats bars, protein pastries, and granola; $209M+ total funding with $85M Series B led by HighPost Capital; celebrity investors include Shakira, Nas, Russell Westbrook, Amy Schumer. Co-investment with HighPost Capital."
       },
       "investment_context": {
-        "thesis_summary": "Better-for-you CPG brand leveraging nostalgia and health trends, scaling from DTC into mainstream retail. Key upside tied to distribution growth and margin sustainability amid competitive category pressures.",
-        "why_we_own_it": "Exposure to CPG innovation in health-conscious snacking with proven DTC-to-retail playbook and expansion potential.",
-        "key_debate": "Can Magic Spoon maintain margins and shelf space against larger CPG competitors while scaling manufacturing efficiently?",
+        "thesis_summary": "Better-for-you CPG brand leveraging nostalgia and health trends, now scaled from DTC into 6,800+ retail doors (Target, Walmart, Kroger, Albertsons). Product portfolio expanded beyond cereal into Treats bars (12g protein), protein pastries, and granola — diversifying revenue and shelf space. $209M+ raised including $85M Series B led by HighPost Capital (largest equity holder). Celebrity investor roster (Shakira, Nas, Westbrook, Schumer, Nick Jonas, Halsey, Chainsmokers) provides marketing amplification. Key upside tied to continued category expansion, retail velocity, and margin sustainability amid competitive CPG pressures. Co-invested alongside HighPost Capital (David Moross / Mark Bezos).",
+        "why_we_own_it": "Exposure to CPG innovation in health-conscious snacking with proven DTC-to-retail playbook, expanding multi-product portfolio, and co-investment alongside HighPost Capital.",
+        "key_debate": "Can Magic Spoon maintain margins and shelf velocity across four product categories against larger CPG competitors while scaling manufacturing efficiently?",
         "risk_tags": [
           "cpg_competition",
           "retail_shelf_space",
@@ -5860,7 +6290,9 @@
           "margin_pressure",
           "category_saturation",
           "funding_dilution",
-          "consumer_trend_shift"
+          "consumer_trend_shift",
+          "product_line_extension_risk",
+          "celebrity_endorsement_dependency"
         ],
         "thesis_keywords": [
           "retail_distribution",
@@ -5870,7 +6302,15 @@
           "follow-on_funding",
           "exit_signals",
           "direct_to_consumer",
-          "competitive_dynamics"
+          "competitive_dynamics",
+          "treats_bars",
+          "protein_pastries",
+          "protein_granola",
+          "6800_retail_stores",
+          "target_walmart_kroger",
+          "highpost_capital_coinvestor",
+          "celebrity_investors",
+          "multi_category_expansion"
         ]
       },
       "monitoring_profile": {
@@ -5895,7 +6335,7 @@
           "name": "Gabi Lewis",
           "title": "Co-Founder & CEO",
           "priority": "high",
-          "relevance": "Co-founded Magic Spoon. Previously co-founded Exo (cricket protein bars). Drives brand strategy, retail expansion, and fundraising. Serial CPG entrepreneur.",
+          "relevance": "Co-founded Magic Spoon in 2019. Previously co-founded Exo Protein (cricket protein bars, launched at Whole Foods 2014). Serial CPG entrepreneur. Drives brand strategy, retail expansion, product line extensions, and fundraising. Featured on How I Built This with Guy Raz.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -5908,12 +6348,23 @@
           "name": "Greg Sewitz",
           "title": "Co-Founder",
           "priority": "high",
-          "relevance": "Co-founded Magic Spoon alongside Lewis. Previously co-founded Exo.",
+          "relevance": "Co-founded Magic Spoon in 2019 alongside Lewis. Previously co-founded Exo Protein. Focuses on product development and operations. Drawing on Exo lessons to build Magic Spoon's retail-first approach.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
             "public_comments"
+          ]
+        },
+        {
+          "person_id": "magic_spoon_highpost_capital",
+          "name": "HighPost Capital (David Moross / Mark Bezos)",
+          "title": "Lead Investor / Largest Equity Holder",
+          "priority": "medium",
+          "relevance": "Led $85M Series B and is largest equity holder. Founded 2019 by David Moross (30 years PE, ex-Falconhead Capital) and Mark Bezos (brother of Jeff Bezos, consumer brand marketing veteran). $535M Fund I focused on consumer, sports, media. West Palm Beach-based. Also co-investor in Spotter.",
+          "monitor_for": [
+            "public_comments",
+            "appointment"
           ]
         }
       ],
@@ -5923,7 +6374,11 @@
           "Magic Spoon cereal",
           "Gabi Lewis Magic Spoon",
           "Magic Spoon funding",
-          "Magic Spoon retail expansion"
+          "Magic Spoon retail expansion",
+          "Magic Spoon Treats",
+          "Magic Spoon granola",
+          "Magic Spoon Walmart",
+          "Magic Spoon Target"
         ],
         "search_terms_exclude": [
           "magic_spoon_fish",
@@ -5941,7 +6396,13 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "fooddive.com",
+          "foodbusinessnews.net",
+          "snackandbakery.com",
+          "techcrunch.com",
+          "magicspoon.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -5954,9 +6415,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment with HighPost Capital (David Moross / Mark Bezos). HighPost led $85M Series B and is largest equity holder. Also co-invested with HighPost in Spotter.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "spotter",
@@ -5967,19 +6429,22 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Spotter, Inc.",
+        "domicile": "Los Angeles, CA, USA"
       },
       "aliases": [
-        "Spotter"
+        "Spotter",
+        "Spotter Inc",
+        "Spotter YouTube",
+        "Creator TV"
       ],
       "description": {
-        "one_line": "Creator economy financing platform licensing YouTube channels' catalogs for upfront capital."
+        "one_line": "Creator economy platform licensing YouTube channels' back catalogs for upfront capital; $851M+ total raised at $1.7B valuation (Series D led by SoftBank Vision Fund 2); Amazon minority investor with partnership across MGM Studios, Prime Video, Twitch; 250K+ licensed videos with 14B+ monthly views; pivoting from Spotter Studio AI tools to long-form 'Creator TV' brand ecosystem and Spotter Showcase upfronts. Co-investment with HighPost Capital."
       },
       "investment_context": {
-        "thesis_summary": "Spotter monetizes creator content at scale via licensing and ad revenue while building a full-stack platform. Positioned to capture creator TV as mainstream media alternative with Amazon partnership validating the model.",
-        "why_we_own_it": "Early-stage exposure to creator economy consolidation and alternative media distribution with strong financial backing.",
-        "key_debate": "Can Spotter retain creators beyond 5-year licensing terms and transition from financing to sticky platform?",
+        "thesis_summary": "Spotter monetizes creator content at scale via licensing and ad revenue. $851M+ raised at $1.7B valuation (SoftBank-led Series D). Amazon minority stake validates model with partnership spanning MGM Studios, Prime Video, Twitch, Amazon Live, and merchandising. Top 5 content owner on YouTube with 250K+ videos and 14B+ monthly views. Deals with MrBeast, Dude Perfect, Like Nastya, Aphmau. However, significant headwinds: missed 2024 revenue goals, 40% staff layoffs, YouTube's short-form shift impacted long-form catalog economics. Spotter Studio AI tools shut down for public access (Oct 2025). Pivoting to 'Creator TV' — long-form episodic brand content via Spotter Showcase (2nd annual March 2026 NYC event positioned as TV upfront alternative). Co-invested alongside HighPost Capital (David Moross / Mark Bezos).",
+        "why_we_own_it": "Early-stage exposure to creator economy consolidation and alternative media distribution. Amazon partnership and top-tier creator roster validate platform. Co-invested with HighPost Capital.",
+        "key_debate": "Can Spotter reach profitability and successfully pivot from catalog licensing to a 'Creator TV' brand ecosystem after missing revenue targets, cutting 40% of staff, and shutting down Studio AI tools? Will long-form creator content attract sufficient brand ad spend to replace catalog economics?",
         "risk_tags": [
           "platform_dependency",
           "creator_retention",
@@ -5987,7 +6452,11 @@
           "youtube_policy_risk",
           "execution_risk",
           "competitive_intensity",
-          "valuation"
+          "valuation",
+          "profitability_pressure",
+          "strategic_pivot_risk",
+          "workforce_reduction",
+          "short_form_disruption"
         ],
         "thesis_keywords": [
           "creator_deal_flow",
@@ -5997,7 +6466,19 @@
           "licensing_renewal",
           "creator_TV",
           "YouTube_back_catalog",
-          "IPO_signals"
+          "IPO_signals",
+          "spotter_showcase",
+          "softbank_vision_fund",
+          "amazon_minority_stake",
+          "mrbeast_deal",
+          "dude_perfect",
+          "1_7B_valuation",
+          "851M_total_raised",
+          "studio_shutdown",
+          "40pct_layoffs",
+          "long_form_brand_content",
+          "highpost_capital_coinvestor",
+          "profitability_target"
         ]
       },
       "monitoring_profile": {
@@ -6022,7 +6503,7 @@
           "name": "Aaron DeBevoise",
           "title": "Co-Founder & CEO",
           "priority": "high",
-          "relevance": "Founded Spotter in 2019. Previously co-founded Machinima and StyleHaul (YouTube MCNs). Drives strategy around creator licensing, AI tools (Spotter Studio), and brand/advertising partnerships. His vision for 'Creator TV' as an alternative to traditional media is the core thesis.",
+          "relevance": "Founded Spotter in 2019. Previously co-founded Machinima (pioneering YouTube MCN) and StyleHaul (acquired by RTL Group). Drives strategy around creator licensing, 'Creator TV' vision, and brand/advertising partnerships via Spotter Showcase events. Navigating significant pivot after missed 2024 revenue targets, 40% staff reduction, and Studio AI shutdown. His ability to execute the Creator TV pivot is thesis-critical.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -6035,12 +6516,23 @@
           "name": "Nic Paul",
           "title": "Co-Founder & President/COO",
           "priority": "high",
-          "relevance": "Co-founder and operational leader. Manages day-to-day operations and creator deal execution.",
+          "relevance": "Co-founder and President/COO. Manages day-to-day operations, creator deal execution, and the operational restructuring following 2025 workforce reductions.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
             "public_comments"
+          ]
+        },
+        {
+          "person_id": "spotter_highpost_capital",
+          "name": "HighPost Capital (David Moross / Mark Bezos)",
+          "title": "Co-Investor",
+          "priority": "medium",
+          "relevance": "Early investor in Spotter (one of HighPost's first investments). Founded 2019 by David Moross (30 years PE, ex-Falconhead Capital) and Mark Bezos (brother of Jeff Bezos). $535M Fund I focused on consumer, sports, media. Also co-investor in Magic Spoon.",
+          "monitor_for": [
+            "public_comments",
+            "appointment"
           ]
         }
       ],
@@ -6051,7 +6543,11 @@
           "Spotter YouTube licensing",
           "Spotter Amazon partnership",
           "Spotter Studio AI",
-          "Spotter funding"
+          "Spotter funding",
+          "Spotter Showcase",
+          "Spotter Creator TV",
+          "Spotter layoffs",
+          "Spotter profitability"
         ],
         "search_terms_exclude": [
           "Spotter_sports",
@@ -6071,7 +6567,14 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "variety.com",
+          "hollywoodreporter.com",
+          "tubefilter.com",
+          "techcrunch.com",
+          "deadline.com",
+          "spotter.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -6084,9 +6587,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment with HighPost Capital (David Moross / Mark Bezos). Also co-invested with HighPost in Magic Spoon. Significant challenges: missed 2024 revenue targets, 40% staff layoffs, Studio AI shut down Oct 2025. Pivoting to 'Creator TV' brand ecosystem. Amazon minority investor. Targeting profitability by end of 2025.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "kalderos",
@@ -6097,26 +6601,31 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Kalderos",
+        "domicile": "Chicago, IL, USA"
       },
       "aliases": [
-        "Kalderos"
+        "Kalderos",
+        "Kalderos Truzo",
+        "Kalderos Drug Discount"
       ],
       "description": {
-        "one_line": "Chicago SaaS platform automating drug discount management across 340B, Medicaid, and commercial programs."
+        "one_line": "Chicago-based SaaS platform automating drug discount management across 340B, Medicaid, and commercial programs via Truzo end-to-end platform; identified $1B+ in inaccurate discount requests; analyzes $100B+ in claims annually; $76.3M raised with Bain Capital Ventures and Mercato Partners as key investors. Co-investment with Mercato Partners."
       },
       "investment_context": {
-        "thesis_summary": "Kalderos addresses $250B+ pharmaceutical discount market inefficiency by digitizing opaque rebate processes. Validates strong market need through customer wins and identified $1B+ in inaccurate requests.",
-        "why_we_own_it": "Direct investment in high-growth healthcare software with clear regulatory tailwind and large addressable market.",
-        "key_debate": "Can Kalderos overcome entrenched healthcare stakeholders and regulatory complexity to achieve sustained growth?",
+        "thesis_summary": "Kalderos addresses $250B+ pharmaceutical discount market inefficiency by digitizing opaque rebate processes via its Truzo platform. Identified $1B+ in inaccurate discount requests and analyzes $100B+ in claims annually. $76.3M raised (Bain Capital Ventures, Mercato Partners, Valspring Capital). 340B program reached record $81.4B in discounted purchases (2024) but faces structural regulatory pressure in 2026 as CMS increases oversight. Truzo platform launched with 340B rebate capabilities and MDRP Discount Monitoring. Federal court validated Kalderos's transparency push, though HHS lawsuit implementation remains paused. Estimated $10-50M annual revenue. Co-invested alongside Mercato Partners (Series A and B investor).",
+        "why_we_own_it": "Direct investment in high-growth healthcare SaaS with clear regulatory tailwind, large addressable market, and Mercato Partners co-investment providing growth equity expertise.",
+        "key_debate": "Can Kalderos capitalize on increasing 340B regulatory pressure, CMS oversight, and favorable litigation outcomes to drive Truzo platform adoption, or will entrenched healthcare stakeholders and long sales cycles slow growth?",
         "risk_tags": [
           "regulatory_complexity",
           "long_sales_cycles",
           "stakeholder_pushback",
           "healthcare_compliance",
           "340B_program_changes",
-          "market_adoption"
+          "market_adoption",
+          "cms_regulatory_shifts",
+          "340b_structural_pressure",
+          "340b_litigation_risk"
         ],
         "thesis_keywords": [
           "340B program",
@@ -6127,7 +6636,21 @@
           "healthcare SaaS",
           "Inflation Reduction Act",
           "customer wins",
-          "covered entities"
+          "covered entities",
+          "truzo_platform",
+          "mdrp_discount_monitoring",
+          "340b_pay",
+          "100B_claims_analyzed",
+          "1B_inaccurate_requests",
+          "bain_capital_ventures",
+          "mercato_partners_coinvestor",
+          "cms_oversight",
+          "federal_court_validation",
+          "gross_to_net_bubble",
+          "340b_litigation",
+          "hhs_lawsuit",
+          "contract_pharmacy_regulation",
+          "340b_transparency_ruling"
         ]
       },
       "monitoring_profile": {
@@ -6152,12 +6675,13 @@
           "name": "Angie Franks",
           "title": "CEO",
           "priority": "high",
-          "relevance": "Current CEO, health tech veteran who succeeded founder Jeremy Docken. Overseeing rapid customer growth and platform expansion across manufacturers, state Medicaid programs, and covered entities.",
+          "relevance": "Current CEO, appointed 2023. Health tech veteran who succeeded founder Jeremy Docken. Overseeing rapid customer growth, Truzo platform launch, and expansion across manufacturers, state Medicaid programs, and covered entities. Driving the transition from compliance tool to end-to-end drug discount management platform.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
-            "public_comments"
+            "public_comments",
+            "regulatory_testimony"
           ]
         },
         {
@@ -6165,7 +6689,7 @@
           "name": "Jeremy Docken",
           "title": "Co-Founder",
           "priority": "high",
-          "relevance": "Co-founded Kalderos in 2016. Drove the initial product and fundraising. His continued involvement or any departure would signal strategic direction changes.",
+          "relevance": "Co-founded Kalderos in 2016 with David De Vogel and Jim Bonkowski. Drove the initial product vision and fundraising through Series B. Transitioned CEO role to Angie Franks in 2023. His original vision of digitizing drug discount compliance has been validated by $1B+ in identified inaccurate requests.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -6191,7 +6715,15 @@
           "Kalderos drug discount",
           "Kalderos 340B",
           "Angie Franks Kalderos",
-          "drug discount management platform"
+          "drug discount management platform",
+          "Kalderos Truzo",
+          "Kalderos MDRP",
+          "Kalderos CMS",
+          "Jeremy Docken Kalderos",
+          "340B lawsuit",
+          "340B HHS ruling",
+          "340B contract pharmacy",
+          "Kalderos regulatory"
         ],
         "search_terms_exclude": [
           "Calderos",
@@ -6204,14 +6736,22 @@
           "drug discount platform",
           "340B management software",
           "pharmaceutical rebate",
-          "Bain Capital Ventures portfolio"
+          "Bain Capital Ventures portfolio",
+          "340B drug pricing lawsuit",
+          "Kalderos HHS litigation"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "kalderos.com",
+          "drugchannels.net",
+          "340breport.com",
+          "fiercehealthcare.com",
+          "chicagobusiness.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "direct_investment_standard"
       },
@@ -6224,9 +6764,10 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "",
+        "analyst_notes": "Co-investment with Mercato Partners (Series A and B investor). Bain Capital Ventures also key investor. Truzo platform launched for end-to-end drug discount management. Federal court validated Kalderos transparency push in 340B. HHS lawsuit implementation remains paused — monitor closely for resolution as it directly impacts platform adoption.",
         "known_false_positive_patterns": []
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "lila_sciences",
