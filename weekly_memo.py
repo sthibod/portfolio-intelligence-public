@@ -40,24 +40,23 @@ PORTFOLIO_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "portf
 MEMORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "memo_memory.json")
 MEMORY_EXPIRY_DAYS = 30  # Auto-expire memory entries older than this
 
-# Category display order for the memo
-CATEGORY_ORDER = [
-    "Public Equities",
-    "Evergreen Funds",
-    "Drawdown Funds",
-    "Direct Investments (Part 1)",
-    "Direct Investments (Part 2)",
-    "Miscellaneous & Special Situations",
+# Display order and labels for asset types (v2 schema)
+ASSET_TYPE_ORDER = [
+    "public_equity",
+    "evergreen_fund",
+    "drawdown_fund",
+    "direct_investment",
+    "special_situation",
+    "other",
 ]
 
-# Map portfolio categories to memo section headers
-CATEGORY_LABELS = {
-    "Public Equities": "Public Equities & Funds",
-    "Evergreen Funds": "Evergreen Funds",
-    "Drawdown Funds": "Drawdown Funds",
-    "Direct Investments (Part 1)": "Direct / Private Investments",
-    "Direct Investments (Part 2)": "Direct / Private Investments (cont.)",
-    "Miscellaneous & Special Situations": "Special Situations & Miscellaneous",
+ASSET_TYPE_LABELS = {
+    "public_equity": "Public Equities",
+    "evergreen_fund": "Evergreen Funds",
+    "drawdown_fund": "Drawdown Funds",
+    "direct_investment": "Direct / Private Investments",
+    "special_situation": "Special Situations & Miscellaneous",
+    "other": "Other Holdings",
 }
 
 # ---------------------------------------------------------------------------
@@ -128,24 +127,18 @@ The above items were covered in recent memos. Only report these again if there i
 # Portfolio loading
 # ---------------------------------------------------------------------------
 def load_portfolio(path: str) -> dict:
-    """Load portfolio JSON and return the full dict keyed by category."""
+    """Load portfolio v2 JSON and return the full dict."""
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
-def flatten_holdings(portfolio: dict) -> list[dict]:
-    """Return a flat list of (category, holding) tuples in display order."""
-    result = []
-    for cat in CATEGORY_ORDER:
-        if cat in portfolio:
-            for h in portfolio[cat]:
-                result.append((cat, h))
-    # Pick up any categories not in CATEGORY_ORDER
-    for cat in portfolio:
-        if cat not in CATEGORY_ORDER:
-            for h in portfolio[cat]:
-                result.append((cat, h))
-    return result
+def flatten_holdings(portfolio: dict) -> list[tuple[str, dict]]:
+    """Return a flat list of (asset_type, holding) tuples in display order."""
+    holdings = portfolio.get("holdings", [])
+    # Sort by asset_type order, then by original position
+    type_rank = {t: i for i, t in enumerate(ASSET_TYPE_ORDER)}
+    sorted_holdings = sorted(holdings, key=lambda h: type_rank.get(h.get("asset_type", "other"), 99))
+    return [(h.get("asset_type", "other"), h) for h in sorted_holdings]
 
 
 # ---------------------------------------------------------------------------
@@ -216,20 +209,67 @@ def save_memory(path: str, memory: dict):
 # ---------------------------------------------------------------------------
 # Per-holding API call
 # ---------------------------------------------------------------------------
-def format_key_persons(persons: list[dict]) -> str:
-    """Format key persons list for the prompt."""
+def get_ticker(holding: dict) -> str:
+    """Extract ticker from v2 holding, returning empty string if none."""
+    return holding.get("identifiers", {}).get("ticker", "") or ""
+
+
+def get_ticker_display(holding: dict) -> str:
+    """Return ticker for display, or 'Private' if none."""
+    ticker = get_ticker(holding)
+    return ticker if ticker else "Private"
+
+
+def format_key_people(people: list[dict]) -> str:
+    """Format key people list for the prompt."""
     lines = []
-    for p in persons:
-        lines.append(f"- {p['name']}, {p['title']}: {p['relevance']}")
+    for p in people:
+        monitor = ", ".join(p.get("monitor_for", []))
+        line = f"- {p['name']}, {p['title']} (priority: {p.get('priority', 'medium')}): {p['relevance']}"
+        if monitor:
+            line += f" [Monitor for: {monitor}]"
+        lines.append(line)
     return "\n".join(lines)
+
+
+def build_investment_context_text(holding: dict) -> str:
+    """Build a prose investment context string from v2 structured fields."""
+    ctx = holding.get("investment_context", {})
+    if isinstance(ctx, str):
+        return ctx  # backward compat
+
+    parts = []
+    one_line = holding.get("description", {}).get("one_line", "")
+    if one_line:
+        parts.append(one_line)
+
+    thesis = ctx.get("thesis_summary", "")
+    if thesis:
+        parts.append(f"Thesis: {thesis}")
+
+    why = ctx.get("why_we_own_it", "")
+    if why:
+        parts.append(f"Why we own it: {why}")
+
+    debate = ctx.get("key_debate", "")
+    if debate:
+        parts.append(f"Key debate: {debate}")
+
+    risk_tags = ctx.get("risk_tags", [])
+    if risk_tags:
+        parts.append(f"Risk factors: {', '.join(risk_tags)}")
+
+    return " ".join(parts) if parts else "No context provided."
 
 
 def build_user_prompt(holding: dict, prior_items: list[str] | None = None) -> str:
     """Build the user prompt for a single holding, optionally injecting memory."""
-    ticker = holding.get("ticker") or "N/A (private)"
-    ticker_display = ticker if ticker and ticker != "N/A (private)" else "Private"
-    key_persons = format_key_persons(holding.get("key_persons", []))
-    search_terms = ", ".join(holding.get("search_terms", []))
+    ticker = get_ticker(holding) or "N/A"
+    ticker_display = get_ticker_display(holding)
+    key_people = format_key_people(holding.get("key_people", []))
+    search_config = holding.get("search_config", {})
+    search_terms = ", ".join(search_config.get("search_terms_include", []))
+    investment_context = build_investment_context_text(holding)
 
     if prior_items:
         items_text = "\n".join(f"- {item}" for item in prior_items)
@@ -239,10 +279,10 @@ def build_user_prompt(holding: dict, prior_items: list[str] | None = None) -> st
 
     return USER_PROMPT_TEMPLATE.format(
         holding_name=holding["holding_name"],
-        ticker=ticker or "N/A",
-        holding_type=holding.get("holding_type", "unknown"),
-        key_persons=key_persons,
-        investment_context=holding.get("investment_context", "No context provided."),
+        ticker=ticker,
+        holding_type=holding.get("asset_type", "unknown"),
+        key_persons=key_people,
+        investment_context=investment_context,
         search_terms=search_terms,
         ticker_display=ticker_display,
         previously_reported_section=previously_reported_section,
@@ -359,9 +399,10 @@ def compile_memo(results: dict[str, list[tuple[dict, str]]], total_holdings: int
     lines.append("---")
     lines.append("")
 
-    # Holdings by category
-    for cat in CATEGORY_ORDER:
-        label = CATEGORY_LABELS.get(cat, cat)
+    # Holdings by asset type
+    rendered_labels = set()
+    for asset_type in ASSET_TYPE_ORDER:
+        label = ASSET_TYPE_LABELS.get(asset_type, asset_type)
         if label in results and results[label]:
             lines.append(f"# {label}")
             lines.append("")
@@ -370,10 +411,11 @@ def compile_memo(results: dict[str, list[tuple[dict, str]]], total_holdings: int
                 lines.append("")
             lines.append("---")
             lines.append("")
+            rendered_labels.add(label)
 
-    # Pick up any extra categories
+    # Pick up any extra labels not in the standard order
     for label, entries in results.items():
-        if label not in CATEGORY_LABELS.values() and entries:
+        if label not in rendered_labels and entries:
             lines.append(f"# {label}")
             lines.append("")
             for holding, text in entries:
@@ -414,31 +456,32 @@ def compile_executive_summary(results: dict[str, list[tuple[dict, str]]], total_
     lines.append("---")
     lines.append("")
 
-    for cat in CATEGORY_ORDER:
-        label = CATEGORY_LABELS.get(cat, cat)
+    rendered_labels = set()
+    for asset_type in ASSET_TYPE_ORDER:
+        label = ASSET_TYPE_LABELS.get(asset_type, asset_type)
         if label in results and results[label]:
             lines.append(f"## {label}")
             lines.append("")
             for holding, text in results[label]:
                 name = holding["holding_name"]
-                ticker = holding.get("ticker") or "Private"
+                ticker = get_ticker_display(holding)
                 lines.append(f"**{name} ({ticker})**")
-                # Extract key developments as bullets
                 bullets = _extract_development_bullets(text)
                 for bullet in bullets:
                     lines.append(f"- {bullet}")
                 lines.append("")
             lines.append("---")
             lines.append("")
+            rendered_labels.add(label)
 
-    # Pick up extra categories
+    # Pick up extra labels
     for label, entries in results.items():
-        if label not in CATEGORY_LABELS.values() and entries:
+        if label not in rendered_labels and entries:
             lines.append(f"## {label}")
             lines.append("")
             for holding, text in entries:
                 name = holding["holding_name"]
-                ticker = holding.get("ticker") or "Private"
+                ticker = get_ticker_display(holding)
                 lines.append(f"**{name} ({ticker})**")
                 bullets = _extract_development_bullets(text)
                 for bullet in bullets:
@@ -652,11 +695,20 @@ def main():
     portfolio = load_portfolio(PORTFOLIO_FILE)
     all_holdings = flatten_holdings(portfolio)
     total_holdings = len(all_holdings)
-    log.info("Loaded %d holdings across %d categories.", total_holdings, len(portfolio))
+    log.info("Loaded %d holdings (schema v%s).", total_holdings, portfolio.get("version", "1"))
 
     # Filter holdings based on flags
     if args.holding:
-        match = [(cat, h) for cat, h in all_holdings if args.holding.lower() in h["holding_name"].lower()]
+        query = args.holding.lower()
+        match = []
+        for asset_type, h in all_holdings:
+            searchable = [
+                h.get("holding_name", ""),
+                h.get("display_name", ""),
+                h.get("holding_id", ""),
+            ] + h.get("aliases", [])
+            if any(query in s.lower() for s in searchable):
+                match.append((asset_type, h))
         if not match:
             log.error("No holding found matching '%s'.", args.holding)
             sys.exit(1)
@@ -683,9 +735,9 @@ def main():
     results: dict[str, list[tuple[dict, str]]] = {}
     skipped = 0
 
-    for i, (category, holding) in enumerate(all_holdings, 1):
+    for i, (asset_type, holding) in enumerate(all_holdings, 1):
         name = holding["holding_name"]
-        ticker = holding.get("ticker") or "Private"
+        ticker = get_ticker_display(holding)
         prior_items = get_prior_items(memory, name) if use_memory else []
         if prior_items:
             log.info("[%d/%d] Processing: %s (%s) [%d prior items in memory]...",
@@ -696,7 +748,7 @@ def main():
         try:
             response_text = query_holding(client, holding, prior_items=prior_items)
         except Exception as e:
-            log.error("[%d/%d] FAILED: %s — %s", i, len(all_holdings), name, e)
+            log.error("[%d/%d] FAILED: %s -- %s", i, len(all_holdings), name, e)
             continue
 
         if response_text is None:
@@ -705,7 +757,7 @@ def main():
             continue
 
         log.info("[%d/%d] Material updates found: %s", i, len(all_holdings), name)
-        label = CATEGORY_LABELS.get(category, category)
+        label = ASSET_TYPE_LABELS.get(asset_type, asset_type)
         if label not in results:
             results[label] = []
         results[label].append((holding, response_text))

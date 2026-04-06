@@ -67,21 +67,23 @@ All runs automatically save to the `archive/` directory.
 
 ## Portfolio
 
-Holdings are defined in `portfolio_combined.json` — 57 holdings across 6 categories:
+Holdings are defined in `portfolio_combined.json` (v2 schema) — 57 holdings across 5 asset types:
 
 - **Public Equities** (9) — individual stocks and ETFs
 - **Evergreen Funds** (7) — open-ended fund allocations
-- **Drawdown Funds** (13) — committed capital vehicles
-- **Direct Investments** (21) — private company positions
+- **Drawdown Funds** (14) — committed capital vehicles
+- **Direct Investments** (20) — private company positions
 - **Special Situations** (7) — liquidation prefs, barrels, co-investments
+
+Each holding includes structured fields for investment context, key people, monitoring profile, search configuration, and workflow flags.
 
 ## How it works
 
-1. Reads all holdings from `portfolio_combined.json`
+1. Reads all holdings from `portfolio_combined.json` (v2 schema with taxonomy, global defaults, and flat holdings array)
 2. For each holding (sequentially, one at a time), calls Claude Sonnet 4.6 with web search enabled
 3. The prompt instructs Claude to act as a senior investment analyst and only report material, actionable developments
 4. Holdings with no material developments are omitted from the memo
-5. Results are compiled into a formatted memo with consolidated action items, grouped by category
+5. Results are compiled into a formatted memo with consolidated action items, grouped by asset type
 6. Memo is emailed via SendGrid and archived locally
 
 ## Notes
