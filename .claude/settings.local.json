@@ -32,7 +32,11 @@
       "Bash(cp portfolio_combined.json portfolio_combined_v1_backup.json)",
       "Bash(cp portfolio_combined_v2.json portfolio_combined.json)",
       "Bash(python weekly_memo.py --test --holding \"IAMGOLD\" --no-email --no-memory)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(python -c \"import json; json.load\\(open\\(''portfolio_combined.json''\\)\\); print\\(''JSON valid''\\)\")",
+      "WebFetch(domain:www.waverleycapital.com)",
+      "Bash(python -c \"import json; f=open\\(''portfolio_combined.json'',''r''\\); d=json.load\\(f\\); h=[x for x in d[''holdings''] if x[''holding_id'']==''brisas_holdings''][0]; print\\(''identifiers:'', h[''identifiers'']\\); print\\(''aliases:'', h[''aliases'']\\); print\\(''last_updated:'', h.get\\(''last_updated''\\)\\); print\\(''key_people count:'', len\\(h[''key_people'']\\)\\); print\\(''source_domains:'', h[''search_config''][''preferred_source_domains''][:3], ''...''\\)\")",
+      "WebFetch(domain:provensoftware.com)"
     ]
   }
 }
