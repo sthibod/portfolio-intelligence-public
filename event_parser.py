@@ -1,0 +1,220 @@
+"""
+Event parser — extracts structured JSON events and markdown from raw Claude
+responses.
+
+The response format is: a fenced ```json block with structured events,
+followed by the standard markdown briefing. The parser gracefully handles
+malformed JSON by falling back to markdown-only output.
+"""
+
+import json
+import logging
+import re
+from dataclasses import dataclass, field
+
+log = logging.getLogger(__name__)
+
+
+# ---------------------------------------------------------------------------
+# Data models
+# ---------------------------------------------------------------------------
+@dataclass
+class Source:
+    """A source reference for a structured event."""
+
+    url: str
+    source_name: str
+    source_type: str  # primary, regulatory, major_financial_press, etc.
+
+
+@dataclass
+class StructuredEvent:
+    """A single structured event extracted from a holding's research response."""
+
+    holding_id: str
+    event_type: str
+    title: str
+    event_date: str | None
+    summary: str
+    people: list[str]
+    sources: list[Source]
+    materiality_score: float
+    novelty_score: float
+    confidence_score: float
+    reason: str
+    status: str  # "new", "ongoing", "escalated"
+    recommended_action: str | None = None
+
+    def to_dict(self) -> dict:
+        """Serialize to a JSON-compatible dict."""
+        return {
+            "holding_id": self.holding_id,
+            "event_type": self.event_type,
+            "title": self.title,
+            "event_date": self.event_date,
+            "summary": self.summary,
+            "people": self.people,
+            "sources": [
+                {
+                    "url": s.url,
+                    "source_name": s.source_name,
+                    "source_type": s.source_type,
+                }
+                for s in self.sources
+            ],
+            "materiality_score": self.materiality_score,
+            "novelty_score": self.novelty_score,
+            "confidence_score": self.confidence_score,
+            "reason": self.reason,
+            "status": self.status,
+            "recommended_action": self.recommended_action,
+        }
+
+
+@dataclass
+class ParsedResult:
+    """Result of parsing a raw Claude response."""
+
+    events: list[StructuredEvent] = field(default_factory=list)
+    markdown: str = ""
+    parse_errors: list[str] = field(default_factory=list)
+    no_material: bool = False
+
+
+# ---------------------------------------------------------------------------
+# Parser
+# ---------------------------------------------------------------------------
+def _extract_json_block(text: str) -> tuple[str | None, str]:
+    """
+    Extract the first fenced ```json ... ``` block from text.
+    Returns (json_string, remaining_text). If no block found, returns (None, text).
+    """
+    pattern = r"```json\s*\n(.*?)```"
+    match = re.search(pattern, text, re.DOTALL)
+    if match:
+        json_str = match.group(1).strip()
+        # Remove the JSON block from the text to get the markdown
+        remaining = text[: match.start()] + text[match.end() :]
+        return json_str, remaining.strip()
+    return None, text
+
+
+def _parse_event_dict(raw: dict, holding_id: str) -> StructuredEvent:
+    """Parse a single event dict into a StructuredEvent."""
+    sources = []
+    for s in raw.get("sources", []):
+        if isinstance(s, dict):
+            sources.append(
+                Source(
+                    url=s.get("url", ""),
+                    source_name=s.get("source_name", ""),
+                    source_type=s.get("source_type", "low_confidence"),
+                )
+            )
+
+    return StructuredEvent(
+        holding_id=holding_id,
+        event_type=raw.get("event_type", "operational_update"),
+        title=raw.get("title", "Untitled event")[:120],
+        event_date=raw.get("event_date"),
+        summary=raw.get("summary", ""),
+        people=raw.get("people", []),
+        sources=sources,
+        materiality_score=_clamp(raw.get("materiality_score", 0.5)),
+        novelty_score=_clamp(raw.get("novelty_score", 0.5)),
+        confidence_score=_clamp(raw.get("confidence_score", 0.5)),
+        reason=raw.get("reason", ""),
+        status=raw.get("status", "new"),
+        recommended_action=raw.get("recommended_action"),
+    )
+
+
+def _clamp(value, low=0.0, high=1.0) -> float:
+    """Clamp a numeric value to [low, high]."""
+    try:
+        v = float(value)
+        return max(low, min(high, v))
+    except (TypeError, ValueError):
+        return 0.5
+
+
+def parse_response(raw_text: str, holding_id: str) -> ParsedResult:
+    """
+    Parse a raw Claude response into structured events and markdown.
+
+    Expects the response to contain a ```json block with an array of events,
+    followed by markdown. Gracefully handles missing or malformed JSON.
+    """
+    result = ParsedResult()
+
+    if not raw_text:
+        result.no_material = True
+        return result
+
+    if "NO MATERIAL DEVELOPMENTS" in raw_text.upper():
+        result.no_material = True
+        # Still try to extract any JSON that might be present (e.g., empty array)
+        json_str, markdown = _extract_json_block(raw_text)
+        result.markdown = markdown
+        return result
+
+    # Extract JSON block
+    json_str, markdown = _extract_json_block(raw_text)
+    result.markdown = markdown
+
+    if json_str is None:
+        result.parse_errors.append(
+            f"[{holding_id}] No ```json block found in response. "
+            f"Using markdown-only output."
+        )
+        # Use the full text as markdown
+        result.markdown = raw_text
+        return result
+
+    # Parse JSON
+    try:
+        events_raw = json.loads(json_str)
+    except json.JSONDecodeError as e:
+        result.parse_errors.append(
+            f"[{holding_id}] Malformed JSON in response: {e}. "
+            f"Using markdown-only output."
+        )
+        # Fall back to full text as markdown
+        result.markdown = raw_text
+        return result
+
+    if not isinstance(events_raw, list):
+        result.parse_errors.append(
+            f"[{holding_id}] JSON block is not an array. Got {type(events_raw).__name__}. "
+            f"Using markdown-only output."
+        )
+        result.markdown = raw_text
+        return result
+
+    # Parse individual events
+    for i, raw_event in enumerate(events_raw):
+        if not isinstance(raw_event, dict):
+            result.parse_errors.append(
+                f"[{holding_id}] Event {i} is not a dict, skipping."
+            )
+            continue
+        try:
+            event = _parse_event_dict(raw_event, holding_id)
+            result.events.append(event)
+        except Exception as e:
+            result.parse_errors.append(
+                f"[{holding_id}] Failed to parse event {i}: {e}"
+            )
+
+    if result.parse_errors:
+        for err in result.parse_errors:
+            log.warning(err)
+
+    log.debug(
+        "Parsed %d events for %s (%d parse errors)",
+        len(result.events),
+        holding_id,
+        len(result.parse_errors),
+    )
+
+    return result

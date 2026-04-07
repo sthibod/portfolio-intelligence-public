@@ -237,15 +237,18 @@
 
   <div class="flow">
 
-    <!-- Step 1: Input -->
+    <!-- Step 1: Load + Validate -->
     <div class="step phase-input">
       <div class="step-number">STEP 1</div>
-      <h3><span class="icon">&#128218;</span> Load Portfolio Holdings</h3>
+      <h3><span class="icon">&#128218;</span> Load, Validate &amp; Parse Holdings Config</h3>
       <div class="details">
         <ul>
           <li>Read <span class="tech">portfolio_combined.json</span> (v2 schema) &mdash; 57 holdings across 5 asset types</li>
-          <li>Each holding includes: identifiers, key people, structured investment context, monitoring profile, search config</li>
-          <li>Holdings ordered by asset type: Public Equities, Evergreen Funds, Drawdown Funds, Direct Investments, Special Situations</li>
+          <li>Schema validation: required fields, enum enforcement, unique IDs &mdash; fail fast on errors</li>
+          <li>Normalize arrays (dedup, strip whitespace, defaults)</li>
+          <li>Parse each holding into typed <span class="tech">HoldingConfig</span> objects that drive the pipeline</li>
+          <li>Filter to active holdings with <code>include_in_weekly_run: true</code></li>
+          <li><strong>Modules:</strong> <span class="tech">config_loader.py</span> <span class="tech">schema_validation.py</span></li>
         </ul>
       </div>
     </div>
@@ -255,13 +258,13 @@
     <!-- Step 2: Memory -->
     <div class="step phase-memory">
       <div class="step-number">STEP 2</div>
-      <h3><span class="icon">&#129504;</span> Load Memory (Week-over-Week Dedup)</h3>
+      <h3><span class="icon">&#129504;</span> Load Memory (Dual System)</h3>
       <div class="details">
         <ul>
-          <li>Read <span class="tech">memo_memory.json</span> &mdash; previously reported items per holding</li>
-          <li>Auto-expire entries older than 30 days so stale items don't suppress recurring news</li>
-          <li>Prior items are injected into each holding's research prompt: <em>"do not repeat unless there is a material update"</em></li>
-          <li>First run has no memory &mdash; full coverage. Subsequent runs focus on <strong>new developments only</strong></li>
+          <li><strong>Event memory</strong> <span class="tech">event_memory.json</span> &mdash; fingerprint-based structured event dedup (60-day expiry)</li>
+          <li><strong>Legacy memory</strong> <span class="tech">memo_memory.json</span> &mdash; one-liner prompt injection (30-day expiry, secondary guardrail)</li>
+          <li>Event memory classifies each event: <code>new</code>, <code>duplicate</code>, <code>update</code>, <code>escalation</code></li>
+          <li><strong>Module:</strong> <span class="tech">memory_manager.py</span></li>
         </ul>
       </div>
     </div>
@@ -271,39 +274,62 @@
     <!-- Step 3: Research -->
     <div class="step phase-research">
       <div class="step-number">STEP 3</div>
-      <h3><span class="icon">&#128270;</span> AI-Powered Research (per holding)</h3>
+      <h3><span class="icon">&#128270;</span> Holdings-Driven Research (per holding)</h3>
       <div class="details">
         <ul>
-          <li>For each holding, call <span class="tech">Claude API</span> with <span class="tech">Web Search</span> enabled</li>
-          <li>System prompt: senior investment analyst persona &mdash; only report thesis-relevant, material developments</li>
-          <li>Searches for: SEC filings, earnings, M&A, key person activity, regulatory actions, insider transactions</li>
-          <li>Holdings with no material developments are automatically filtered out</li>
-          <li>Rate-limited: 5s delay between calls, exponential backoff on 429s</li>
+          <li><strong>Strategy routing:</strong> each holding's <code>search_strategy</code> selects a prompt profile (public_equity, fund, private_company, special_situation)</li>
+          <li>Prompt assembled deterministically from HoldingConfig: search terms, exclude terms, disambiguation, key people, event priorities, source domains</li>
+          <li>Call <span class="tech">Claude API (Sonnet)</span> with <span class="tech">Web Search</span> &mdash; returns structured JSON events + markdown briefing</li>
+          <li>Parse response: extract <code>```json</code> block into <span class="tech">StructuredEvent</span> objects; preserve markdown for memo rendering</li>
+          <li>Graceful fallback if JSON malformed &mdash; markdown-only output still works</li>
+          <li>Rate-limited: 5s delay between calls, exponential backoff on 429s, per-holding failure isolation</li>
         </ul>
         <div class="loop-badge">
-          &#128260; Loops through all 57 holdings sequentially (~20 min total runtime)
+          &#128260; Loops through all active holdings sequentially (~20 min total runtime)
         </div>
+        <ul style="margin-top: 8px;">
+          <li><strong>Modules:</strong> <span class="tech">query_builder.py</span> <span class="tech">research_client.py</span> <span class="tech">event_parser.py</span></li>
+        </ul>
       </div>
     </div>
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 4: Compile (split) -->
+    <!-- Step 4: Event Selection -->
+    <div class="step phase-research">
+      <div class="step-number">STEP 4</div>
+      <h3><span class="icon">&#9878;</span> Event Selection &amp; Dedup</h3>
+      <div class="details">
+        <ul>
+          <li>Classify each structured event against event memory (fingerprint match)</li>
+          <li>Apply deterministic inclusion rules: materiality &ge; 0.4, confidence &ge; 0.3</li>
+          <li>Suppress duplicates; allow updates and escalations</li>
+          <li>Always include priority event types (litigation, regulatory, exec changes)</li>
+          <li>Elevate events tied to high-priority key people (lower materiality bar)</li>
+          <li>Log every inclusion/exclusion decision with reason</li>
+          <li><strong>Module:</strong> <span class="tech">event_selector.py</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div></div>
+
+    <!-- Step 5: Compile (split) -->
     <div class="split-row">
       <div class="step phase-output">
-        <div class="step-number">STEP 4a</div>
+        <div class="step-number">STEP 5a</div>
         <h3><span class="icon">&#128203;</span> Executive Summary</h3>
         <div class="details">
           <ul>
             <li><strong>Audience:</strong> Principal</li>
             <li>Concise bullet points only</li>
-            <li>Key developments per holding</li>
+            <li>Rendered from selected events</li>
             <li>No action items or key person details</li>
           </ul>
         </div>
       </div>
       <div class="step phase-output">
-        <div class="step-number">STEP 4b</div>
+        <div class="step-number">STEP 5b</div>
         <h3><span class="icon">&#128209;</span> Investment Team Memo</h3>
         <div class="details">
           <ul>
@@ -315,34 +341,40 @@
         </div>
       </div>
     </div>
+    <div class="details" style="text-align: center; margin-top: 4px; font-size: 12px; color: #6b7280;">
+      <strong>Module:</strong> <span class="tech">memo_renderer.py</span> &mdash; memo generation is downstream of event selection
+    </div>
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 5: Memory update -->
+    <!-- Step 6: Memory update -->
     <div class="step phase-memory">
-      <div class="step-number">STEP 5</div>
+      <div class="step-number">STEP 6</div>
       <h3><span class="icon">&#128190;</span> Update Memory</h3>
       <div class="details">
         <ul>
-          <li>Call <span class="tech">Claude API</span> to summarize each holding's reported items into short one-liners</li>
-          <li>Merge new items with existing memory &mdash; no duplicates</li>
-          <li>Save updated <span class="tech">memo_memory.json</span> for next week's run</li>
+          <li>Update <span class="tech">event_memory.json</span> with new/updated event fingerprints, timestamps, and status</li>
+          <li>Update <span class="tech">memo_memory.json</span> (legacy) &mdash; summarize reported items into one-liners via Claude</li>
+          <li>Both memory systems maintained until structured event memory proves reliable</li>
         </ul>
       </div>
     </div>
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 6: Deliver -->
+    <!-- Step 7: Deliver -->
     <div class="step phase-deliver">
-      <div class="step-number">STEP 6</div>
-      <h3><span class="icon">&#128232;</span> Deliver &amp; Archive</h3>
+      <div class="step-number">STEP 7</div>
+      <h3><span class="icon">&#128232;</span> Deliver, Archive &amp; Log</h3>
       <div class="details">
         <ul>
           <li>Convert both memos to HTML via built-in markdown renderer</li>
           <li>Send two emails via <span class="tech">SendGrid API</span> to all recipients</li>
-          <li>Archive both memos locally as timestamped Markdown files</li>
+          <li>Archive memos locally as timestamped Markdown</li>
+          <li>Write run artifacts to <span class="tech">runs/{timestamp}/</span>: raw responses, parsed events, selected events, run log</li>
+          <li>Structured run summary: success/failure counts, event stats, per-holding logs</li>
           <li>Automated via <span class="tech">GitHub Actions</span> &mdash; runs every Friday at 3:00 PM ET</li>
+          <li><strong>Module:</strong> <span class="tech">delivery.py</span></li>
         </ul>
       </div>
     </div>
@@ -352,9 +384,10 @@
   <!-- Tech stack bar -->
   <div style="margin-top: 48px; text-align: center;">
     <div style="display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Python</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Python (10 modules)</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Claude API (Sonnet)</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Web Search Tool</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Structured Events</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">SendGrid</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">GitHub Actions</span>
     </div>

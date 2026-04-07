@@ -51,7 +51,7 @@ jobs:
           if [ -n "${{ github.event.inputs.single_holding }}" ]; then
             ARGS="$ARGS --holding '${{ github.event.inputs.single_holding }}'"
           fi
-          python weekly_memo.py $ARGS --output memo_output.md
+          python main.py $ARGS --output memo_output.md
 
       - name: Upload memo artifact
         if: always()
@@ -59,4 +59,12 @@ jobs:
         with:
           name: weekly-memo-${{ github.run_number }}
           path: memo_output.md
+          retention-days: 90
+
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run-artifacts-${{ github.run_number }}
+          path: runs/
           retention-days: 90

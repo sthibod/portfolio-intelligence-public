@@ -3,8 +3,12 @@
 Weekly Portfolio Intelligence Memo Generator
 Muir Station Capital — Family Office
 
-Reads portfolio holdings, searches for material developments via Claude API
-with web search, compiles a formatted memo, and emails via SendGrid.
+LEGACY ENTRYPOINT — preserved for backward compatibility.
+The new holdings-driven pipeline lives in main.py. This file delegates to it
+when run directly, but can still be imported for its original functions.
+
+To use the new pipeline: python main.py [args]
+To use the legacy pipeline: python weekly_memo.py --legacy [args]
 """
 
 import argparse
@@ -866,4 +870,10 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    # Delegate to new pipeline unless --legacy flag is passed
+    if "--legacy" in sys.argv:
+        sys.argv.remove("--legacy")
+        main()
+    else:
+        from main import main as new_main
+        new_main()

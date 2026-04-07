@@ -1,5 +1,9 @@
 .env
 archive/
+runs/
 __pycache__/
 *.pyc
 memo_output.md
+memo_output*.md
+memo_memory.json
+event_memory.json

@@ -1,0 +1,531 @@
+#!/usr/bin/env python3
+"""
+Holdings-Driven Portfolio Intelligence Pipeline
+Muir Station Capital — Family Office
+
+New primary entrypoint. Reads portfolio holdings config, validates schema,
+routes search strategy per holding, extracts structured events alongside
+markdown, applies event-aware dedup, and renders memos.
+
+Preserves existing memo output format while adding structured event layer
+and improved observability.
+"""
+
+import argparse
+import json
+import logging
+import os
+import sys
+import time
+import traceback
+from dataclasses import asdict, dataclass, field
+from datetime import datetime
+
+import anthropic
+
+# Pipeline modules
+from config_loader import (
+    HoldingConfig,
+    load_portfolio,
+    flatten_by_asset_type,
+    find_holdings,
+    ASSET_TYPE_LABELS,
+)
+from query_builder import build_prompt, SYSTEM_PROMPT
+from research_client import (
+    query_holding,
+    summarize_for_memory,
+)
+from event_parser import parse_response, StructuredEvent
+from memory_manager import (
+    load_event_memory,
+    save_event_memory,
+    classify_event,
+    update_event_memory,
+    load_legacy_memory,
+    get_prior_items,
+    update_legacy_memory,
+    save_legacy_memory,
+)
+from event_selector import select_events, SelectionThresholds
+from memo_renderer import (
+    HoldingResult,
+    compile_team_memo,
+    compile_executive_summary,
+)
+from delivery import send_memos, archive_memos, save_pdfs
+
+# ---------------------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------------------
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S",
+)
+log = logging.getLogger(__name__)
+
+# Suppress debug noise from HTTP libs
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
+
+# ---------------------------------------------------------------------------
+# Constants
+# ---------------------------------------------------------------------------
+INTER_CALL_DELAY = 5  # seconds between holdings
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+PORTFOLIO_FILE = os.path.join(BASE_DIR, "portfolio_combined.json")
+LEGACY_MEMORY_FILE = os.path.join(BASE_DIR, "memo_memory.json")
+EVENT_MEMORY_FILE = os.path.join(BASE_DIR, "event_memory.json")
+ARCHIVE_DIR = os.path.join(BASE_DIR, "archive")
+RUNS_DIR = os.path.join(BASE_DIR, "runs")
+
+
+# ---------------------------------------------------------------------------
+# Per-holding run log
+# ---------------------------------------------------------------------------
+@dataclass
+class HoldingRunLog:
+    holding_id: str
+    holding_name: str
+    start_time: str = ""
+    end_time: str = ""
+    search_strategy: str = ""
+    raw_response_success: bool = False
+    no_material: bool = False
+    candidate_event_count: int = 0
+    selected_event_count: int = 0
+    memory_dedup_decisions: dict = field(default_factory=dict)
+    omitted_reason: str | None = None
+    error: str | None = None
+    duration_seconds: float = 0.0
+
+
+# ---------------------------------------------------------------------------
+# Run artifact management
+# ---------------------------------------------------------------------------
+def create_run_dir(base: str) -> str:
+    """Create a timestamped run directory and return its path."""
+    timestamp = datetime.now().strftime("%Y-%m-%d_%H%M")
+    run_dir = os.path.join(base, timestamp)
+    os.makedirs(os.path.join(run_dir, "raw_responses"), exist_ok=True)
+    os.makedirs(os.path.join(run_dir, "parsed_events"), exist_ok=True)
+    return run_dir
+
+
+def save_run_config(run_dir: str, args, total_holdings: int, thresholds: SelectionThresholds):
+    """Save run configuration snapshot."""
+    config = {
+        "run_date": datetime.now().isoformat(),
+        "total_holdings": total_holdings,
+        "test_mode": getattr(args, "test", False),
+        "single_holding": getattr(args, "holding", None),
+        "dry_run": getattr(args, "dry_run", False),
+        "thresholds": {
+            "min_materiality": thresholds.min_materiality,
+            "min_confidence": thresholds.min_confidence,
+            "suppress_duplicates": thresholds.suppress_duplicates,
+        },
+    }
+    with open(os.path.join(run_dir, "run_config.json"), "w", encoding="utf-8") as f:
+        json.dump(config, f, indent=2)
+
+
+def save_run_summary(run_dir: str, holding_logs: list[HoldingRunLog], duration: float):
+    """Save structured run summary."""
+    processed = [h for h in holding_logs if h.error is None]
+    failed = [h for h in holding_logs if h.error is not None]
+    with_updates = [h for h in processed if not h.no_material and h.selected_event_count > 0]
+
+    total_events = sum(h.candidate_event_count for h in processed)
+    selected_events = sum(h.selected_event_count for h in processed)
+
+    summary = {
+        "run_date": datetime.now().isoformat(),
+        "total_holdings": len(holding_logs),
+        "processed": len(processed),
+        "with_updates": len(with_updates),
+        "no_material": len([h for h in processed if h.no_material]),
+        "failed": len(failed),
+        "failed_holdings": [h.holding_id for h in failed],
+        "duration_seconds": round(duration, 2),
+        "events_total": total_events,
+        "events_selected": selected_events,
+        "events_suppressed": total_events - selected_events,
+        "holding_logs": [
+            {
+                "holding_id": h.holding_id,
+                "holding_name": h.holding_name,
+                "search_strategy": h.search_strategy,
+                "success": h.error is None,
+                "no_material": h.no_material,
+                "candidate_events": h.candidate_event_count,
+                "selected_events": h.selected_event_count,
+                "dedup_decisions": h.memory_dedup_decisions,
+                "error": h.error,
+                "duration_seconds": h.duration_seconds,
+            }
+            for h in holding_logs
+        ],
+    }
+
+    with open(os.path.join(run_dir, "run_log.json"), "w", encoding="utf-8") as f:
+        json.dump(summary, f, indent=2, ensure_ascii=False)
+
+    # Console summary
+    log.info("=" * 60)
+    log.info("RUN SUMMARY")
+    log.info("  Total holdings: %d", len(holding_logs))
+    log.info("  Processed:      %d", len(processed))
+    log.info("  With updates:   %d", len(with_updates))
+    log.info("  No material:    %d", len([h for h in processed if h.no_material]))
+    log.info("  Failed:         %d", len(failed))
+    log.info("  Events found:   %d", total_events)
+    log.info("  Events selected:%d", selected_events)
+    log.info("  Duration:       %.1fs", duration)
+    if failed:
+        log.warning("  Failed holdings: %s", ", ".join(h.holding_id for h in failed))
+    log.info("=" * 60)
+
+
+# ---------------------------------------------------------------------------
+# Main pipeline
+# ---------------------------------------------------------------------------
+def main():
+    parser = argparse.ArgumentParser(
+        description="Holdings-Driven Portfolio Intelligence Pipeline"
+    )
+    parser.add_argument(
+        "--test", action="store_true", help="Process first 3 holdings only"
+    )
+    parser.add_argument(
+        "--holding", type=str, help="Process a single holding by name"
+    )
+    parser.add_argument(
+        "--no-email", action="store_true", help="Skip email delivery"
+    )
+    parser.add_argument("--output", type=str, help="Save team memo to file")
+    parser.add_argument(
+        "--no-memory", action="store_true", help="Skip memory loading/saving"
+    )
+    parser.add_argument(
+        "--reset-memory", action="store_true", help="Clear memory before run"
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Full pipeline but skip email and memory updates",
+    )
+    parser.add_argument(
+        "--skip-validation",
+        action="store_true",
+        help="Skip schema validation",
+    )
+    parser.add_argument(
+        "--run-dir", type=str, help="Override run artifact directory"
+    )
+    args = parser.parse_args()
+
+    # Load env
+    try:
+        from dotenv import load_dotenv
+
+        load_dotenv(override=True)
+    except ImportError:
+        pass
+
+    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    if not api_key:
+        log.error("ANTHROPIC_API_KEY not set.")
+        sys.exit(1)
+
+    sendgrid_key = os.environ.get("SENDGRID_API_KEY")
+    recipients_str = os.environ.get("MEMO_RECIPIENTS", "")
+    from_email = os.environ.get("MEMO_FROM_EMAIL", "")
+
+    if not args.no_email and not args.dry_run:
+        if not sendgrid_key or not recipients_str or not from_email:
+            log.error(
+                "Email config incomplete. Use --no-email or --dry-run to skip."
+            )
+            sys.exit(1)
+
+    recipients = [r.strip() for r in recipients_str.split(",") if r.strip()]
+
+    # -----------------------------------------------------------------------
+    # Phase 1: Load + validate + normalize portfolio
+    # -----------------------------------------------------------------------
+    log.info("Loading portfolio from %s", PORTFOLIO_FILE)
+    portfolio, configs = load_portfolio(
+        PORTFOLIO_FILE, skip_validation=args.skip_validation
+    )
+    configs = flatten_by_asset_type(configs)
+    total_holdings = len(configs)
+
+    # Filter by CLI args
+    if args.holding:
+        matches = find_holdings(configs, args.holding)
+        if not matches:
+            log.error("No holding found matching '%s'.", args.holding)
+            sys.exit(1)
+        configs = matches
+        log.info("Filtered to %d holding(s) matching '%s'.", len(matches), args.holding)
+    elif args.test:
+        configs = configs[:3]
+        log.info("Test mode: processing first 3 holdings only.")
+
+    # -----------------------------------------------------------------------
+    # Phase 2: Load memory systems
+    # -----------------------------------------------------------------------
+    use_memory = not args.no_memory and not args.dry_run
+
+    if args.reset_memory:
+        for path in [LEGACY_MEMORY_FILE, EVENT_MEMORY_FILE]:
+            if os.path.exists(path):
+                os.remove(path)
+                log.info("Cleared memory file: %s", path)
+
+    event_memory = load_event_memory(EVENT_MEMORY_FILE) if use_memory else {"last_run": None, "holdings": {}}
+    legacy_memory = load_legacy_memory(LEGACY_MEMORY_FILE) if use_memory else {"last_run": None, "holdings": {}}
+
+    if use_memory and event_memory["last_run"]:
+        log.info("Loaded event memory from %s.", event_memory["last_run"])
+    if use_memory and legacy_memory["last_run"]:
+        log.info("Loaded legacy memory from %s.", legacy_memory["last_run"])
+
+    # -----------------------------------------------------------------------
+    # Phase 3: Create run directory
+    # -----------------------------------------------------------------------
+    run_dir = args.run_dir or create_run_dir(RUNS_DIR)
+    os.makedirs(run_dir, exist_ok=True)
+    log.info("Run artifacts: %s", run_dir)
+
+    thresholds = SelectionThresholds()
+    save_run_config(run_dir, args, total_holdings, thresholds)
+
+    # -----------------------------------------------------------------------
+    # Phase 4: Process each holding
+    # -----------------------------------------------------------------------
+    client = anthropic.Anthropic(api_key=api_key)
+    results: dict[str, list[HoldingResult]] = {}
+    holding_logs: list[HoldingRunLog] = []
+    all_selected_events: list[dict] = []
+    run_start = time.time()
+
+    for i, config in enumerate(configs, 1):
+        run_log = HoldingRunLog(
+            holding_id=config.holding_id,
+            holding_name=config.holding_name,
+            search_strategy=config.search_strategy,
+        )
+        run_log.start_time = datetime.now().isoformat()
+        hold_start = time.time()
+
+        log.info(
+            "[%d/%d] Processing: %s (%s) [strategy=%s]",
+            i, len(configs), config.holding_name, config.ticker_display,
+            config.search_strategy,
+        )
+
+        try:
+            # Step A: Get legacy prior items for prompt injection
+            prior_items = (
+                get_prior_items(legacy_memory, config.holding_name)
+                if use_memory
+                else []
+            )
+            if prior_items:
+                log.info("  %d prior items in legacy memory", len(prior_items))
+
+            # Step B: Build prompt from config
+            user_prompt = build_prompt(config, prior_items=prior_items)
+
+            # Step C: Call Claude
+            raw_response = query_holding(
+                client, SYSTEM_PROMPT, user_prompt, config.holding_name
+            )
+            run_log.raw_response_success = True
+
+            # Save raw response
+            raw_path = os.path.join(
+                run_dir, "raw_responses", f"{config.holding_id}.txt"
+            )
+            with open(raw_path, "w", encoding="utf-8") as f:
+                f.write(raw_response.text)
+
+            if raw_response.no_material:
+                run_log.no_material = True
+                log.info("  No material developments.")
+                run_log.end_time = datetime.now().isoformat()
+                run_log.duration_seconds = round(time.time() - hold_start, 2)
+                holding_logs.append(run_log)
+                if i < len(configs):
+                    time.sleep(INTER_CALL_DELAY)
+                continue
+
+            # Step D: Parse structured events + markdown
+            parsed = parse_response(raw_response.text, config.holding_id)
+            run_log.candidate_event_count = len(parsed.events)
+
+            # Save parsed events
+            events_path = os.path.join(
+                run_dir, "parsed_events", f"{config.holding_id}.json"
+            )
+            with open(events_path, "w", encoding="utf-8") as f:
+                json.dump(
+                    [e.to_dict() for e in parsed.events],
+                    f,
+                    indent=2,
+                    ensure_ascii=False,
+                )
+
+            if parsed.parse_errors:
+                for err in parsed.parse_errors:
+                    log.warning("  Parse: %s", err)
+
+            # Step E: Classify events against memory
+            classifications = {}
+            dedup_counts = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
+            for event in parsed.events:
+                cls = classify_event(event, event_memory) if use_memory else "new"
+                classifications[event.title] = cls
+                dedup_counts[cls] = dedup_counts.get(cls, 0) + 1
+            run_log.memory_dedup_decisions = dedup_counts
+
+            # Step F: Select events via inclusion rules
+            selected, decisions = select_events(
+                parsed.events, config, classifications, thresholds
+            )
+            run_log.selected_event_count = len(selected)
+
+            # Use markdown from parsed response (or fallback to raw text)
+            markdown = parsed.markdown if parsed.markdown else raw_response.text
+
+            if selected or markdown:
+                log.info(
+                    "  %d/%d events selected, dedup: %s",
+                    len(selected), len(parsed.events), dedup_counts,
+                )
+
+                label = config.asset_type_label
+                if label not in results:
+                    results[label] = []
+                results[label].append(
+                    HoldingResult(config, selected, markdown)
+                )
+
+                # Collect for run artifact
+                for ev in selected:
+                    all_selected_events.append(ev.to_dict())
+
+                # Step G: Update event memory
+                if use_memory and selected:
+                    update_event_memory(
+                        event_memory, config.holding_id, selected, classifications
+                    )
+
+                # Step G2: Update legacy memory
+                if use_memory:
+                    new_items = summarize_for_memory(
+                        client, config.holding_name, markdown
+                    )
+                    update_legacy_memory(
+                        legacy_memory, config.holding_name, new_items
+                    )
+                    time.sleep(INTER_CALL_DELAY)
+            else:
+                run_log.no_material = True
+                log.info("  No material events after selection.")
+
+        except Exception as e:
+            run_log.error = f"{type(e).__name__}: {e}"
+            log.error(
+                "[%d/%d] FAILED: %s — %s",
+                i, len(configs), config.holding_name, e,
+            )
+            log.debug(traceback.format_exc())
+
+        run_log.end_time = datetime.now().isoformat()
+        run_log.duration_seconds = round(time.time() - hold_start, 2)
+        holding_logs.append(run_log)
+
+        # Pace API calls
+        if i < len(configs):
+            time.sleep(INTER_CALL_DELAY)
+
+    # -----------------------------------------------------------------------
+    # Phase 5: Compile memos
+    # -----------------------------------------------------------------------
+    update_count = sum(len(v) for v in results.values())
+    log.info("Compiling memos: %d holdings with updates.", update_count)
+
+    team_memo = compile_team_memo(results, total_holdings)
+    exec_summary = compile_executive_summary(results, total_holdings)
+
+    # -----------------------------------------------------------------------
+    # Phase 6: Save run artifacts
+    # -----------------------------------------------------------------------
+    # Selected events
+    with open(os.path.join(run_dir, "selected_events.json"), "w", encoding="utf-8") as f:
+        json.dump(all_selected_events, f, indent=2, ensure_ascii=False)
+
+    # Memos
+    with open(os.path.join(run_dir, "team_memo.md"), "w", encoding="utf-8") as f:
+        f.write(team_memo)
+    with open(os.path.join(run_dir, "executive_summary.md"), "w", encoding="utf-8") as f:
+        f.write(exec_summary)
+
+    # PDFs in run directory
+    save_pdfs(exec_summary, team_memo, run_dir)
+
+    # Run summary
+    run_duration = time.time() - run_start
+    save_run_summary(run_dir, holding_logs, run_duration)
+
+    # -----------------------------------------------------------------------
+    # Phase 7: Save memory
+    # -----------------------------------------------------------------------
+    if use_memory:
+        save_event_memory(EVENT_MEMORY_FILE, event_memory)
+        save_legacy_memory(LEGACY_MEMORY_FILE, legacy_memory)
+
+    # -----------------------------------------------------------------------
+    # Phase 8: Output + delivery
+    # -----------------------------------------------------------------------
+    if args.output:
+        with open(args.output, "w", encoding="utf-8") as f:
+            f.write(team_memo)
+        log.info("Team memo saved to %s", args.output)
+        exec_output = args.output.replace(".md", "_executive.md").replace(
+            ".html", "_executive.html"
+        )
+        if exec_output == args.output:
+            exec_output = args.output + "_executive"
+        with open(exec_output, "w", encoding="utf-8") as f:
+            f.write(exec_summary)
+        log.info("Executive summary saved to %s", exec_output)
+
+    if args.no_email or args.dry_run:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        print("\n=== EXECUTIVE SUMMARY ===\n")
+        print(exec_summary)
+        print("\n=== INVESTMENT TEAM MEMO ===\n")
+        print(team_memo)
+    else:
+        log.info("Sending memos to: %s", ", ".join(recipients))
+        try:
+            send_memos(
+                exec_summary, team_memo, sendgrid_key, from_email, recipients
+            )
+        except Exception as e:
+            log.error("Email delivery failed: %s", e)
+            sys.exit(1)
+
+    # Archive
+    archive_memos(exec_summary, team_memo, ARCHIVE_DIR)
+
+    log.info("Pipeline complete. Run artifacts: %s", run_dir)
+
+
+if __name__ == "__main__":
+    main()
