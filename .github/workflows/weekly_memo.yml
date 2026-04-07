@@ -2,12 +2,22 @@ name: Weekly Portfolio Memo
 
 on:
   schedule:
-    # Every Friday at 3:00 PM Eastern (7:00 PM UTC / 19:00 UTC)
-    # Note: during EDT (Mar-Nov) this fires at 3 PM ET; during EST (Nov-Mar) at 2 PM ET.
-    # Adjust to "0 20 * * 5" if you want 3 PM EST year-round.
-    - cron: "0 19 * * 5"
+    # Every Thursday at 1:00 AM Eastern (5:00 AM UTC during EDT Mar-Nov)
+    # During EST (Nov-Mar) this fires at midnight ET. Adjust to "0 6 * * 4"
+    # if you want 1 AM EST year-round.
+    - cron: "0 5 * * 4"
   workflow_dispatch:
     inputs:
+      recency_days:
+        description: "Override lookback window (days) for all holdings"
+        required: false
+        default: ""
+        type: string
+      reset_memory:
+        description: "Clear all memory files before run (fresh start)"
+        required: false
+        default: "false"
+        type: boolean
       test_mode:
         description: "Run in test mode (first 3 holdings only)"
         required: false
@@ -18,11 +28,16 @@ on:
         required: false
         default: ""
         type: string
+      max_followups:
+        description: "Max second-pass follow-up queries (0 to disable)"
+        required: false
+        default: "15"
+        type: string
 
 jobs:
   generate-memo:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
 
     steps:
       - name: Checkout repository
@@ -34,7 +49,15 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
-      - name: Install dependencies
+      - name: Install system dependencies (WeasyPrint)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0 \
+            libcairo2 libgdk-pixbuf-2.0-0 libffi-dev \
+            libharfbuzz0b libharfbuzz-subset0
+
+      - name: Install Python dependencies
         run: pip install -r requirements.txt
 
       - name: Run memo generator
@@ -44,21 +67,44 @@ jobs:
           MEMO_RECIPIENTS: ${{ secrets.MEMO_RECIPIENTS }}
           MEMO_FROM_EMAIL: ${{ secrets.MEMO_FROM_EMAIL }}
         run: |
-          ARGS=""
+          ARGS="--output memo_output.md"
+
+          # Test mode
           if [ "${{ github.event.inputs.test_mode }}" = "true" ]; then
             ARGS="$ARGS --test"
           fi
+
+          # Single holding
           if [ -n "${{ github.event.inputs.single_holding }}" ]; then
             ARGS="$ARGS --holding '${{ github.event.inputs.single_holding }}'"
           fi
-          python main.py $ARGS --output memo_output.md
+
+          # Reset memory
+          if [ "${{ github.event.inputs.reset_memory }}" = "true" ]; then
+            ARGS="$ARGS --reset-memory"
+          fi
+
+          # Recency days override
+          if [ -n "${{ github.event.inputs.recency_days }}" ]; then
+            ARGS="$ARGS --recency-days ${{ github.event.inputs.recency_days }}"
+          fi
+
+          # Max follow-ups
+          if [ -n "${{ github.event.inputs.max_followups }}" ]; then
+            ARGS="$ARGS --max-followups ${{ github.event.inputs.max_followups }}"
+          fi
+
+          echo "Running: python main.py $ARGS"
+          eval python main.py $ARGS
 
       - name: Upload memo artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: weekly-memo-${{ github.run_number }}
-          path: memo_output.md
+          path: |
+            memo_output.md
+            memo_output_executive.md
           retention-days: 90
 
       - name: Upload run artifacts

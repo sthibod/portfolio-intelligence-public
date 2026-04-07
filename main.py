@@ -238,6 +238,18 @@ def main():
         metavar="RUN_DIR",
         help="Resume a previous run — skip holdings that already have raw responses in the given run directory",
     )
+    parser.add_argument(
+        "--recency-days",
+        type=int,
+        default=None,
+        help="Override lookback window (days) for all holdings",
+    )
+    parser.add_argument(
+        "--max-followups",
+        type=int,
+        default=15,
+        help="Max second-pass follow-up queries (default: 15, 0 to disable)",
+    )
     args = parser.parse_args()
 
     # Load env
@@ -287,6 +299,12 @@ def main():
     elif args.test:
         configs = configs[:3]
         log.info("Test mode: processing first 3 holdings only.")
+
+    # Override recency days if specified
+    if args.recency_days is not None:
+        for c in configs:
+            c.recency_days = args.recency_days
+        log.info("Overriding lookback window to %d days for all holdings.", args.recency_days)
 
     # -----------------------------------------------------------------------
     # Phase 2: Load memory systems
@@ -613,11 +631,18 @@ def main():
                     # This looks resolvable — queue it
                     followup_queue.append((hr.config, ev, hr))
 
-        if followup_queue:
-            log.info(
-                "Second pass: %d resolvable action items to follow up on.",
-                len(followup_queue),
-            )
+        if followup_queue and args.max_followups > 0:
+            if len(followup_queue) > args.max_followups:
+                log.info(
+                    "Second pass: %d resolvable items found, capping at %d.",
+                    len(followup_queue), args.max_followups,
+                )
+                followup_queue = followup_queue[:args.max_followups]
+            else:
+                log.info(
+                    "Second pass: %d resolvable action items to follow up on.",
+                    len(followup_queue),
+                )
             for config, event, hr in followup_queue:
                 try:
                     followup_prompt = (
