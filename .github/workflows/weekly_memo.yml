@@ -6,6 +6,9 @@ on:
     # During EST (Nov-Mar) this fires at midnight ET. Adjust to "0 6 * * 4"
     # if you want 1 AM EST year-round.
     - cron: "0 5 * * 4"
+    # ONE-TIME: April 8, 2026 at 1:00 AM ET (5:00 AM UTC)
+    # REMOVE THIS LINE after the run completes.
+    - cron: "0 5 8 4 *"
   workflow_dispatch:
     inputs:
       recency_days:
@@ -60,6 +63,35 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
+      - name: Determine run parameters
+        id: params
+        run: |
+          # Defaults for scheduled (cron) runs
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            # Check if this is the one-time April 8 bootstrap run
+            TODAY=$(date -u +%m-%d)
+            if [ "$TODAY" = "04-08" ]; then
+              echo "recency_days=45" >> $GITHUB_OUTPUT
+              echo "reset_memory=true" >> $GITHUB_OUTPUT
+              echo "max_followups=15" >> $GITHUB_OUTPUT
+              echo "Detected one-time bootstrap run (April 8) — 45-day lookback, reset memory"
+            else
+              echo "recency_days=7" >> $GITHUB_OUTPUT
+              echo "reset_memory=false" >> $GITHUB_OUTPUT
+              echo "max_followups=15" >> $GITHUB_OUTPUT
+              echo "Standard weekly run — 7-day lookback"
+            fi
+            echo "test_mode=false" >> $GITHUB_OUTPUT
+            echo "single_holding=" >> $GITHUB_OUTPUT
+          else
+            # workflow_dispatch — use provided inputs
+            echo "recency_days=${{ github.event.inputs.recency_days }}" >> $GITHUB_OUTPUT
+            echo "reset_memory=${{ github.event.inputs.reset_memory }}" >> $GITHUB_OUTPUT
+            echo "max_followups=${{ github.event.inputs.max_followups }}" >> $GITHUB_OUTPUT
+            echo "test_mode=${{ github.event.inputs.test_mode }}" >> $GITHUB_OUTPUT
+            echo "single_holding=${{ github.event.inputs.single_holding }}" >> $GITHUB_OUTPUT
+          fi
+
       - name: Run memo generator
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -70,28 +102,28 @@ jobs:
           ARGS="--output memo_output.md"
 
           # Test mode
-          if [ "${{ github.event.inputs.test_mode }}" = "true" ]; then
+          if [ "${{ steps.params.outputs.test_mode }}" = "true" ]; then
             ARGS="$ARGS --test"
           fi
 
           # Single holding
-          if [ -n "${{ github.event.inputs.single_holding }}" ]; then
-            ARGS="$ARGS --holding '${{ github.event.inputs.single_holding }}'"
+          if [ -n "${{ steps.params.outputs.single_holding }}" ]; then
+            ARGS="$ARGS --holding '${{ steps.params.outputs.single_holding }}'"
           fi
 
           # Reset memory
-          if [ "${{ github.event.inputs.reset_memory }}" = "true" ]; then
+          if [ "${{ steps.params.outputs.reset_memory }}" = "true" ]; then
             ARGS="$ARGS --reset-memory"
           fi
 
           # Recency days override
-          if [ -n "${{ github.event.inputs.recency_days }}" ]; then
-            ARGS="$ARGS --recency-days ${{ github.event.inputs.recency_days }}"
+          if [ -n "${{ steps.params.outputs.recency_days }}" ]; then
+            ARGS="$ARGS --recency-days ${{ steps.params.outputs.recency_days }}"
           fi
 
           # Max follow-ups
-          if [ -n "${{ github.event.inputs.max_followups }}" ]; then
-            ARGS="$ARGS --max-followups ${{ github.event.inputs.max_followups }}"
+          if [ -n "${{ steps.params.outputs.max_followups }}" ]; then
+            ARGS="$ARGS --max-followups ${{ steps.params.outputs.max_followups }}"
           fi
 
           echo "Running: python main.py $ARGS"
