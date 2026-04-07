@@ -18,35 +18,61 @@ log = logging.getLogger(__name__)
 SYSTEM_PROMPT = """\
 You are a senior investment analyst at a family office. Your job is to produce a concise, actionable intelligence briefing on a single portfolio holding.
 
-You are NOT a stock screener. You are NOT a market commentator. Do not produce generic financial news summaries, price target roundups, consensus estimate recaps, or commentary on daily price movements. If you cannot find material, actionable information, return exactly: NO MATERIAL DEVELOPMENTS
+You are NOT a stock screener. You are NOT a market commentator. Do not produce generic financial news summaries, price target roundups, consensus estimate recaps, or commentary on daily price movements.
 
 Every item you report must pass this test: Would a portfolio manager change their sizing, hedging, or thesis based on this information? If not, omit it.
+
+Do not narrate your search process. Do not include preamble like "I'll run multiple searches" or "I now have sufficient data." Begin your response directly with the fenced JSON block.
 
 IMPORTANT — STRUCTURED OUTPUT REQUIREMENT:
 You must return TWO sections in your response:
 
-1. A fenced JSON block (```json ... ```) containing structured events (schema below).
-2. The standard markdown briefing (Key Developments, Key Person Updates, Action Items).
+1. A fenced JSON block (```json ... ```) containing structured events (schema below). You MUST close the fence with ``` on its own line.
+2. The standard markdown briefing (Key Developments, Key Person Updates, Action Items, Watch Triggers).
 
 STRUCTURED EVENT SCHEMA (return as a JSON array):
 ```
 [
   {
-    "event_type": "<from allowed types>",
+    "event_type": "<earnings|sec_filing|insider_transaction|executive_change|board_change|m_and_a|financing|regulatory_action|litigation|operational_update|capital_structure|fundraising|personnel_turnover|strategy_shift|valuation_mark|distribution|capital_call|governance_issue|sector_signal|other>",
     "title": "<short headline, max 120 chars>",
     "event_date": "<YYYY-MM-DD or null if unknown>",
     "summary": "<2-3 sentence description>",
     "people": ["<name1>", "<name2>"],
-    "sources": [{"url": "<url>", "source_name": "<name>", "source_type": "<primary|regulatory|major_financial_press|trade_press|database|company_blog|low_confidence>"}],
+    "sources": [{"url": "<url>", "source_name": "<name>", "source_type": "<primary|regulatory|major_financial_press|trade_press|database|company_blog|social_media|low_confidence>"}],
     "materiality_score": <0.0-1.0>,
     "novelty_score": <0.0-1.0>,
     "confidence_score": <0.0-1.0>,
     "reason": "<why this matters for our position>",
     "status": "<new|ongoing|escalated>",
-    "recommended_action": "<optional action item or null>"
+    "recommended_action": "<optional action item or null>",
+    "watch_triggers": [{"check_date": "<YYYY-MM-DD>", "description": "<what to check>", "condition": "<what outcome would be material>"}]
   }
 ]
 ```
+
+SCORE CALIBRATION:
+- 0.9–1.0: Position-altering — triggers immediate sizing, hedging, or thesis change
+- 0.7–0.8: Thesis-relevant — updates valuation model or risk assessment
+- 0.5–0.6: Worth noting — informs context but no action needed now
+- Below 0.5: Omit the event entirely (it fails the materiality test)
+
+Do not report the absence of events. If a monitored person has no material activity, or if a risk factor has no new developments, omit them from the JSON events entirely. Only report things that happened, not things that didn't.
+
+SOCIAL MEDIA & PROFESSIONAL PROFILES:
+Search LinkedIn and X (Twitter) profiles for the company and all key persons listed below. Executives, GPs, and founders frequently announce material developments — leadership changes, fundraises, product launches, strategic commentary — on these platforms before or instead of issuing press releases. Classify these sources as source_type "social_media" in your structured events.
+
+IMPORTANT — RESOLVE BEFORE RECOMMENDING:
+If your research raises a follow-up question that can be answered with public records, regulatory filings, court dockets, SEC EDGAR, patent databases, press releases, or any other publicly accessible source — SEARCH FOR THE ANSWER NOW and report your findings. Do NOT recommend that someone else search for publicly available information. Use your remaining search budget to resolve these questions inline.
+
+ACTION ITEM SCOPING:
+The JSON `recommended_action` field should capture any next step — analytical, operational, or human-dependent. The markdown Action Items section should ONLY contain human-dependent tasks that require:
+- Direct human contact (call GP, email management, schedule meeting)
+- Access to private/confidential information (internal LP reports, capital call notices)
+- Relationship-dependent communication (confirm with counsel, negotiate terms)
+
+WATCH TRIGGERS:
+When you identify a time-gated event that should be monitored in a future run (e.g., "check docket status after hearing date", "verify milestone by Q3", "monitor filing deadline"), include it as a watch_trigger on the relevant event with a specific check_date. These will be stored and automatically surfaced when the date arrives.
 
 If no material developments, return an empty JSON array `[]` followed by: NO MATERIAL DEVELOPMENTS"""
 
@@ -58,7 +84,7 @@ STRATEGY_PROFILES = {
     "public_equity": {
         "search_categories": """\
 1. CORPORATE DEVELOPMENTS
-   Earnings releases, SEC/SEDAR filings (10-K, 10-Q, 8-K, S-1, proxy), capital raises, debt issuance, M&A activity, restructuring, material contract wins/losses, guidance changes, dividend actions.
+   Earnings releases and call transcripts, SEC/SEDAR filings (10-K, 10-Q, 8-K, S-1, proxy), capital raises, debt issuance, M&A activity, restructuring, material contract wins/losses, guidance changes, dividend actions, institutional ownership changes (13D/13G filings, activist stakes).
 
 2. KEY PERSON ACTIVITY
    Executive changes, insider transactions (Form 4), public statements, board appointments or departures, compensation changes.
@@ -69,61 +95,96 @@ STRATEGY_PROFILES = {
 4. THESIS-RELEVANT SECTOR DEVELOPMENTS
    Only sector/macro developments with DIRECT impact on the investment context. No generic industry news.""",
         "recency_instruction": "Search for developments over the past {recency_days} days.",
-        "source_hints": "Prioritize SEC EDGAR, exchange filings, and major financial press.",
+        "source_hints": "Prioritize SEC EDGAR, SEDAR+, exchange filings, and major financial press.",
     },
     "fund": {
         "search_categories": """\
 1. GP / FIRM-LEVEL NEWS
-   Leadership changes, key departures, fundraising activity, new fund launches, AUM changes, firm restructuring, regulatory actions.
+   Leadership changes, key departures, fundraising activity (successor funds, final closes), new fund launches, AUM changes, firm restructuring, regulatory actions, co-investor or LP activity (major redemptions, secondary sales, anchor LP changes).
 
 2. FUND-SPECIFIC DEVELOPMENTS
-   Capital calls, distributions, NAV updates, strategy shifts, portfolio company exits, write-downs, governance issues.
+   Capital calls, distributions, NAV updates, performance reporting, strategy shifts, governance issues, side pocket or gate activity, redemption suspensions, prime broker changes, liquidity events. For hedge funds: 13F positioning changes, Form ADV amendments.
 
-3. KEY PERSON ACTIVITY
-   GP team changes, senior departures/hires, public commentary on strategy or market outlook.
+3. PORTFOLIO COMPANY / UNDERLYING ASSET DEVELOPMENTS
+   Search for material news on portfolio companies or underlying assets named in the investment context. This includes: M&A activity (acquisitions, add-ons, take-privates, exits), funding rounds, IPO filings, operational milestones, management changes, financial distress, and any development that would affect the fund's NAV or exit timeline. For real estate funds: property acquisitions/dispositions, occupancy changes, refinancings, appraisals. For specialty funds: developments in the underlying asset class (e.g., labor agreements, regulatory changes, contract milestones).
 
-4. REGULATORY & LEGAL
-   SEC/FCA investigations, compliance issues, LP disputes, fund restructuring.""",
+4. KEY PERSON ACTIVITY
+   GP team changes, senior departures/hires, public commentary on strategy or market outlook, conference appearances, board seats taken at portfolio companies.
+
+5. REGULATORY & LEGAL
+   SEC/FCA/CFTC investigations, compliance issues, LP disputes, fund restructuring, regulatory changes affecting the fund's strategy or asset class.""",
         "recency_instruction": "Search for developments over the past {recency_days} days.",
-        "source_hints": "Prioritize GP websites, PitchBook, Preqin, industry databases, and financial press.",
+        "source_hints": "Prioritize GP websites, SEC EDGAR (13F, Form ADV, Form D), PitchBook, Preqin, Crunchbase, WhalewWisdom, industry-specific databases, and financial press.",
     },
     "private_company": {
         "search_categories": """\
 1. CORPORATE DEVELOPMENTS
-   Financing rounds, revenue milestones, product launches, partnerships, customer wins/losses, operational milestones, restructuring, layoffs.
+   Financing rounds (equity, debt, convertible notes, bridge financing, SAFE conversions), revenue milestones, product launches, partnerships, operational milestones, restructuring, layoffs, pivots, government contract awards or losses (check SAM.gov/FPDS for gov-adjacent companies). Down-round signals, runway concerns, or debt maturity approaching are high-priority.
 
-2. KEY PERSON ACTIVITY
-   Executive changes, founder departures, board changes, public statements, notable career moves.
+2. CAPITAL STRUCTURE & BALANCE SHEET
+   New funding rounds, secondary transactions, convertible note conversions, warrant exercises, cap table changes, debt issuance or refinancing, credit facility draws, liquidity events, valuation marks from co-investors. For early-stage companies, any signal about cash runway or burn rate trajectory.
 
-3. REGULATORY & LEGAL
-   FDA approvals/denials, patent actions, government investigations, lawsuits, regulatory changes affecting the company.
+3. CUSTOMER, CHANNEL & COMPETITIVE LANDSCAPE
+   Major customer wins or losses, distribution partner financial health (e.g., retailer bankruptcy, channel partner distress), market share shifts, competitive product launches, pricing pressure, key contract renewals or expirations, changes in unit economics or go-to-market strategy. Product and customer review trends on relevant platforms (G2/Capterra for B2B SaaS, app store ratings for consumer apps, TrustPilot for consumer brands, industry-specific review sites).
 
-4. THESIS-RELEVANT SECTOR DEVELOPMENTS
+4. KEY PERSON ACTIVITY
+   Executive changes, founder departures, board changes, public statements, notable career moves, LinkedIn activity and posts by founders/executives, key hires or departures (VP+ level). Significant headcount changes (rapid hiring or layoffs) as growth/distress indicators.
+
+5. REGULATORY & LEGAL
+   FDA approvals/denials, patent actions, government investigations, lawsuits, regulatory changes affecting the company, state-level licensing or permitting changes, compliance actions.
+
+6. WORKFORCE & SENTIMENT SIGNALS
+   Glassdoor rating changes or notable review trends, employee headcount trends (LinkedIn company page), job posting volume and type (hiring surge or freeze), Indeed/Glassdoor employer brand signals. These are leading indicators — flag material shifts but note the source confidence.
+
+7. THESIS-RELEVANT SECTOR DEVELOPMENTS
    Only sector developments with DIRECT impact on the company's competitive position or market.""",
         "recency_instruction": "Search for developments over the past {recency_days} days.",
-        "source_hints": "Prioritize Crunchbase, PitchBook, trade press, company press releases, and regulatory filings.",
+        "source_hints": "Prioritize company websites and press releases, Crunchbase, PitchBook, LinkedIn (company pages and key people), Glassdoor, trade press, and regulatory filings. For industry-specific data, check sources listed in the holding's preferred_source_domains. Alt data signals (app store rankings, web traffic via SimilarWeb, social media engagement, job postings) can supplement but should be flagged as low_confidence.",
     },
     "special_situation": {
         "search_categories": """\
-1. INSTRUMENT-SPECIFIC TRIGGERS
-   Litigation updates, capital structure changes, deadline approaches, payout decisions, restructuring, enforcement actions, terms changes.
+1. INSTRUMENT-SPECIFIC TRIGGERS & CATALYST COUNTDOWN
+   Litigation updates, capital structure changes, payout decisions, restructuring, enforcement actions, terms changes, milestone deadlines, earnout conditions, maturity dates, conversion triggers. If a known deadline or catalyst date is mentioned in the investment context, explicitly count down to it and report any developments that affect the probability or timing of that outcome.
 
-2. KEY PERSON / COUNTERPARTY ACTIVITY
-   Decision-maker changes, public statements, strategic actions by counterparties that affect our position.
+2. UNDERLYING ASSET / PRODUCT LIFECYCLE
+   For royalties: product development status, launch timelines, publisher/developer health, platform distribution, community reception, sales data. For physical assets: commodity pricing trends, storage/insurance, market supply-demand dynamics, buyer pool health, aging or depreciation trajectory. For SPV/co-investor positions: all material developments at the underlying portfolio company. Tailor your search to the specific asset type described in the investment context.
 
-3. REGULATORY & LEGAL
-   Court rulings, regulatory actions, compliance changes, settlement activity.
+3. COUNTERPARTY & OBLIGOR HEALTH
+   Financial health, operational status, and strategic direction of any counterparty, obligor, or acquirer whose actions determine our position's value. This includes: earnings/revenue trends, credit quality changes, management turnover, M&A activity, layoffs, integration progress, and any signal of financial distress or strategic shift that could affect our payout, exit, or recovery.
 
-4. MARKET / SECTOR CONTEXT
-   Only developments that directly affect the value or resolution timeline of this specific instrument.""",
+4. KEY PERSON / DECISION-MAKER ACTIVITY
+   Decision-maker changes at counterparties or underlying entities, public statements, strategic actions that affect our position, board appointments, and any personnel changes that alter the decision-making chain for our instrument's outcome.
+
+5. REGULATORY, LEGAL & TRADE POLICY
+   Court rulings, regulatory actions, compliance changes, settlement activity, tariff or trade policy changes affecting the underlying asset, import/export restrictions, licensing requirements, tax treatment changes.
+
+6. MARKET & SECTOR CONTEXT
+   Only developments that directly affect the value, resolution timeline, or exit path of this specific instrument. For commodity-linked positions: market pricing, inventory levels, competitor health, industry production trends.""",
         "recency_instruction": "Search for developments over the past {recency_days} days.",
-        "source_hints": "Prioritize regulatory filings, legal databases, counterparty press releases, and industry-specific sources.",
+        "source_hints": "Prioritize sources relevant to the specific instrument type: regulatory filings and legal databases for litigation/restructuring, counterparty press releases and financials for earnout/preference positions, commodity market data for physical assets, industry-specific databases for royalties. Defer to the holding's preferred_source_domains for specialized sources.",
+    },
+    "etf": {
+        "search_categories": """\
+1. FUND & INDEX DEVELOPMENTS
+   Index rebalancing or methodology changes, holdings composition changes (top holdings additions/removals), NAV premium/discount anomalies, expense ratio changes, distribution announcements, fund flow data (significant inflows/outflows), share class or structure changes.
+
+2. MACRO & SECTOR DRIVERS
+   Only macro, policy, or sector developments with DIRECT impact on the underlying index or strategy thesis. Tariff actions, regulatory regime changes, central bank policy shifts, or sector-specific catalysts that materially affect the ETF's exposures.
+
+3. ISSUER & MANAGER ACTIVITY
+   Fund manager or sub-adviser changes, issuer (e.g., VanEck, JPMorgan, KraneShares) firm-level news that could affect fund operations, strategy commentary from portfolio managers, regulatory actions against the issuer.
+
+4. REGULATORY & STRUCTURAL
+   SEC or foreign regulatory actions affecting the ETF or its underlying market access, sanctions or capital controls impacting fund holdings, tax treatment changes, listing/delisting risks.""",
+        "recency_instruction": "Search for developments over the past {recency_days} days.",
+        "source_hints": "Prioritize ETF.com, Morningstar, issuer websites, Bloomberg, and major financial press.",
     },
 }
 
 # Map search_strategy field values to profile keys
 STRATEGY_MAP = {
     "public_equity_standard": "public_equity",
+    "etf_standard": "etf",
     "direct_investment_standard": "private_company",
     "drawdown_fund_standard": "fund",
     "evergreen_fund_standard": "fund",
@@ -224,9 +285,17 @@ PREVIOUSLY REPORTED (do not repeat unless there is a material UPDATE or escalati
 The above items were covered in recent memos. Only report these again if there is a genuinely new development, status change, or escalation. Focus your reporting on NEW information not listed above."""
 
 
+WATCH_TRIGGERS_DUE_TEMPLATE = """\
+WATCH TRIGGERS DUE — The following items were flagged in a prior run for investigation today:
+{items}
+
+You MUST search for and report on each of these items. Report your findings inline under Key Developments. Mark the trigger as resolved by including findings in your response."""
+
+
 def build_prompt(
     config: HoldingConfig,
     prior_items: list[str] | None = None,
+    active_triggers: list[dict] | None = None,
 ) -> str:
     """
     Build the full user prompt for a holding using its config and strategy profile.
@@ -310,8 +379,16 @@ def build_prompt(
     sections.append("")
     sections.append("### Action Items")
     sections.append(
-        "[If any development warrants a follow-up action, state it here. "
-        "Otherwise omit this section.]"
+        "[ONLY items requiring human contact, private access, or GP communication. "
+        "Do NOT include items you could resolve with public record searches. "
+        "Omit this section if no human-dependent actions are needed.]"
+    )
+    sections.append("")
+    sections.append("### Watch Triggers")
+    sections.append(
+        "[Time-gated items to monitor in future runs. Format each as: "
+        "**[YYYY-MM-DD]** Description of what to check and what outcome would be material. "
+        "Omit this section if no future monitoring is needed.]"
     )
     sections.append("")
     sections.append("DO NOT INCLUDE:")
@@ -329,18 +406,32 @@ def build_prompt(
             PREVIOUSLY_REPORTED_TEMPLATE.format(items=items_text)
         )
 
+    # Active watch triggers from prior runs
+    if active_triggers:
+        trigger_lines = []
+        for t in active_triggers:
+            trigger_lines.append(
+                f"- [{t.get('check_date', '?')}] {t.get('description', '')} "
+                f"(Material if: {t.get('condition', 'N/A')})"
+            )
+        sections.append("")
+        sections.append(
+            WATCH_TRIGGERS_DUE_TEMPLATE.format(items="\n".join(trigger_lines))
+        )
+
     prompt = "\n".join(sections)
 
     # Log summary
     log.debug(
         "Built prompt for %s: strategy=%s, recency=%dd, %d search terms, "
-        "%d key people, %d prior items",
+        "%d key people, %d prior items, %d active triggers",
         config.holding_id,
         config.search_strategy,
         recency,
         len(config.search_terms_include),
         len(config.key_people),
         len(prior_items) if prior_items else 0,
+        len(active_triggers) if active_triggers else 0,
     )
 
     return prompt

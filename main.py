@@ -35,6 +35,7 @@ from query_builder import build_prompt, SYSTEM_PROMPT
 from research_client import (
     query_holding,
     summarize_for_memory,
+    CreditExhaustedError,
 )
 from event_parser import parse_response, StructuredEvent
 from memory_manager import (
@@ -46,6 +47,12 @@ from memory_manager import (
     get_prior_items,
     update_legacy_memory,
     save_legacy_memory,
+    load_watch_triggers,
+    save_watch_triggers,
+    get_active_triggers,
+    get_all_pending_triggers,
+    add_watch_triggers,
+    resolve_triggers,
 )
 from event_selector import select_events, SelectionThresholds
 from memo_renderer import (
@@ -77,6 +84,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PORTFOLIO_FILE = os.path.join(BASE_DIR, "portfolio_combined.json")
 LEGACY_MEMORY_FILE = os.path.join(BASE_DIR, "memo_memory.json")
 EVENT_MEMORY_FILE = os.path.join(BASE_DIR, "event_memory.json")
+WATCH_TRIGGERS_FILE = os.path.join(BASE_DIR, "watch_triggers.json")
 ARCHIVE_DIR = os.path.join(BASE_DIR, "archive")
 RUNS_DIR = os.path.join(BASE_DIR, "runs")
 
@@ -224,6 +232,12 @@ def main():
     parser.add_argument(
         "--run-dir", type=str, help="Override run artifact directory"
     )
+    parser.add_argument(
+        "--resume",
+        type=str,
+        metavar="RUN_DIR",
+        help="Resume a previous run — skip holdings that already have raw responses in the given run directory",
+    )
     args = parser.parse_args()
 
     # Load env
@@ -280,13 +294,14 @@ def main():
     use_memory = not args.no_memory and not args.dry_run
 
     if args.reset_memory:
-        for path in [LEGACY_MEMORY_FILE, EVENT_MEMORY_FILE]:
+        for path in [LEGACY_MEMORY_FILE, EVENT_MEMORY_FILE, WATCH_TRIGGERS_FILE]:
             if os.path.exists(path):
                 os.remove(path)
                 log.info("Cleared memory file: %s", path)
 
     event_memory = load_event_memory(EVENT_MEMORY_FILE) if use_memory else {"last_run": None, "holdings": {}}
     legacy_memory = load_legacy_memory(LEGACY_MEMORY_FILE) if use_memory else {"last_run": None, "holdings": {}}
+    watch_triggers = load_watch_triggers(WATCH_TRIGGERS_FILE) if use_memory else {}
 
     if use_memory and event_memory["last_run"]:
         log.info("Loaded event memory from %s.", event_memory["last_run"])
@@ -294,9 +309,26 @@ def main():
         log.info("Loaded legacy memory from %s.", legacy_memory["last_run"])
 
     # -----------------------------------------------------------------------
-    # Phase 3: Create run directory
+    # Phase 3: Create run directory (or reuse for resume)
     # -----------------------------------------------------------------------
-    run_dir = args.run_dir or create_run_dir(RUNS_DIR)
+    completed_holdings: set[str] = set()
+    if args.resume:
+        run_dir = args.resume
+        if not os.path.isdir(run_dir):
+            log.error("Resume directory does not exist: %s", run_dir)
+            sys.exit(1)
+        # Scan for already-completed raw responses
+        raw_dir = os.path.join(run_dir, "raw_responses")
+        if os.path.isdir(raw_dir):
+            for fname in os.listdir(raw_dir):
+                if fname.endswith(".txt"):
+                    completed_holdings.add(fname[:-4])  # strip .txt → holding_id
+        log.info(
+            "Resuming run in %s — %d holdings already completed, will skip them.",
+            run_dir, len(completed_holdings),
+        )
+    else:
+        run_dir = args.run_dir or create_run_dir(RUNS_DIR)
     os.makedirs(run_dir, exist_ok=True)
     log.info("Run artifacts: %s", run_dir)
 
@@ -312,7 +344,29 @@ def main():
     all_selected_events: list[dict] = []
     run_start = time.time()
 
+    credit_exhausted = False
+
     for i, config in enumerate(configs, 1):
+        # Resume: skip holdings already completed in a previous run
+        if config.holding_id in completed_holdings:
+            log.info(
+                "[%d/%d] SKIP (resumed): %s — already has raw response",
+                i, len(configs), config.holding_name,
+            )
+            continue
+
+        # Early exit if credits were exhausted on a prior holding
+        if credit_exhausted:
+            run_log = HoldingRunLog(
+                holding_id=config.holding_id,
+                holding_name=config.holding_name,
+                search_strategy=config.search_strategy,
+                error="Skipped — API credits exhausted",
+            )
+            run_log.start_time = run_log.end_time = datetime.now().isoformat()
+            holding_logs.append(run_log)
+            continue
+
         run_log = HoldingRunLog(
             holding_id=config.holding_id,
             holding_name=config.holding_name,
@@ -337,8 +391,20 @@ def main():
             if prior_items:
                 log.info("  %d prior items in legacy memory", len(prior_items))
 
+            # Step A2: Get active watch triggers for this holding
+            today_str = datetime.now().strftime("%Y-%m-%d")
+            active_trigs = (
+                get_active_triggers(watch_triggers, config.holding_id, today_str)
+                if use_memory
+                else []
+            )
+            if active_trigs:
+                log.info("  %d active watch triggers due", len(active_trigs))
+
             # Step B: Build prompt from config
-            user_prompt = build_prompt(config, prior_items=prior_items)
+            user_prompt = build_prompt(
+                config, prior_items=prior_items, active_triggers=active_trigs
+            )
 
             # Step C: Call Claude
             raw_response = query_holding(
@@ -424,7 +490,26 @@ def main():
                         event_memory, config.holding_id, selected, classifications
                     )
 
-                # Step G2: Update legacy memory
+                # Step G2: Collect watch triggers from events
+                if use_memory:
+                    new_wt = []
+                    for ev in selected:
+                        new_wt.extend(ev.watch_triggers)
+                    if new_wt:
+                        add_watch_triggers(
+                            watch_triggers, config.holding_id,
+                            config.holding_name, new_wt
+                        )
+                        log.info("  %d new watch triggers stored", len(new_wt))
+
+                    # Mark active triggers as resolved (they were investigated this run)
+                    if active_trigs:
+                        resolve_triggers(
+                            watch_triggers, config.holding_id,
+                            [t["description"] for t in active_trigs]
+                        )
+
+                # Step G3: Update legacy memory
                 if use_memory:
                     new_items = summarize_for_memory(
                         client, config.holding_name, markdown
@@ -436,6 +521,19 @@ def main():
             else:
                 run_log.no_material = True
                 log.info("  No material events after selection.")
+
+        except CreditExhaustedError as e:
+            run_log.error = f"CreditExhaustedError: {e}"
+            log.error(
+                "[%d/%d] FAILED: %s — %s",
+                i, len(configs), config.holding_name, e,
+            )
+            credit_exhausted = True
+            log.error(
+                "Stopping research — %d/%d holdings remaining. "
+                "Use --resume %s to continue after adding credits.",
+                len(configs) - i, len(configs), run_dir,
+            )
 
         except Exception as e:
             run_log.error = f"{type(e).__name__}: {e}"
@@ -454,12 +552,119 @@ def main():
             time.sleep(INTER_CALL_DELAY)
 
     # -----------------------------------------------------------------------
+    # Phase 4b: Reload previously-completed holdings (resume mode)
+    # -----------------------------------------------------------------------
+    if completed_holdings:
+        log.info("Reloading %d previously-completed holdings for memo compilation.", len(completed_holdings))
+        raw_dir = os.path.join(run_dir, "raw_responses")
+        events_dir = os.path.join(run_dir, "parsed_events")
+        for config in configs:
+            if config.holding_id not in completed_holdings:
+                continue
+            raw_path = os.path.join(raw_dir, f"{config.holding_id}.txt")
+            if not os.path.exists(raw_path):
+                continue
+            with open(raw_path, "r", encoding="utf-8") as f:
+                raw_text = f.read()
+            if not raw_text.strip() or "NO MATERIAL DEVELOPMENTS" in raw_text.upper():
+                continue
+
+            # Re-parse events and markdown
+            parsed = parse_response(raw_text, config.holding_id)
+
+            # Reload saved parsed events if available (preserves original selection)
+            events_path = os.path.join(events_dir, f"{config.holding_id}.json")
+            selected = parsed.events  # fallback to all parsed events
+            if os.path.exists(events_path):
+                try:
+                    with open(events_path, "r", encoding="utf-8") as f:
+                        saved_events_data = json.load(f)
+                    selected = [StructuredEvent.from_dict(e) for e in saved_events_data]
+                except Exception:
+                    pass  # fall back to re-parsed events
+
+            markdown = parsed.markdown if parsed.markdown else raw_text
+            if selected or markdown:
+                label = config.asset_type_label
+                if label not in results:
+                    results[label] = []
+                results[label].append(HoldingResult(config, selected, markdown))
+                log.info("  Reloaded: %s (%d events)", config.holding_name, len(selected))
+
+    # -----------------------------------------------------------------------
+    # Phase 4c: Second-pass follow-up for resolvable action items
+    # -----------------------------------------------------------------------
+    if not credit_exhausted and not args.dry_run:
+        HUMAN_ONLY_KEYWORDS = [
+            "contact", "request from", "schedule call", "schedule a call",
+            "confirm with", "ask management", "ask gp", "request gp",
+            "call with", "reach out", "email", "meet with",
+        ]
+        followup_queue = []
+        for label, holding_results in results.items():
+            for hr in holding_results:
+                for ev in hr.selected_events:
+                    action = ev.recommended_action
+                    if not action:
+                        continue
+                    action_lower = action.lower()
+                    if any(kw in action_lower for kw in HUMAN_ONLY_KEYWORDS):
+                        continue
+                    # This looks resolvable — queue it
+                    followup_queue.append((hr.config, ev, hr))
+
+        if followup_queue:
+            log.info(
+                "Second pass: %d resolvable action items to follow up on.",
+                len(followup_queue),
+            )
+            for config, event, hr in followup_queue:
+                try:
+                    followup_prompt = (
+                        f"You previously identified this action item for {config.holding_name} "
+                        f"({config.ticker_display}):\n\n"
+                        f"ACTION: {event.recommended_action}\n\n"
+                        f"CONTEXT: {event.summary}\n\n"
+                        f"Search for and resolve this question now using public records, "
+                        f"regulatory filings, court dockets, or press sources. "
+                        f"Report your findings concisely in 2-4 sentences. "
+                        f"If you cannot resolve it, explain what you searched and why it remains unresolved."
+                    )
+                    from research_client import query_holding as query_followup
+                    followup_response = client.messages.create(
+                        model="claude-sonnet-4-6",
+                        max_tokens=2048,
+                        system="You are a research analyst resolving a specific follow-up question about a portfolio holding. Be concise and factual.",
+                        tools=[{
+                            "type": "web_search_20250305",
+                            "name": "web_search",
+                            "max_uses": 3,
+                        }],
+                        messages=[{"role": "user", "content": followup_prompt}],
+                    )
+                    followup_text = "\n".join(
+                        b.text for b in followup_response.content if b.type == "text"
+                    ).strip()
+                    if followup_text:
+                        hr.markdown += (
+                            f"\n\n### Follow-Up: {event.title}\n{followup_text}"
+                        )
+                        log.info("  Resolved follow-up for %s: %s", config.holding_name, event.title[:60])
+                    time.sleep(INTER_CALL_DELAY)
+                except CreditExhaustedError:
+                    log.error("Credits exhausted during second pass. Stopping follow-ups.")
+                    break
+                except Exception as e:
+                    log.warning("Follow-up failed for %s: %s", config.holding_name, e)
+
+    # -----------------------------------------------------------------------
     # Phase 5: Compile memos
     # -----------------------------------------------------------------------
     update_count = sum(len(v) for v in results.values())
     log.info("Compiling memos: %d holdings with updates.", update_count)
 
-    team_memo = compile_team_memo(results, total_holdings)
+    all_pending = get_all_pending_triggers(watch_triggers) if use_memory else []
+    team_memo = compile_team_memo(results, total_holdings, all_pending)
     exec_summary = compile_executive_summary(results, total_holdings)
 
     # -----------------------------------------------------------------------
@@ -488,6 +693,7 @@ def main():
     if use_memory:
         save_event_memory(EVENT_MEMORY_FILE, event_memory)
         save_legacy_memory(LEGACY_MEMORY_FILE, legacy_memory)
+        save_watch_triggers(WATCH_TRIGGERS_FILE, watch_triggers)
 
     # -----------------------------------------------------------------------
     # Phase 8: Output + delivery

@@ -14,6 +14,14 @@ import anthropic
 log = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
+# Exceptions
+# ---------------------------------------------------------------------------
+class CreditExhaustedError(Exception):
+    """Raised when the Anthropic API credit balance is too low to continue."""
+    pass
+
+
+# ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
 MODEL = "claude-sonnet-4-6"
@@ -122,6 +130,16 @@ def query_holding(
                 raise
 
         except anthropic.APIError as e:
+            # Detect credit exhaustion — no point retrying or continuing
+            if "credit balance is too low" in str(e):
+                log.error(
+                    "API credits exhausted at %s. Stopping pipeline.",
+                    holding_name,
+                )
+                raise CreditExhaustedError(
+                    f"Credit balance too low. Last attempted: {holding_name}"
+                ) from e
+
             if attempt < MAX_RETRIES:
                 wait = RETRY_DELAY * attempt
                 log.warning(

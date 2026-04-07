@@ -44,6 +44,7 @@
       "trade_press",
       "company_blog",
       "database",
+      "social_media",
       "low_confidence"
     ]
   },
@@ -469,7 +470,7 @@
           "vaneck.com"
         ],
         "blocked_source_domains": [],
-        "search_strategy": "public_equity_standard"
+        "search_strategy": "etf_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
@@ -803,7 +804,7 @@
           "am.jpmorgan.com"
         ],
         "blocked_source_domains": [],
-        "search_strategy": "public_equity_standard"
+        "search_strategy": "etf_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
@@ -932,7 +933,7 @@
           "kraneshares.com"
         ],
         "blocked_source_domains": [],
-        "search_strategy": "public_equity_standard"
+        "search_strategy": "etf_standard"
       },
       "workflow_config": {
         "enable_web_search": true,

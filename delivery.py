@@ -46,9 +46,15 @@ def markdown_to_pdf(markdown_text: str) -> bytes:
   body {{
     font-family: 'Helvetica Neue', Arial, sans-serif;
     font-size: 11pt;
-    line-height: 1.5;
+    line-height: 1.4;
     color: #1a1a1a;
   }}
+  h1 {{ margin-top: 18px; margin-bottom: 4px; }}
+  h2 {{ margin-top: 14px; margin-bottom: 4px; }}
+  h3 {{ margin-top: 10px; margin-bottom: 2px; }}
+  p {{ margin: 4px 0; }}
+  ul {{ margin: 2px 0; }}
+  li {{ margin-bottom: 1px; }}
 </style>
 </head>
 <body>

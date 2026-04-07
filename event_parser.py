@@ -28,6 +28,15 @@ class Source:
 
 
 @dataclass
+class WatchTrigger:
+    """A time-gated monitoring item to check in a future run."""
+
+    check_date: str  # YYYY-MM-DD
+    description: str
+    condition: str  # what outcome would be material
+
+
+@dataclass
 class StructuredEvent:
     """A single structured event extracted from a holding's research response."""
 
@@ -44,6 +53,47 @@ class StructuredEvent:
     reason: str
     status: str  # "new", "ongoing", "escalated"
     recommended_action: str | None = None
+    watch_triggers: list[WatchTrigger] = field(default_factory=list)
+
+    @classmethod
+    def from_dict(cls, d: dict) -> "StructuredEvent":
+        """Deserialize from a JSON-compatible dict."""
+        sources = []
+        for s in d.get("sources", []):
+            if isinstance(s, dict):
+                sources.append(
+                    Source(
+                        url=s.get("url", ""),
+                        source_name=s.get("source_name", ""),
+                        source_type=s.get("source_type", "low_confidence"),
+                    )
+                )
+        triggers = []
+        for t in d.get("watch_triggers", []):
+            if isinstance(t, dict):
+                triggers.append(
+                    WatchTrigger(
+                        check_date=t.get("check_date", ""),
+                        description=t.get("description", ""),
+                        condition=t.get("condition", ""),
+                    )
+                )
+        return cls(
+            holding_id=d.get("holding_id", ""),
+            event_type=d.get("event_type", ""),
+            title=d.get("title", ""),
+            event_date=d.get("event_date"),
+            summary=d.get("summary", ""),
+            people=d.get("people", []),
+            sources=sources,
+            materiality_score=float(d.get("materiality_score", 0)),
+            novelty_score=float(d.get("novelty_score", 0)),
+            confidence_score=float(d.get("confidence_score", 0)),
+            reason=d.get("reason", ""),
+            status=d.get("status", "new"),
+            recommended_action=d.get("recommended_action"),
+            watch_triggers=triggers,
+        )
 
     def to_dict(self) -> dict:
         """Serialize to a JSON-compatible dict."""
@@ -68,6 +118,14 @@ class StructuredEvent:
             "reason": self.reason,
             "status": self.status,
             "recommended_action": self.recommended_action,
+            "watch_triggers": [
+                {
+                    "check_date": t.check_date,
+                    "description": t.description,
+                    "condition": t.condition,
+                }
+                for t in self.watch_triggers
+            ],
         }
 
 
@@ -88,14 +146,43 @@ def _extract_json_block(text: str) -> tuple[str | None, str]:
     """
     Extract the first fenced ```json ... ``` block from text.
     Returns (json_string, remaining_text). If no block found, returns (None, text).
+    Handles unclosed fences by treating everything after ```json as JSON.
     """
     pattern = r"```json\s*\n(.*?)```"
     match = re.search(pattern, text, re.DOTALL)
     if match:
         json_str = match.group(1).strip()
-        # Remove the JSON block from the text to get the markdown
         remaining = text[: match.start()] + text[match.end() :]
         return json_str, remaining.strip()
+
+    # Fallback: unclosed ```json fence — find the JSON array end manually
+    open_match = re.search(r"```json\s*\n", text)
+    if open_match:
+        json_start = open_match.end()
+        raw_json = text[json_start:]
+        # Find the end of the JSON array by bracket matching
+        bracket_depth = 0
+        json_end = None
+        for i, ch in enumerate(raw_json):
+            if ch == "[":
+                bracket_depth += 1
+            elif ch == "]":
+                bracket_depth -= 1
+                if bracket_depth == 0:
+                    json_end = i + 1
+                    break
+        if json_end is not None:
+            json_str = raw_json[:json_end].strip()
+            # Remaining text is everything before the fence + everything after the JSON
+            remaining = text[: open_match.start()] + raw_json[json_end:]
+            # Clean up any trailing ``` or whitespace
+            remaining = re.sub(r"^\s*```\s*", "", remaining).strip()
+            return json_str, remaining
+        else:
+            # Can't find array end — treat entire remainder as JSON
+            log.warning("Unclosed JSON fence with no matching brackets — attempting full extraction")
+            return raw_json.strip(), text[: open_match.start()].strip()
+
     return None, text
 
 
@@ -109,6 +196,17 @@ def _parse_event_dict(raw: dict, holding_id: str) -> StructuredEvent:
                     url=s.get("url", ""),
                     source_name=s.get("source_name", ""),
                     source_type=s.get("source_type", "low_confidence"),
+                )
+            )
+
+    triggers = []
+    for t in raw.get("watch_triggers", []):
+        if isinstance(t, dict):
+            triggers.append(
+                WatchTrigger(
+                    check_date=t.get("check_date", ""),
+                    description=t.get("description", ""),
+                    condition=t.get("condition", ""),
                 )
             )
 
@@ -126,6 +224,7 @@ def _parse_event_dict(raw: dict, holding_id: str) -> StructuredEvent:
         reason=raw.get("reason", ""),
         status=raw.get("status", "new"),
         recommended_action=raw.get("recommended_action"),
+        watch_triggers=triggers,
     )
 
 
@@ -179,8 +278,7 @@ def parse_response(raw_text: str, holding_id: str) -> ParsedResult:
             f"[{holding_id}] Malformed JSON in response: {e}. "
             f"Using markdown-only output."
         )
-        # Fall back to full text as markdown
-        result.markdown = raw_text
+        # Keep markdown with JSON stripped (already set above)
         return result
 
     if not isinstance(events_raw, list):
@@ -188,7 +286,6 @@ def parse_response(raw_text: str, holding_id: str) -> ParsedResult:
             f"[{holding_id}] JSON block is not an array. Got {type(events_raw).__name__}. "
             f"Using markdown-only output."
         )
-        result.markdown = raw_text
         return result
 
     # Parse individual events

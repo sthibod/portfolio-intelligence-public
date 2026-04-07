@@ -14,7 +14,7 @@ import logging
 import os
 from datetime import datetime, timedelta
 
-from event_parser import StructuredEvent
+from event_parser import StructuredEvent, WatchTrigger
 
 log = logging.getLogger(__name__)
 
@@ -212,3 +212,88 @@ def save_legacy_memory(path: str, memory: dict):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(memory, f, indent=2, ensure_ascii=False)
     log.info("Legacy memory saved to %s", path)
+
+
+# ---------------------------------------------------------------------------
+# Watch trigger memory
+# ---------------------------------------------------------------------------
+def load_watch_triggers(path: str) -> dict:
+    """
+    Load watch triggers from JSON file.
+    Returns dict: {holding_id: [{"check_date", "description", "condition",
+    "created_at", "status", "holding_name"}]}
+    """
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except (json.JSONDecodeError, KeyError):
+        log.warning("Corrupt watch triggers at %s — starting fresh.", path)
+        return {}
+
+
+def save_watch_triggers(path: str, triggers: dict):
+    """Write watch triggers to JSON file."""
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(triggers, f, indent=2, ensure_ascii=False)
+    log.info("Watch triggers saved to %s (%d holdings)", path, len(triggers))
+
+
+def get_active_triggers(triggers: dict, holding_id: str, today: str) -> list[dict]:
+    """
+    Return pending triggers for a holding where check_date <= today.
+    """
+    holding_triggers = triggers.get(holding_id, [])
+    return [
+        t for t in holding_triggers
+        if t.get("status") == "pending" and t.get("check_date", "") <= today
+    ]
+
+
+def get_all_pending_triggers(triggers: dict) -> list[dict]:
+    """Return all pending triggers across all holdings, sorted by check_date."""
+    all_pending = []
+    for holding_id, trigger_list in triggers.items():
+        for t in trigger_list:
+            if t.get("status") == "pending":
+                all_pending.append({**t, "holding_id": holding_id})
+    all_pending.sort(key=lambda t: t.get("check_date", ""))
+    return all_pending
+
+
+def add_watch_triggers(
+    triggers: dict,
+    holding_id: str,
+    holding_name: str,
+    new_triggers: list[WatchTrigger],
+):
+    """Add new watch triggers for a holding, deduplicating by description."""
+    today = datetime.now().strftime("%Y-%m-%d")
+    existing = triggers.setdefault(holding_id, [])
+    existing_descs = {t.get("description", "").lower() for t in existing}
+
+    for wt in new_triggers:
+        if not wt.check_date or not wt.description:
+            continue
+        if wt.description.lower() in existing_descs:
+            continue
+        existing.append({
+            "check_date": wt.check_date,
+            "description": wt.description,
+            "condition": wt.condition,
+            "holding_name": holding_name,
+            "created_at": today,
+            "status": "pending",
+        })
+        existing_descs.add(wt.description.lower())
+
+
+def resolve_triggers(triggers: dict, holding_id: str, trigger_descriptions: list[str]):
+    """Mark specific triggers as resolved."""
+    holding_triggers = triggers.get(holding_id, [])
+    desc_set = {d.lower() for d in trigger_descriptions}
+    for t in holding_triggers:
+        if t.get("description", "").lower() in desc_set:
+            t["status"] = "resolved"
+            t["resolved_at"] = datetime.now().strftime("%Y-%m-%d")

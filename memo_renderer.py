@@ -40,7 +40,9 @@ class HoldingResult:
 # Team memo compilation
 # ---------------------------------------------------------------------------
 def compile_team_memo(
-    results: dict[str, list[HoldingResult]], total_holdings: int
+    results: dict[str, list[HoldingResult]],
+    total_holdings: int,
+    pending_triggers: list[dict] | None = None,
 ) -> str:
     """
     Compile the full investment team memo from holding results.
@@ -105,6 +107,30 @@ def compile_team_memo(
                 lines.append("")
             lines.append("---")
             lines.append("")
+
+    # Watch triggers summary
+    if pending_triggers:
+        lines.append("# Active Watch Triggers")
+        lines.append("")
+        # Group by month
+        triggers_by_month: dict[str, list[dict]] = {}
+        for t in pending_triggers:
+            check_date = t.get("check_date", "")
+            month_key = check_date[:7] if len(check_date) >= 7 else "Unknown"
+            triggers_by_month.setdefault(month_key, []).append(t)
+
+        for month in sorted(triggers_by_month.keys()):
+            lines.append(f"### {month}")
+            for t in triggers_by_month[month]:
+                holding = t.get("holding_name", t.get("holding_id", "Unknown"))
+                lines.append(
+                    f"- **[{t.get('check_date', '?')}] {holding}:** "
+                    f"{t.get('description', '')} "
+                    f"*(Material if: {t.get('condition', 'N/A')})*"
+                )
+            lines.append("")
+        lines.append("---")
+        lines.append("")
 
     # Footer
     lines.append("---")
@@ -210,8 +236,13 @@ def _extract_development_bullets(text: str) -> list[str]:
             if match:
                 clean = re.sub(r"^(?:\d+\.\s*|\*\*\d+\.\s*)", "", stripped)
                 clean = clean.rstrip("*").strip()
-                if ". " in clean and len(clean) > 150:
-                    clean = clean[: clean.index(". ") + 1]
+                if len(clean) > 300:
+                    # Find the first sentence boundary after any bold header
+                    header_end = clean.find(":** ")
+                    search_start = header_end + 4 if header_end != -1 else 0
+                    dot_pos = clean.find(". ", search_start)
+                    if dot_pos != -1:
+                        clean = clean[: dot_pos + 1]
                 if clean:
                     bullets.append(clean)
     return bullets
@@ -245,7 +276,7 @@ def markdown_to_html(md: str) -> str:
     html_lines.append(
         '<div style="font-family: \'Helvetica Neue\', Arial, sans-serif; '
         'max-width: 800px; margin: 0 auto; padding: 20px; color: #1a1a1a; '
-        'line-height: 1.6;">'
+        'line-height: 1.4;">'
     )
 
     in_list = False
@@ -256,7 +287,7 @@ def markdown_to_html(md: str) -> str:
             if in_list:
                 html_lines.append("</ul>")
                 in_list = False
-            html_lines.append("<br>")
+            # Skip empty lines — spacing is handled by element margins
             continue
 
         if stripped == "---":
@@ -275,7 +306,7 @@ def markdown_to_html(md: str) -> str:
             text = _inline_format(stripped[2:])
             html_lines.append(
                 f'<h1 style="color: #1a3a5c; border-bottom: 2px solid #1a3a5c; '
-                f'padding-bottom: 5px; margin-top: 30px;">{text}</h1>'
+                f'padding-bottom: 3px; margin-top: 20px; margin-bottom: 4px;">{text}</h1>'
             )
             continue
 
@@ -285,7 +316,7 @@ def markdown_to_html(md: str) -> str:
                 in_list = False
             text = _inline_format(stripped[3:])
             html_lines.append(
-                f'<h2 style="color: #2a5a8c; margin-top: 25px;">{text}</h2>'
+                f'<h2 style="color: #2a5a8c; margin-top: 16px; margin-bottom: 4px;">{text}</h2>'
             )
             continue
 
@@ -295,23 +326,23 @@ def markdown_to_html(md: str) -> str:
                 in_list = False
             text = _inline_format(stripped[4:])
             html_lines.append(
-                f'<h3 style="color: #3a6a9c; margin-top: 15px;">{text}</h3>'
+                f'<h3 style="color: #3a6a9c; margin-top: 10px; margin-bottom: 2px;">{text}</h3>'
             )
             continue
 
         if stripped.startswith(("- ", "* ")):
             if not in_list:
-                html_lines.append('<ul style="margin: 5px 0;">')
+                html_lines.append('<ul style="margin: 2px 0; padding-left: 20px;">')
                 in_list = True
             text = _inline_format(stripped[2:])
-            html_lines.append(f"<li>{text}</li>")
+            html_lines.append(f'<li style="margin-bottom: 1px;">{text}</li>')
             continue
 
         if re.match(r"^\d+\.\s", stripped):
             text = re.sub(r"^\d+\.\s*", "", stripped)
             text = _inline_format(text)
             html_lines.append(
-                f"<p style='margin: 5px 0 5px 20px;'>{text}</p>"
+                f"<p style='margin: 2px 0 2px 20px;'>{text}</p>"
             )
             continue
 
@@ -322,10 +353,10 @@ def markdown_to_html(md: str) -> str:
         text = _inline_format(stripped)
         if stripped.startswith("*") and stripped.endswith("*"):
             html_lines.append(
-                f'<p style="color: #666; font-size: 0.9em; font-style: italic;">{text}</p>'
+                f'<p style="color: #666; font-size: 0.9em; font-style: italic; margin: 4px 0;">{text}</p>'
             )
         else:
-            html_lines.append(f"<p>{text}</p>")
+            html_lines.append(f'<p style="margin: 4px 0;">{text}</p>')
 
     if in_list:
         html_lines.append("</ul>")

@@ -36,7 +36,20 @@
       "Bash(python -c \"import json; json.load\\(open\\(''portfolio_combined.json''\\)\\); print\\(''JSON valid''\\)\")",
       "WebFetch(domain:www.waverleycapital.com)",
       "Bash(python -c \"import json; f=open\\(''portfolio_combined.json'',''r''\\); d=json.load\\(f\\); h=[x for x in d[''holdings''] if x[''holding_id'']==''brisas_holdings''][0]; print\\(''identifiers:'', h[''identifiers'']\\); print\\(''aliases:'', h[''aliases'']\\); print\\(''last_updated:'', h.get\\(''last_updated''\\)\\); print\\(''key_people count:'', len\\(h[''key_people'']\\)\\); print\\(''source_domains:'', h[''search_config''][''preferred_source_domains''][:3], ''...''\\)\")",
-      "WebFetch(domain:provensoftware.com)"
+      "WebFetch(domain:provensoftware.com)",
+      "WebFetch(domain:www.joulevc.com)",
+      "WebFetch(domain:www.wkms.org)",
+      "Bash(python -c \"from schema_validation import validate_portfolio_config, normalize_portfolio; import json; p = json.load\\(open\\(''portfolio_combined.json'', encoding=''utf-8''\\)\\); errors = validate_portfolio_config\\(p\\); print\\(f''Validation: {len\\(errors\\)} errors''\\); [print\\(f''  {e}''\\) for e in errors[:20]]\")",
+      "Bash(python -c \"import main; print\\(''main.py imports: OK''\\)\")",
+      "Bash(python -c \"import weekly_memo; print\\(''weekly_memo.py imports: OK''\\)\")",
+      "Bash(python -c \"from weasyprint import HTML; print\\(''weasyprint OK''\\)\")",
+      "Bash(python -c \"from delivery import send_memos, archive_memos, markdown_to_pdf, save_pdfs; print\\(''delivery.py imports OK''\\)\")",
+      "Bash(python main.py --output memo_output.md)",
+      "Bash(python -c \"import py_compile; py_compile.compile\\(''main.py'', doraise=True\\); py_compile.compile\\(''research_client.py'', doraise=True\\); py_compile.compile\\(''event_parser.py'', doraise=True\\); print\\(''All files compile OK''\\)\")",
+      "Bash(python main.py --resume runs/2026-04-07_0102 --output memo_output.md --no-email)",
+      "Bash(start \"\" \"/c/Users/sean.thibodeaux/OneDrive - Gainesway Farm/weekly_memo/runs/2026-04-07_0102/team_memo_2026-04-07.pdf\")",
+      "Bash(start \"\" \"/c/Users/sean.thibodeaux/OneDrive - Gainesway Farm/weekly_memo/runs/2026-04-07_0102/executive_summary_2026-04-07.pdf\")",
+      "Bash(python main.py --holding SpaceX --no-email --dry-run --output /tmp/spacex_test.md)"
     ]
   }
 }
