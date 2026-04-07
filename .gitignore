@@ -5,6 +5,6 @@ __pycache__/
 *.pyc
 memo_output.md
 memo_output*.md
-memo_memory.json
-event_memory.json
-watch_triggers.json
+# memo_memory.json, event_memory.json, and watch_triggers.json are
+# committed to the repo so they persist across GitHub Actions runs.
+# They are auto-updated by the pipeline after each run.
