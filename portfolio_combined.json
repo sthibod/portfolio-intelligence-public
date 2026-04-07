@@ -7918,27 +7918,29 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Cogito Corp.",
+        "domicile": "US"
       },
       "aliases": [
         "Cogito Corp. — Senior Liquidation Preference (Verint/Thoma Bravo)",
         "Cogito — Senior Liquidation Preference"
       ],
       "description": {
-        "one_line": "Senior liquidation preference claim on Cogito Corp., now held within Verint post-Thoma Bravo acquisition."
+        "one_line": "Senior liquidation preference claim from Cogito Corp. equity interest; Cogito acquired by Verint (Oct 2024), Verint taken private by Thoma Bravo (Nov 2025) for ~$2B. Up to ~$23.2M contingent consideration at stake through October 2026."
       },
       "investment_context": {
-        "thesis_summary": "Recovery hinges on enforcing senior liq pref against private-equity-owned Verint post-take-private. October 2026 contingent consideration deadline and Thoma Bravo's leverage to delay/dispute payouts are material risks.",
+        "thesis_summary": "Recovery depends on enforcing senior liquidation preference against Verint, now privately held by Thoma Bravo post-$2B take-private (closed Nov 2025). Verint is being merged with Calabrio under new CEO Dave Rhodes, with aggressive cost-cutting and headcount reductions underway. October 2026 contingent consideration deadline (~$23.2M pool) is the key catalyst; Thoma Bravo's focus on margin optimization and liability management creates enforcement risk.",
         "why_we_own_it": "Secured claim with priority in Cogito/Verint capital structure; potential asymmetric recovery if enforcement succeeds.",
-        "key_debate": "Will Thoma Bravo honor legacy Cogito payout obligations under private ownership, or will disputes/delays erode recovery value?",
+        "key_debate": "Will Thoma Bravo honor Cogito-era contingent consideration obligations (~$23.2M pool, Oct 2026 deadline) amid aggressive post-acquisition restructuring, or will PE cost discipline and integration complexity delay or reduce payouts?",
         "risk_tags": [
           "enforcement_risk",
           "private_equity_leverage",
           "contingent_consideration_cliff",
           "liquidity_uncertainty",
           "legacy_obligation_dispute",
-          "take_private_risk"
+          "take_private_risk",
+          "post_acquisition_restructuring",
+          "pe_cost_rationalization"
         ],
         "thesis_keywords": [
           "Cogito",
@@ -7950,7 +7952,9 @@
           "Calabrio merger",
           "acquisition chain",
           "senior pref enforcement",
-          "private equity payout"
+          "private equity payout",
+          "Dave Rhodes",
+          "$23.2M contingent consideration"
         ]
       },
       "monitoring_profile": {
@@ -7973,9 +7977,9 @@
         {
           "person_id": "cogito_senior_liquidation_preference_mike_lipps",
           "name": "Mike Lipps",
-          "title": "Chairman & Interim CEO, Verint (Thoma Bravo Operating Partner)",
+          "title": "Chairman, Verint (Thoma Bravo Operating Partner)",
           "priority": "high",
-          "relevance": "Currently running the combined Verint/Calabrio entity post-Thoma Bravo acquisition. Decision-maker on legacy obligations including Cogito-related payouts.",
+          "relevance": "Chairs the combined Verint/Calabrio board post-Thoma Bravo acquisition. Served as interim CEO (Nov 2025–Feb 2026) before handing off to Dave Rhodes. Retains board-level oversight of legacy obligations including Cogito-related payouts.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -7997,13 +8001,25 @@
         {
           "person_id": "cogito_senior_liquidation_preference_joshua_feast",
           "name": "Joshua Feast",
-          "title": "Founder & CEO, Cogito (now at Verint)",
+          "title": "Co-Founder & former CEO, Cogito (now at Verint)",
           "priority": "high",
-          "relevance": "Cogito's founder. May have insight into or influence over the resolution of legacy investor obligations post-acquisition.",
+          "relevance": "Cogito's co-founder, transitioned into Verint org post-acquisition. May have insight into or influence over the resolution of legacy investor obligations.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "cogito_senior_liquidation_preference_dave_rhodes",
+          "name": "Dave Rhodes",
+          "title": "CEO, Verint",
+          "priority": "high",
+          "relevance": "Named permanent Verint CEO Feb 2026, succeeding Mike Lipps as interim. Former Calabrio CEO; prior senior roles at Sauce Labs, Autodesk, Microsoft. As operational decision-maker for the combined entity, directly controls legacy obligation payouts including Cogito contingent consideration.",
+          "monitor_for": [
+            "departure",
+            "appointment",
             "public_comments"
           ]
         }
@@ -8011,31 +8027,46 @@
       "search_config": {
         "search_terms_include": [
           "Cogito Corp Verint acquisition",
-          "Verint Thoma Bravo acquisition",
+          "Verint Thoma Bravo contingent consideration",
+          "Verint Thoma Bravo legacy obligations",
           "Cogito investor payout",
-          "Verint Calabrio merger",
-          "Thoma Bravo Verint",
-          "Cogito contingent consideration"
+          "Thoma Bravo Verint capital structure",
+          "Cogito contingent consideration",
+          "Verint acquisition liabilities",
+          "Cogito earnout payout"
         ],
         "search_terms_exclude": [
           "Cognito",
           "Verint customer engagement",
           "Calabrio standalone",
-          "contact center software generic"
+          "contact center software generic",
+          "Verint CX platform",
+          "Verint AI bot",
+          "Verint workforce optimization",
+          "Verint product launch",
+          "Calabrio product",
+          "Verint customer engagement platform",
+          "Verint Da Vinci"
         ],
         "disambiguation_terms": [
           "Cogito Boston AI",
           "Verint Cogito acquisition 2024",
-          "Thoma Bravo Verint 2025",
+          "Thoma Bravo Verint legacy liabilities",
           "senior liq pref position",
-          "Calabrio merger Verint"
+          "Cogito contingent consideration October 2026"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "verint.com",
+          "thomabravo.com",
+          "benzinga.com",
+          "cxtoday.com",
+          "calcalistech.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "special_situation_standard"
       },
@@ -8048,7 +8079,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Senior liquidation preference position in Cogito Corp. Cogito was acquired by Verint (Oct 2024), which was subsequently acquired by Thoma Bravo (Nov 2025). Payouts still owed.",
+        "structure_note": "Senior liquidation preference position in Cogito Corp. Cogito acquired by Verint (Oct 2024) for $61.38M ($38.19M cash + up to ~$23.2M contingent consideration through Oct 2026). Verint subsequently taken private by Thoma Bravo (Nov 2025, ~$2B). Combined with Calabrio under Verint brand. Dave Rhodes (ex-Calabrio CEO) named Verint CEO Feb 2026. Payouts still owed.",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
@@ -8064,9 +8095,14 @@
           "Calabrio merger",
           "acquisition chain",
           "senior pref enforcement",
-          "private equity payout"
+          "private equity payout",
+          "Dave Rhodes",
+          "Verint restructuring",
+          "Verint layoffs",
+          "contingent consideration deadline"
         ]
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "bourbon_barrels",
@@ -8077,28 +8113,30 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Wilderness Trail Distillery",
+        "domicile": "US"
       },
       "aliases": [
         "Bourbon Barrels",
         "Bourbon Barrels (Wilderness Trail / Campari)"
       ],
       "description": {
-        "one_line": "Physical bourbon barrel ownership at Wilderness Trail Distillery, now owned by Campari Group."
+        "one_line": "Physical bourbon barrel ownership stored at Wilderness Trail Distillery (Danville, KY). Inventory financing structure with open-market sellability — barrels can be sold to any willing buyer, not solely the producing distillery. Wilderness Trail 70% owned by Campari Group since Jan 2024."
       },
       "investment_context": {
-        "thesis_summary": "Exposure to bourbon market appreciation and Wilderness Trail's production growth post-Campari acquisition. Value tied to aging trajectory, spirits pricing, and distillery operational stability under new ownership.",
-        "why_we_own_it": "Tangible alternative asset with bourbon market upside and Campari Group operational leverage.",
-        "key_debate": "Will Campari's ownership enhance Wilderness Trail's production and distribution, or disrupt barrel storage terms?",
+        "thesis_summary": "Physical ownership of aging bourbon barrels stored at Wilderness Trail Distillery. Functions as an inventory financing play with open-market liquidity — barrels sellable to any willing buyer, not restricted to Wilderness Trail or Campari. Value driven by aging trajectory, bourbon market demand (particularly for aged expressions), and spirits pricing. Current market favors aged barrel holders as demand shifts toward craft/single-barrel releases despite broader surplus conditions. EU tariff uncertainty (potential 50% tariff deferred to Aug 2026) is a macro risk to export-driven pricing.",
+        "why_we_own_it": "Tangible alternative asset with bourbon market upside. Open-market sellability provides liquidity optionality beyond the producing distillery. Aged barrel pricing power increasing as market shifts toward premium aged expressions.",
+        "key_debate": "Will aging bourbon barrel values continue to appreciate amid surplus production conditions and tariff uncertainty, or will softening secondary-market demand and export headwinds compress returns?",
         "risk_tags": [
-          "ownership_transition",
           "liquidity",
           "commodity_pricing",
           "regulatory",
           "tariffs",
+          "tariff_escalation",
           "storage_access",
-          "market_demand"
+          "market_demand",
+          "secondary_market_softening",
+          "export_demand_decline"
         ],
         "thesis_keywords": [
           "Wilderness Trail",
@@ -8110,7 +8148,12 @@
           "spirits pricing",
           "TTB regulation",
           "tariffs",
-          "distillery acquisition"
+          "Simon Hunt",
+          "barrel aging premium",
+          "bourbon surplus",
+          "EU whiskey tariff",
+          "private barrel program",
+          "open market sellability"
         ]
       },
       "monitoring_profile": {
@@ -8133,9 +8176,9 @@
         {
           "person_id": "bourbon_barrels_shane_baker",
           "name": "Shane Baker",
-          "title": "Co-Founder & Master Distiller, Wilderness Trail",
+          "title": "Co-Founder, President & CEO, Wilderness Trail Distillery; Master Distiller",
           "priority": "high",
-          "relevance": "Co-founded Wilderness Trail. His continued involvement post-Campari acquisition matters for production quality and barrel program continuity.",
+          "relevance": "Co-founded Wilderness Trail with Pat Heist in 2012. Mechanical engineering background; also co-founded Ferm Solutions fermentation consultancy. Continues to lead production and operations post-Campari acquisition. His continued involvement matters for production quality and barrel program continuity.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -8146,9 +8189,9 @@
         {
           "person_id": "bourbon_barrels_pat_heist",
           "name": "Pat Heist",
-          "title": "Co-Founder, Wilderness Trail",
+          "title": "Co-Founder & Chief Scientific Officer, Wilderness Trail Distillery",
           "priority": "high",
-          "relevance": "Co-founded alongside Baker. Fermentation science background.",
+          "relevance": "Co-founded Wilderness Trail with Baker in 2012. PhD in plant pathology; co-founded Ferm Solutions fermentation consultancy. Over 20 years of fermentation science expertise. Leads R&D including proprietary yeast strains and sweet mash process.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -8157,15 +8200,14 @@
           ]
         },
         {
-          "person_id": "bourbon_barrels_bob_kunze_concewitz",
-          "name": "Bob Kunze-Concewitz",
+          "person_id": "bourbon_barrels_simon_hunt",
+          "name": "Simon Hunt",
           "title": "CEO, Campari Group",
-          "priority": "high",
-          "relevance": "Campari Group CEO overseeing Wild Turkey and now Wilderness Trail. His strategic decisions on the bourbon portfolio, pricing, and barrel programs affect the value of stored inventory.",
+          "priority": "medium",
+          "relevance": "Campari Group CEO since Jan 2025, succeeding Bob Kunze-Concewitz (retired Apr 2024) after brief interim period. 30+ year spirits industry veteran; prior senior roles at William Grant & Sons, Diageo (VP Global Smirnoff), Pernod Ricard. Strategic decisions on Campari's bourbon portfolio (Wild Turkey, Wilderness Trail) and barrel programs affect the broader ecosystem for barrel storage and demand.",
           "monitor_for": [
             "departure",
             "appointment",
-            "insider_transaction",
             "public_comments"
           ]
         }
@@ -8179,7 +8221,10 @@
           "Kentucky bourbon pricing",
           "bourbon tariff",
           "spirits industry 2026",
-          "Campari Group earnings bourbon"
+          "Campari Group earnings bourbon",
+          "bourbon barrel aging value",
+          "bourbon tariff EU 2026",
+          "aged bourbon barrel demand"
         ],
         "search_terms_exclude": [
           "wilderness trail hiking",
@@ -8197,20 +8242,26 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "distillerytrail.com",
+          "thespiritsbusiness.com",
+          "fredminnick.com",
+          "gobourbon.com",
+          "craftspiritsmag.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "special_situation_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Physical bourbon barrels stored at Wilderness Trail Distillery, which was acquired by Wild Turkey/Campari Group.",
+        "structure_note": "Physical bourbon barrels stored at Wilderness Trail Distillery (Danville, KY). Inventory financing structure — barrels are owned outright with open-market sellability to any willing buyer. Wilderness Trail 70% acquired by Campari Group (Jan 2024, $420M) with option on remaining 30% by 2031 ($600M total valuation). Baker and Heist retain operational roles.",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
@@ -8226,9 +8277,14 @@
           "spirits pricing",
           "TTB regulation",
           "tariffs",
-          "distillery acquisition"
+          "Simon Hunt",
+          "bourbon tariff EU",
+          "barrel aging premium",
+          "bourbon surplus",
+          "Wilderness Trail private barrel"
         ]
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "mercato_partners",
@@ -8239,19 +8295,19 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Mercato Partners",
+        "domicile": "US"
       },
       "aliases": [
         "Mercato Partners",
         "Mercato Partners (Co-Investor Monitoring)"
       ],
       "description": {
-        "one_line": "Salt Lake City growth equity firm co-investing in our portfolio companies Kalderos and Cylinder Health."
+        "one_line": "Salt Lake City-based growth equity firm and co-investor in portfolio companies Kalderos (Series A lead, Series B) and Cylinder Health (Series B lead). Growth fund branded as Traverse. Not a direct LP commitment — monitored as co-investor partner."
       },
       "investment_context": {
-        "thesis_summary": "Monitor Mercato's fund performance, board activity, and follow-on investment decisions in shared holdings to gauge co-investor conviction and signal portfolio company health shifts.",
-        "why_we_own_it": "Co-investor intelligence on shared portfolio companies Kalderos and Cylinder Health; track their support and engagement signals.",
+        "thesis_summary": "Monitor Mercato's fund performance, board activity, and follow-on investment decisions in shared holdings to gauge co-investor conviction and signal portfolio company health shifts. CEO Joe Kaiser holds board seats at both Kalderos and Cylinder Health, making his activity the primary signal channel. Mercato led Kalderos Series A ($7M) and participated in Series B ($28M); led Cylinder Health Series B ($31M).",
+        "why_we_own_it": "Co-investor intelligence on shared portfolio companies Kalderos and Cylinder Health; track their support and engagement signals. Joe Kaiser's board presence at both companies provides direct visibility into co-investor conviction.",
         "key_debate": "Will Mercato's continued board engagement and follow-on investment support validate our conviction in Kalderos and Cylinder Health?",
         "risk_tags": [
           "co_investor_divergence",
@@ -8288,11 +8344,35 @@
       },
       "key_people": [
         {
-          "person_id": "mercato_partners_ryan_dolan",
-          "name": "Ryan Dolan",
-          "title": "Managing Director, Mercato Partners",
+          "person_id": "mercato_partners_joe_kaiser",
+          "name": "Joe Kaiser",
+          "title": "CEO & Managing Director, Mercato Partners",
+          "priority": "high",
+          "relevance": "Became CEO in Aug 2024, succeeding co-founder Greg Warnock. Previously Managing Director of growth fund Traverse. Sits on the boards of both Kalderos and Cylinder Health — the single most relevant person for co-investment monitoring and signal tracking.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "mercato_partners_greg_warnock",
+          "name": "Greg Warnock",
+          "title": "Co-Founder & Executive Chairman, Mercato Partners",
           "priority": "medium",
-          "relevance": "Leads growth equity investments at Mercato. His activity and public commentary may signal co-investor intelligence on shared portfolio companies.",
+          "relevance": "Co-founded Mercato Partners in 2007 with Alan Hall. PhD. Transitioned from CEO to Executive Chairman in Aug 2024. Sets firm-level strategy and fund direction.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "mercato_partners_ryan_sanders",
+          "name": "Ryan Sanders",
+          "title": "Managing Director, Mercato Partners (Traverse Growth Fund)",
+          "priority": "medium",
+          "relevance": "Managing Director of Traverse growth fund. Named 2024 VC Outstanding Director by Utah Business and NACD. Active in growth equity deal sourcing and portfolio management.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -8305,7 +8385,9 @@
           "Mercato Partners",
           "Mercato Partners fund",
           "Mercato Partners growth equity",
-          "Mercato Partners Kalderos"
+          "Mercato Partners Kalderos",
+          "Mercato Partners Traverse",
+          "Joe Kaiser Mercato"
         ],
         "search_terms_exclude": [
           "Mercato_Minerals",
@@ -8325,7 +8407,10 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "mercatopartners.com",
+          "pitchbook.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "special_situation_standard"
       },
@@ -8338,7 +8423,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Fund co-investor — Mercato Partners is a co-investor in portfolio holdings Kalderos and Cylinder Health. Not a direct LP commitment, but GP-level news is relevant.",
+        "structure_note": "Co-investor partner — Mercato Partners is a co-investor in portfolio holdings Kalderos (Series A lead, Series B) and Cylinder Health (Series B lead). Not a direct LP commitment. CEO Joe Kaiser holds board seats at both companies. Growth fund branded as Traverse. Founded 2007 in Salt Lake City by Greg Warnock and Alan Hall. 47 portfolio companies; notable exits include Cradlepoint, Domo, Galileo.",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
@@ -8351,9 +8436,12 @@
           "board_seats",
           "follow_on_investments",
           "fund_raises",
-          "GP_team_stability"
+          "GP_team_stability",
+          "Joe Kaiser",
+          "Traverse fund"
         ]
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "dauntless_ventures",
@@ -8364,26 +8452,27 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Dauntless Ventures",
+        "domicile": "US"
       },
       "aliases": [
         "Dauntless Ventures",
         "Dauntless Ventures (SPV Sponsor — Lila Sciences)"
       ],
       "description": {
-        "one_line": "SPV sponsor providing exposure to Lila Sciences through a special purpose vehicle investment structure."
+        "one_line": "Provo, UT-based early-stage VC firm focused on defense, industrial, and hard-tech. SPV sponsor for our Lila Sciences investment. Co-founder Scott Robertson is also a co-founder of Lila Sciences. Selected by DoD for its venture capital program."
       },
       "investment_context": {
-        "thesis_summary": "Dauntless Ventures sponsors our SPV investment in Lila Sciences. We monitor only Lila-related developments, SPV structural changes, and follow-on opportunities through Dauntless.",
-        "why_we_own_it": "Dauntless is the intermediary SPV sponsor enabling our Lila Sciences investment and capital deployment.",
+        "thesis_summary": "Dauntless Ventures sponsors our SPV investment in Lila Sciences. The connection is deeper than typical SPV sponsorship — co-founder Scott Robertson is also a co-founder of Lila Sciences. Dauntless invests in early-stage defense, industrial, nuclear, and biotech companies with a team of military veterans and former Goldman/In-Q-Tel professionals. Selected by DoD for its venture capital program. Monitor Lila-related developments, SPV structural changes, and follow-on opportunities.",
+        "why_we_own_it": "SPV sponsor enabling our Lila Sciences investment. Scott Robertson's dual role as Dauntless co-founder and Lila Sciences co-founder provides unusually deep alignment between sponsor and portfolio company.",
         "key_debate": "Will Lila Sciences achieve clinical and commercial milestones to justify the SPV valuation and structure?",
         "risk_tags": [
           "spv_structure",
           "sponsor_risk",
           "lila_execution",
           "follow_on_dilution",
-          "illiquidity"
+          "illiquidity",
+          "key_person_dual_role"
         ],
         "thesis_keywords": [
           "Lila Sciences",
@@ -8391,7 +8480,11 @@
           "Dauntless Ventures",
           "follow-on",
           "sponsor update",
-          "terms change"
+          "terms change",
+          "Scott Robertson",
+          "Pete Koziol",
+          "defense tech",
+          "DoD venture program"
         ]
       },
       "monitoring_profile": {
@@ -8410,29 +8503,85 @@
         "recency_days": 14,
         "memory_days": 30
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "dauntless_ventures_pete_koziol",
+          "name": "Pete Koziol",
+          "title": "Co-Founder & General Partner, Dauntless Ventures",
+          "priority": "high",
+          "relevance": "Co-founded Dauntless Ventures. Former Navy nuclear engineer, then Goldman Sachs Growth, Senior Analyst at Passport Capital, PM and GP at Bienville. Naval Academy and Stanford GSB. Leads firm investment decisions and DoD venture program relationship.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "dauntless_ventures_scott_robertson",
+          "name": "Scott Robertson",
+          "title": "Co-Founder, Dauntless Ventures; Co-Founder, Lila Sciences",
+          "priority": "high",
+          "relevance": "Dual role as Dauntless co-founder and Lila Sciences co-founder creates deep alignment with our SPV investment. Former Navy Super Hornet pilot and TOPGUN graduate. Early team at Ginkgo Biosecurity, CCO at Solugen. Naval Academy, Harvard Business School, UC Berkeley.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "dauntless_ventures_mike",
+          "name": "Mike (last name unconfirmed)",
+          "title": "Partner, Dauntless Ventures",
+          "priority": "medium",
+          "relevance": "Former Marine Corps attack pilot and senior tactics instructor. Goldman Sachs tech banking, then Managing Director at In-Q-Tel (Silicon Valley and Australia), Head of Australia for Salesforce Ventures. UVA and USC.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "dauntless_ventures_titus",
+          "name": "Titus (last name unconfirmed)",
+          "title": "Partner, Dauntless Ventures",
+          "priority": "medium",
+          "relevance": "Founding head of biotechnology modernization at the Department of Defense. Commissioner on National Security Commission on Emerging Biotechnology. Prior roles in tech strategy at Google and data science at Avidity Biosciences, Amazon, and U.S. intelligence community. PhD from Dartmouth in AI and biotechnology.",
+          "monitor_for": [
+            "departure",
+            "appointment"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
           "Dauntless Ventures Lila Sciences",
-          "Dauntless Ventures SPV"
+          "Dauntless Ventures SPV",
+          "Dauntless Ventures defense",
+          "Dauntless Ventures portfolio",
+          "Pete Koziol Dauntless",
+          "Scott Robertson Dauntless Lila"
         ],
         "search_terms_exclude": [
-          "dauntless portfolio",
-          "dauntless fund",
-          "dauntless companies",
-          "dauntless news"
+          "dauntless gaming",
+          "dauntless ship",
+          "Dauntless Capital Partners"
         ],
         "disambiguation_terms": [
           "Lila Sciences SPV",
-          "Dauntless sponsor",
-          "Lila investment vehicle"
+          "Dauntless Ventures Provo Utah",
+          "Dauntless defense tech venture",
+          "Pete Koziol Goldman Sachs",
+          "Scott Robertson Lila Sciences co-founder"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "dauntlessvc.com",
+          "pitchbook.com",
+          "breakline.org"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "special_situation_standard"
       },
@@ -8445,7 +8594,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "SPV sponsor — Dauntless Ventures sponsored the SPV through which we invested in Lila Sciences. Monitoring only from the perspective of co-investor in that single name.",
+        "structure_note": "SPV sponsor — Dauntless Ventures sponsored the SPV through which we invested in Lila Sciences. Co-founder Scott Robertson is also a co-founder of Lila Sciences, providing deeper-than-typical sponsor alignment. Dauntless is a Provo, UT-based VC firm (founded 2024) focused on defense, industrial, nuclear, and biotech investments. Team of military veterans (Navy, Marines) and former Goldman Sachs/In-Q-Tel professionals. Selected by DoD for its venture capital program. Portfolio includes Vatn Systems, Lila Sciences, Vector.",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
@@ -8457,9 +8606,14 @@
           "Dauntless Ventures",
           "follow-on",
           "sponsor update",
-          "terms change"
+          "terms change",
+          "Scott Robertson",
+          "Pete Koziol",
+          "DoD venture program",
+          "defense tech"
         ]
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "joule_ventures_fund_v",
@@ -8470,35 +8624,46 @@
       "status": "active",
       "priority_tier": "low",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "gp_name": "Joule Ventures",
+        "domicile": "US"
       },
       "aliases": [
-        "Joule Ventures Fund V"
+        "Joule Ventures Fund V",
+        "Janvest Capital Partners Fund V"
       ],
       "description": {
-        "one_line": "Drawdown venture capital fund investing in early-stage clean energy and climate technology companies."
+        "one_line": "LP commitment in Joule Ventures Fund V, a seed-stage venture fund backing Israeli founders commercializing enterprise-grade solutions (cybersecurity, DevOps, fintech, AI, data) in U.S. markets. ~$200M AUM across 5 funds. Held in a separate entity outside the core portfolio."
       },
       "investment_context": {
-        "thesis_summary": "Joule Ventures targets high-growth climate tech startups with strong founding teams and defensible technology. Returns depend on portfolio company exits and follow-on funding success.",
-        "why_we_own_it": "LP commitment provides exposure to venture-backed climate innovation and energy transition themes.",
-        "key_debate": "Timing and exit outcomes for portfolio companies amid energy market volatility and capital availability.",
+        "thesis_summary": "Joule Ventures is a partner-only seed fund investing in Israeli-founded enterprise software companies targeting U.S. markets, with core focus areas in cybersecurity, DevOps, fintech, AI, and data enablement. Typical first check $1–3M with follow-on capacity. Returns depend on portfolio company exits and follow-on funding success in a competitive Israeli enterprise VC market. Held in a separate entity outside the core portfolio.",
+        "why_we_own_it": "LP commitment provides exposure to Israeli enterprise tech ecosystem at seed stage through an experienced, partner-only team with deep Israel-U.S. commercialization networks.",
+        "key_debate": "Can seed-stage Israeli enterprise investments generate strong exit multiples amid a competitive funding environment and geopolitical headwinds affecting Israeli founders?",
         "risk_tags": [
           "drawdown_timing",
           "j_curve_exposure",
           "concentration_risk",
           "gp_execution",
-          "climate_market_cyclicality",
-          "follow_on_risk"
+          "follow_on_risk",
+          "geopolitical_risk_israel",
+          "seed_stage_failure_rate",
+          "enterprise_sales_cycle"
         ],
         "thesis_keywords": [
+          "Joule Ventures",
+          "Janvest Capital Partners",
+          "Israeli founders",
+          "enterprise software",
+          "seed stage",
+          "cybersecurity",
+          "DevOps",
+          "fintech",
+          "AI",
+          "data enablement",
+          "Israel venture capital",
+          "U.S. market entry",
           "capital_calls",
           "distributions",
-          "portfolio_milestones",
-          "gp_updates",
-          "venture_returns",
-          "climate_tech",
-          "clean_energy"
+          "gp_updates"
         ]
       },
       "monitoring_profile": {
@@ -8517,51 +8682,99 @@
         "recency_days": 30,
         "memory_days": 60
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "joule_ventures_daniel_frankenstein",
+          "name": "Daniel Frankenstein",
+          "title": "Co-Founder & Managing Partner, Joule Ventures",
+          "priority": "high",
+          "relevance": "Co-founded Joule Ventures (formerly Janvest Capital Partners). Based in New York. Over a decade of experience in North America and Israel; previously spent 8 years at Corporate Executive Board (NYSE: CEB) advising Fortune 1000 CFOs, then led CEB's Israel market entry in 2009.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "joule_ventures_brian_rosenzweig",
+          "name": "Brian Rosenzweig",
+          "title": "Co-Founder & Managing Partner, Joule Ventures",
+          "priority": "high",
+          "relevance": "Co-founded Joule Ventures. Based in Atlanta. Nearly two decades in Israel's venture market as both investor and entrepreneur. Focus on product-market fit and U.S. commercialization strategy for Israeli founders.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "joule_ventures_dafna_winocur_biran",
+          "name": "Dafna Winocur Biran",
+          "title": "Partner, Joule Ventures",
+          "priority": "high",
+          "relevance": "Tel Aviv-based partner responsible for Israel-side sourcing and portfolio support.",
+          "monitor_for": [
+            "departure",
+            "appointment",
+            "public_comments"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
           "Joule Ventures",
-          "Joule Ventures Fund V"
+          "Joule Ventures Fund V",
+          "Joule Ventures portfolio",
+          "Janvest Capital Partners",
+          "Joule Ventures Israeli founders"
         ],
         "search_terms_exclude": [
-          "Joule",
+          "joule unit",
           "energy_drink",
           "joule_heating",
-          "physics"
+          "physics",
+          "Joule Power",
+          "Joule Capital Partners"
         ],
         "disambiguation_terms": [
-          "Joule Ventures",
-          "Fund V",
-          "venture capital",
-          "climate technology",
-          "clean energy venture"
+          "Joule Ventures Israeli enterprise seed",
+          "Janvest Capital Partners rebranded",
+          "Daniel Frankenstein Joule",
+          "Brian Rosenzweig Joule"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "calcalistech.com",
+          "pitchbook.com",
+          "crunchbase.com",
+          "startuphub.ai"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "drawdown_fund_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
       },
       "notes": {
+        "structure_note": "LP commitment in Joule Ventures Fund V. Held in a separate entity outside the core portfolio. Joule Ventures (formerly Janvest Capital Partners) is a partner-only seed fund (~$200M AUM across 5 funds) focused on Israeli founders building enterprise software for U.S. markets. Offices in Tel Aviv, New York, Atlanta.",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
       "fund_profile": {
-        "gp": "Joule Ventures",
+        "gp": "Joule Ventures (formerly Janvest Capital Partners)",
         "fund_structure": "drawdown",
         "strategy": "venture_fund"
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "partners_capital",
@@ -8572,18 +8785,18 @@
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Partners Capital",
+        "domicile": "UK"
       },
       "aliases": [
         "Partners Capital",
         "Partners Capital (Discretionary Mandate)"
       ],
       "description": {
-        "one_line": "Global outsourced chief investment office (OCIO) managing discretionary multi-asset portfolios for institutional clients."
+        "one_line": "Global outsourced chief investment office (OCIO) managing >$70B AUM across discretionary multi-asset portfolios for endowments, foundations, family offices, and private clients. Founded 2001 in London; 400+ employees across 8 global offices. Our discretionary mandate — monitoring firm health, leadership, and strategy, not underlying holdings."
       },
       "investment_context": {
-        "thesis_summary": "Partners Capital provides professional investment management and strategic asset allocation oversight. Monitor firm health, leadership, strategy shifts, and regulatory standing—not underlying holdings.",
+        "thesis_summary": "Partners Capital provides professional investment management and strategic asset allocation oversight via discretionary mandate. Firm manages >$70B AUM (as of Sep 2025) with 400+ employees across 8 offices globally. Monitor firm health, leadership, strategy shifts, and regulatory standing — not underlying holdings. Healthy organizational signals include steady partner/MD promotion cadence (Jan 2025, Jan 2026) and iCapital PE platform expansion (Feb 2026) broadening distribution reach.",
         "why_we_own_it": "Outsourced discretionary mandate leverages their global investment expertise and portfolio construction capabilities.",
         "key_debate": "Ability to consistently deliver alpha and adapt strategy across market cycles while maintaining stable AUM and client retention.",
         "risk_tags": [
@@ -8602,7 +8815,13 @@
           "regulatory_compliance",
           "investment_strategy",
           "thought_leadership",
-          "client_retention"
+          "client_retention",
+          "Arjun Raghavan",
+          "iCapital partnership",
+          "$70B AUM",
+          "sustainable investing",
+          "Stan Miranda",
+          "Paul Dimitruk"
         ]
       },
       "monitoring_profile": {
@@ -8625,13 +8844,35 @@
         {
           "person_id": "partners_capital_arjun_raghavan",
           "name": "Arjun Raghavan",
-          "title": "CEO, Partners Capital",
+          "title": "Partner & CEO, Partners Capital",
           "priority": "high",
-          "relevance": "CEO of Partners Capital. Firm-level leadership and strategic direction.",
+          "relevance": "CEO since June 2020, succeeding founder Stan Miranda. Joined Partners Capital in 2007; previously led Portfolio Construction and established the firm's Asian operations in Singapore and Hong Kong. Prior roles at Quantiva Capital (equities hedge fund) and Accenture (corporate strategy). CFA charterholder, INSEAD MBA with Distinction, IIT Mumbai. Serves on Board of Directors and Global Investment Committee.",
           "monitor_for": [
             "departure",
             "appointment",
             "insider_transaction",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "partners_capital_stan_miranda",
+          "name": "Stan Miranda",
+          "title": "Co-Founder, Partners Capital",
+          "priority": "medium",
+          "relevance": "Co-founded Partners Capital in London in 2001 with Paul Dimitruk. Served as CEO until transitioning to Arjun Raghavan in June 2020. Founding vision and ongoing board presence.",
+          "monitor_for": [
+            "departure",
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "partners_capital_paul_dimitruk",
+          "name": "Paul Dimitruk",
+          "title": "Co-Founder, Partners Capital",
+          "priority": "medium",
+          "relevance": "Co-founded Partners Capital in 2001 with Stan Miranda. Founding-era strategic direction.",
+          "monitor_for": [
+            "departure",
             "public_comments"
           ]
         }
@@ -8641,7 +8882,10 @@
           "Partners Capital",
           "Partners Capital investment office",
           "Partners Capital OCIO",
-          "Partners Capital AUM"
+          "Partners Capital AUM",
+          "Partners Capital iCapital",
+          "Partners Capital promotions",
+          "Arjun Raghavan Partners Capital"
         ],
         "search_terms_exclude": [
           "individual_holdings",
@@ -8660,7 +8904,11 @@
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "partners-cap.com",
+          "familywealthreport.com",
+          "businesswire.com"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "special_situation_standard"
       },
@@ -8673,7 +8921,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Separately managed account under discretionary mandate by Partners Capital. Not monitoring individual holdings — only firm-level news from a client perspective.",
+        "structure_note": "Separately managed account under discretionary mandate by Partners Capital. Not monitoring individual holdings — only firm-level news from a client perspective. Partners Capital is a global OCIO founded 2001 in London by Stan Miranda and Paul Dimitruk. >$70B AUM as of Sep 2025; 400+ employees across 8 offices (Boston, London, Dallas, Hong Kong, New York, Paris, San Francisco, Singapore). CEO Arjun Raghavan since June 2020. Feb 2026: expanded PE platform distribution via iCapital partnership. Steady leadership promotion cadence (Jan 2025, Jan 2026).",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
@@ -8688,33 +8936,36 @@
           "regulatory_compliance",
           "investment_strategy",
           "thought_leadership",
-          "client_retention"
+          "client_retention",
+          "Arjun Raghavan",
+          "iCapital",
+          "sustainable investing"
         ]
-      }
+      },
+      "last_updated": "2026-04-06"
     },
     {
       "holding_id": "kentucky_truffle_farm",
-      "holding_name": "Kentucky Truffle Farm (Black Summer Truffles)",
+      "holding_name": "Kentucky Truffle Farm",
       "display_name": "Kentucky Truffle Farm",
       "asset_type": "special_situation",
       "subtype": "specialty_agriculture",
       "status": "active",
       "priority_tier": "medium",
       "identifiers": {
-        "ticker": "",
-        "exchange": ""
+        "entity_name": "Kentucky Truffle Farm",
+        "domicile": "US"
       },
       "aliases": [
-        "Kentucky Truffle Farm",
-        "Kentucky Truffle Farm (Black Summer Truffles)"
+        "Kentucky Truffle Farm"
       ],
       "description": {
-        "one_line": "Early-stage Kentucky black summer truffle farm with 5–8 year production timeline."
+        "one_line": "Early-stage Kentucky truffle cultivation operation with 5–8 year production timeline. Species-flexible approach focused on whatever strains are viable in Kentucky's naturally alkaline limestone soils (candidates include T. aestivum, T. melanosporum, T. cumberlandense). Part of a growing Appalachian truffle farming movement. US truffle market ~$190M (2025), growing at ~6.9% CAGR."
       },
       "investment_context": {
-        "thesis_summary": "Agricultural special situation betting on emerging US truffle cultivation market. Success depends on solving production, climate, and niche market development challenges while European import competition persists.",
-        "why_we_own_it": "Exposure to specialty agriculture, long-duration optionality, and potential agritourism upside in underexplored sector.",
-        "key_debate": "Can domestic truffle farming overcome production biology, regional climate fit, and consumer/pricing dynamics versus established European suppliers?",
+        "thesis_summary": "Agricultural special situation betting on emerging US truffle cultivation. Kentucky's Appalachian limestone soils are naturally suited to truffle farming with minimal pH adjustment. Species-flexible approach — monitoring viability of T. aestivum (black summer), T. melanosporum (Périgord black), T. cumberlandense (Kentucky Winter White), and other strains suited to KY conditions. US truffle market ~$190M (2025), projected ~$325M by 2033 at 6.9% CAGR, driven by fine dining demand and reduced reliance on inconsistent European wild harvests. Production biology challenges remain (4–9 year gestation, variable yields, orchard contamination risk). NATGA (~200 members, 100+ orchards) and American Truffle Company are key ecosystem players. USDA specialty crop programs may provide funding pathways.",
+        "why_we_own_it": "Exposure to specialty agriculture with long-duration optionality. Kentucky's natural soil and climate advantages, growing domestic truffle ecosystem (NATGA, American Truffle Company), and bourbon industry cross-pollination (Maker's Mark truffle orchard) create unique regional positioning.",
+        "key_debate": "Can domestic truffle farming overcome production biology (4–9 year gestation, yield variability, fungal contamination), regional climate fit, and consumer/pricing dynamics versus established European suppliers and inconsistent wild harvests?",
         "risk_tags": [
           "agricultural_production_risk",
           "long_gestation_period",
@@ -8723,11 +8974,12 @@
           "limited_domestic_expertise",
           "import_competition",
           "regulatory_uncertainty",
-          "climate_adaptation"
+          "climate_adaptation",
+          "fungal_contamination_risk",
+          "yield_variability"
         ],
         "thesis_keywords": [
           "truffle_market_pricing",
-          "black_summer_truffle",
           "US_truffle_cultivation",
           "agricultural_extension",
           "soil_pH_management",
@@ -8735,7 +8987,18 @@
           "truffle_tourism",
           "European_import_trends",
           "inoculated_trees",
-          "Appalachian_agriculture"
+          "Appalachian_agriculture",
+          "Tuber aestivum",
+          "Tuber melanosporum",
+          "Tuber cumberlandense",
+          "NATGA",
+          "Margaret Townsend",
+          "Newtown Truffiere",
+          "American Truffle Company",
+          "Maker's Mark Star Hill Farm",
+          "$190M US market",
+          "USDA ASCF program",
+          "truffle dog"
         ]
       },
       "monitoring_profile": {
@@ -8754,50 +9017,97 @@
         "recency_days": 14,
         "memory_days": 30
       },
-      "key_people": [],
+      "key_people": [
+        {
+          "person_id": "kentucky_truffle_farm_margaret_townsend",
+          "name": "Margaret Townsend",
+          "title": "President, NATGA; Founder, Newtown Truffiere",
+          "priority": "high",
+          "relevance": "Runs one of the largest operating truffle farms in the US (25 acres, Allen County, KY, founded 2011). President of the North American Truffle Growers Association (~200 members). Cultivates T. melanosporum and T. cumberlandense. Consulted with Maker's Mark to establish truffle orchard at Star Hill Farm. Key connector in the domestic truffle ecosystem and leading voice for Appalachian truffle farming.",
+          "monitor_for": [
+            "public_comments",
+            "appointment"
+          ]
+        },
+        {
+          "person_id": "kentucky_truffle_farm_robert_chang",
+          "name": "Robert Chang",
+          "title": "Co-Founder, American Truffle Company",
+          "priority": "medium",
+          "relevance": "Co-founded American Truffle Company (2007) with Dr. Paul Thomas. Proprietary inoculation technology; ships inoculated trees from Portland, OR lab. Key supplier of inoculated trees for US truffle orchards. Partnership model with growers ($17K–$25K/acre, profit share).",
+          "monitor_for": [
+            "public_comments"
+          ]
+        },
+        {
+          "person_id": "kentucky_truffle_farm_paul_thomas",
+          "name": "Dr. Paul Thomas",
+          "title": "Co-Founder & Chief Scientist, American Truffle Company",
+          "priority": "medium",
+          "relevance": "Developed proprietary root inoculation methodology that expanded the viable range of truffle cultivation in North America. Scientific backbone of American Truffle Company's orchard establishment program.",
+          "monitor_for": [
+            "public_comments"
+          ]
+        }
+      ],
       "search_config": {
         "search_terms_include": [
-          "black summer truffle cultivation",
+          "truffle cultivation Kentucky",
           "truffle farming United States",
           "Tuber aestivum cultivation",
+          "Tuber melanosporum cultivation US",
+          "Tuber cumberlandense",
           "Kentucky agriculture specialty crops",
           "truffle market price",
           "truffle farming Southeast US",
-          "USDA specialty crop grant",
-          "Kentucky truffle"
+          "USDA specialty crop grant truffle",
+          "Kentucky truffle",
+          "NATGA truffle growers",
+          "Newtown Truffiere Kentucky",
+          "American Truffle Company",
+          "Maker's Mark truffle orchard",
+          "truffle cultivation Appalachia"
         ],
         "search_terms_exclude": [
           "truffle_shuffle",
           "chocolate_truffle",
           "truffle_pig",
-          "truffle_oil_brand"
+          "truffle_oil_brand",
+          "truffle fries recipe",
+          "truffle salt brand"
         ],
         "disambiguation_terms": [
-          "Kentucky",
-          "Tuber_aestivum",
-          "black_summer_truffle",
-          "inoculated_tree_farming",
-          "agricultural_venture"
+          "Kentucky truffle farm cultivation",
+          "Tuber aestivum Tuber melanosporum Tuber cumberlandense",
+          "inoculated tree truffle farming",
+          "Appalachian specialty agriculture",
+          "NATGA North American Truffle Growers"
         ],
         "preferred_source_types": [
           "primary",
           "regulatory",
           "major_financial_press"
         ],
-        "preferred_source_domains": [],
+        "preferred_source_domains": [
+          "trufflegrowers.com",
+          "americantruffle.com",
+          "pbs.org",
+          "wkms.org",
+          "newcropsorganics.ces.ncsu.edu"
+        ],
         "blocked_source_domains": [],
         "search_strategy": "special_situation_standard"
       },
       "workflow_config": {
         "enable_web_search": true,
         "enable_person_monitoring": true,
-        "enable_sector_context": false,
+        "enable_sector_context": true,
         "emit_executive_summary": true,
         "emit_team_memo": true,
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Early-stage truffle cultivation operation in Kentucky growing black summer truffles (Tuber aestivum).",
+        "structure_note": "Early-stage truffle cultivation operation in Kentucky. Species-flexible approach — focused on whatever strains are viable in KY's naturally alkaline limestone soils, including T. aestivum (black summer), T. melanosporum (Périgord black), and T. cumberlandense (Kentucky Winter White). Part of a broader Appalachian truffle farming movement (~12 growers in KY). NATGA (~200 members, 100+ orchards) is the key industry body; president Margaret Townsend operates Newtown Truffiere (25 acres, Allen County, KY). Maker's Mark has established its own truffle orchard at Star Hill Farm with Townsend's consultation. US truffle market ~$190M (2025), projected ~$325M by 2033. Périgord black truffles command min $60/oz. American Truffle Company is key inoculated tree supplier ($17K–$25K/acre setup). USDA $1B ASCF specialty crop program (Feb 2026) may provide funding pathways.",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
@@ -8805,7 +9115,6 @@
         "instrument_type": "specialty_agriculture",
         "key_terms_to_monitor": [
           "truffle_market_pricing",
-          "black_summer_truffle",
           "US_truffle_cultivation",
           "agricultural_extension",
           "soil_pH_management",
@@ -8813,9 +9122,19 @@
           "truffle_tourism",
           "European_import_trends",
           "inoculated_trees",
-          "Appalachian_agriculture"
+          "Appalachian_agriculture",
+          "NATGA",
+          "Margaret Townsend",
+          "American Truffle Company",
+          "Maker's Mark truffle",
+          "USDA specialty crop",
+          "fungal contamination",
+          "truffle yield",
+          "Tuber melanosporum",
+          "Tuber cumberlandense"
         ]
-      }
+      },
+      "last_updated": "2026-04-06"
     }
   ]
 }
