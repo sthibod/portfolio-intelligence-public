@@ -25,6 +25,7 @@ class CreditExhaustedError(Exception):
 # Constants
 # ---------------------------------------------------------------------------
 MODEL = "claude-sonnet-4-6"
+MAX_TOKENS = 8192  # Sonnet 4.6 max; prevents truncated JSON on busy holdings
 MAX_RETRIES = 5
 RETRY_DELAY = 30  # seconds (initial backoff)
 MAX_SEARCH_USES = 5
@@ -66,7 +67,7 @@ def query_holding(
         try:
             response = client.messages.create(
                 model=MODEL,
-                max_tokens=4096,
+                max_tokens=MAX_TOKENS,
                 system=system_prompt,
                 tools=[
                     {

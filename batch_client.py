@@ -11,7 +11,7 @@ import time
 
 import anthropic
 
-from research_client import MODEL, MAX_SEARCH_USES, RawResponse
+from research_client import MODEL, MAX_TOKENS, MAX_SEARCH_USES, RawResponse
 
 log = logging.getLogger(__name__)
 
@@ -42,7 +42,7 @@ def submit_research_batch(
             "custom_id": req["custom_id"],
             "params": {
                 "model": MODEL,
-                "max_tokens": 4096,
+                "max_tokens": MAX_TOKENS,
                 "system": system_prompt,
                 "tools": [
                     {

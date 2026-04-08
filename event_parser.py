@@ -237,6 +237,72 @@ def _clamp(value, low=0.0, high=1.0) -> float:
         return 0.5
 
 
+def _repair_truncated_json(json_str: str) -> list[dict] | None:
+    """
+    Attempt to recover complete event objects from truncated JSON.
+
+    When the model hits max_tokens mid-JSON, the array is cut off like:
+        [{...}, {...}, {"title": "Some trun
+    We find the last complete object boundary and parse everything before it.
+    Returns a list of dicts on success, or None if recovery fails.
+    """
+    # Walk backwards from the end to find the last '},' or '}' that closes
+    # a top-level array element. We look for the pattern: a closing brace
+    # followed by a comma (or end of complete object) at bracket depth 1.
+    # Simpler approach: repeatedly trim from the end and try to parse.
+    # Start by stripping any trailing incomplete characters.
+
+    # Find all positions where a top-level object closes: '},\n' at depth 1
+    bracket_depth = 0
+    last_complete_obj_end = None
+    in_string = False
+    escape_next = False
+
+    for i, ch in enumerate(json_str):
+        if escape_next:
+            escape_next = False
+            continue
+        if ch == "\\":
+            escape_next = True
+            continue
+        if ch == '"':
+            in_string = not in_string
+            continue
+        if in_string:
+            continue
+
+        if ch == "[":
+            bracket_depth += 1
+        elif ch == "]":
+            bracket_depth -= 1
+        elif ch == "{":
+            bracket_depth += 1
+        elif ch == "}":
+            bracket_depth -= 1
+            # A closing brace at depth 1 means we just closed a top-level
+            # array element (depth: 0=outside, 1=in array, 2+=in object)
+            if bracket_depth == 1:
+                last_complete_obj_end = i
+
+    if last_complete_obj_end is None:
+        return None
+
+    # Slice up to and including the last complete object, then close the array
+    repaired = json_str[: last_complete_obj_end + 1].rstrip().rstrip(",") + "\n]"
+    # Ensure it starts with [
+    if not repaired.lstrip().startswith("["):
+        repaired = "[\n" + repaired
+
+    try:
+        parsed = json.loads(repaired)
+        if isinstance(parsed, list) and len(parsed) > 0:
+            return parsed
+    except json.JSONDecodeError:
+        pass
+
+    return None
+
+
 def parse_response(raw_text: str, holding_id: str) -> ParsedResult:
     """
     Parse a raw Claude response into structured events and markdown.
@@ -274,12 +340,20 @@ def parse_response(raw_text: str, holding_id: str) -> ParsedResult:
     try:
         events_raw = json.loads(json_str)
     except json.JSONDecodeError as e:
-        result.parse_errors.append(
-            f"[{holding_id}] Malformed JSON in response: {e}. "
-            f"Using markdown-only output."
-        )
-        # Keep markdown with JSON stripped (already set above)
-        return result
+        # Attempt to salvage complete events from truncated JSON
+        repaired = _repair_truncated_json(json_str)
+        if repaired is not None:
+            events_raw = repaired
+            result.parse_errors.append(
+                f"[{holding_id}] Truncated JSON repaired: recovered "
+                f"{len(repaired)} complete event(s) from malformed response."
+            )
+        else:
+            result.parse_errors.append(
+                f"[{holding_id}] Malformed JSON in response: {e}. "
+                f"Using markdown-only output."
+            )
+            return result
 
     if not isinstance(events_raw, list):
         result.parse_errors.append(
