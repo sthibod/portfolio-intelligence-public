@@ -66,7 +66,7 @@ def poll_batch(
     batch_id: str,
     poll_interval: int = BATCH_POLL_INTERVAL,
     max_wait: int = BATCH_MAX_WAIT,
-) -> anthropic.types.messages.batch.Batch:
+):
     """
     Poll a batch until it reaches 'ended' status.
 
