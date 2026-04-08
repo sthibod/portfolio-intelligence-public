@@ -2,13 +2,10 @@ name: Weekly Portfolio Memo
 
 on:
   schedule:
-    # Every Thursday at 1:00 AM Eastern (5:00 AM UTC during EDT Mar-Nov)
-    # During EST (Nov-Mar) this fires at midnight ET. Adjust to "0 6 * * 4"
-    # if you want 1 AM EST year-round.
-    - cron: "0 5 * * 4"
-    # ONE-TIME: April 8, 2026 at 1:00 AM ET (5:00 AM UTC)
-    # REMOVE THIS LINE after the run completes.
-    - cron: "0 5 8 4 *"
+    # Every Thursday at 6:00 AM Eastern (10:00 UTC during EDT Mar-Nov)
+    # Shifted from 05:00 UTC to avoid peak API contention.
+    # During EST (Nov-Mar) this fires at 5 AM ET.
+    - cron: "0 10 * * 4"
   workflow_dispatch:
     inputs:
       recency_days:
@@ -35,6 +32,11 @@ on:
         description: "Max second-pass follow-up queries (0 to disable)"
         required: false
         default: "15"
+        type: string
+      holdings_list:
+        description: "Comma-separated holding names/IDs (leave empty for all)"
+        required: false
+        default: ""
         type: string
 
 jobs:
@@ -68,21 +70,13 @@ jobs:
         run: |
           # Defaults for scheduled (cron) runs
           if [ "${{ github.event_name }}" = "schedule" ]; then
-            # Check if this is the one-time April 8 bootstrap run
-            TODAY=$(date -u +%m-%d)
-            if [ "$TODAY" = "04-08" ]; then
-              echo "recency_days=45" >> $GITHUB_OUTPUT
-              echo "reset_memory=true" >> $GITHUB_OUTPUT
-              echo "max_followups=15" >> $GITHUB_OUTPUT
-              echo "Detected one-time bootstrap run (April 8) — 45-day lookback, reset memory"
-            else
-              echo "recency_days=7" >> $GITHUB_OUTPUT
-              echo "reset_memory=false" >> $GITHUB_OUTPUT
-              echo "max_followups=15" >> $GITHUB_OUTPUT
-              echo "Standard weekly run — 7-day lookback"
-            fi
+            echo "recency_days=7" >> $GITHUB_OUTPUT
+            echo "reset_memory=false" >> $GITHUB_OUTPUT
+            echo "max_followups=15" >> $GITHUB_OUTPUT
+            echo "Standard weekly run — 7-day lookback"
             echo "test_mode=false" >> $GITHUB_OUTPUT
             echo "single_holding=" >> $GITHUB_OUTPUT
+            echo "holdings_list=" >> $GITHUB_OUTPUT
           else
             # workflow_dispatch — use provided inputs
             echo "recency_days=${{ github.event.inputs.recency_days }}" >> $GITHUB_OUTPUT
@@ -90,6 +84,7 @@ jobs:
             echo "max_followups=${{ github.event.inputs.max_followups }}" >> $GITHUB_OUTPUT
             echo "test_mode=${{ github.event.inputs.test_mode }}" >> $GITHUB_OUTPUT
             echo "single_holding=${{ github.event.inputs.single_holding }}" >> $GITHUB_OUTPUT
+            echo "holdings_list=${{ github.event.inputs.holdings_list }}" >> $GITHUB_OUTPUT
           fi
 
       - name: Run memo generator
@@ -99,7 +94,7 @@ jobs:
           MEMO_RECIPIENTS: ${{ secrets.MEMO_RECIPIENTS }}
           MEMO_FROM_EMAIL: ${{ secrets.MEMO_FROM_EMAIL }}
         run: |
-          ARGS="--output memo_output.md"
+          ARGS="--output memo_output.md --batch"
 
           # Test mode
           if [ "${{ steps.params.outputs.test_mode }}" = "true" ]; then
@@ -109,6 +104,11 @@ jobs:
           # Single holding
           if [ -n "${{ steps.params.outputs.single_holding }}" ]; then
             ARGS="$ARGS --holding '${{ steps.params.outputs.single_holding }}'"
+          fi
+
+          # Multiple holdings (comma-separated)
+          if [ -n "${{ steps.params.outputs.holdings_list }}" ]; then
+            ARGS="$ARGS --holdings '${{ steps.params.outputs.holdings_list }}'"
           fi
 
           # Reset memory

@@ -35,8 +35,10 @@ from query_builder import build_prompt, SYSTEM_PROMPT
 from research_client import (
     query_holding,
     summarize_for_memory,
+    RawResponse,
     CreditExhaustedError,
 )
+from batch_client import run_research_batch
 from event_parser import parse_response, StructuredEvent
 from memory_manager import (
     load_event_memory,
@@ -250,6 +252,16 @@ def main():
         default=15,
         help="Max second-pass follow-up queries (default: 15, 0 to disable)",
     )
+    parser.add_argument(
+        "--holdings",
+        type=str,
+        help="Comma-separated holding names/IDs to process (substring match each)",
+    )
+    parser.add_argument(
+        "--batch",
+        action="store_true",
+        help="Use Message Batches API for primary research (50%% cheaper, avoids 529s)",
+    )
     args = parser.parse_args()
 
     # Load env
@@ -296,6 +308,21 @@ def main():
             sys.exit(1)
         configs = matches
         log.info("Filtered to %d holding(s) matching '%s'.", len(matches), args.holding)
+    elif args.holdings:
+        queries = [q.strip() for q in args.holdings.split(",") if q.strip()]
+        combined = []
+        for q in queries:
+            combined.extend(find_holdings(configs, q))
+        # Deduplicate preserving order
+        seen: set[str] = set()
+        configs = [
+            c for c in combined
+            if c.holding_id not in seen and not seen.add(c.holding_id)
+        ]
+        if not configs:
+            log.error("No holdings found matching any of: %s", ", ".join(queries))
+            sys.exit(1)
+        log.info("Filtered to %d holding(s) from %d queries.", len(configs), len(queries))
     elif args.test:
         configs = configs[:3]
         log.info("Test mode: processing first 3 holdings only.")
@@ -360,214 +387,394 @@ def main():
     results: dict[str, list[HoldingResult]] = {}
     holding_logs: list[HoldingRunLog] = []
     all_selected_events: list[dict] = []
+    failed_holdings: list[tuple[int, HoldingConfig]] = []  # (original_index, config)
     run_start = time.time()
 
     credit_exhausted = False
 
-    for i, config in enumerate(configs, 1):
-        # Resume: skip holdings already completed in a previous run
-        if config.holding_id in completed_holdings:
-            log.info(
-                "[%d/%d] SKIP (resumed): %s — already has raw response",
-                i, len(configs), config.holding_name,
-            )
-            continue
+    if args.batch and not args.resume:
+        # ===================================================================
+        # Phase 4 (BATCH MODE): Submit all holdings as one batch, then
+        # process results. 50% cheaper, avoids 529 overload errors.
+        # ===================================================================
+        log.info("BATCH MODE: Building prompts for %d holdings...", len(configs))
 
-        # Early exit if credits were exhausted on a prior holding
-        if credit_exhausted:
+        # Build prompts for all holdings
+        batch_requests = []
+        config_map: dict[str, HoldingConfig] = {}  # holding_id -> config
+        prompt_map: dict[str, dict] = {}  # holding_id -> {prior_items, active_trigs}
+
+        for config in configs:
+            if config.holding_id in completed_holdings:
+                continue
+            prior_items = (
+                get_prior_items(legacy_memory, config.holding_name)
+                if use_memory else []
+            )
+            today_str = datetime.now().strftime("%Y-%m-%d")
+            active_trigs = (
+                get_active_triggers(watch_triggers, config.holding_id, today_str)
+                if use_memory else []
+            )
+            user_prompt = build_prompt(
+                config, prior_items=prior_items, active_triggers=active_trigs
+            )
+            batch_requests.append({
+                "custom_id": config.holding_id,
+                "user_prompt": user_prompt,
+            })
+            config_map[config.holding_id] = config
+            prompt_map[config.holding_id] = {
+                "prior_items": prior_items,
+                "active_trigs": active_trigs,
+            }
+
+        if batch_requests:
+            log.info("Submitting batch of %d holdings...", len(batch_requests))
+            try:
+                batch_results = run_research_batch(
+                    client, SYSTEM_PROMPT, batch_requests
+                )
+            except Exception as e:
+                log.error("Batch submission/polling failed: %s", e)
+                log.error("Falling back to sequential processing.")
+                batch_results = {}
+                # Mark all as failed so retry queue or sequential fallback can handle them
+                for req in batch_requests:
+                    batch_results[req["custom_id"]] = f"BatchSubmitError: {e}"
+
+            # Process batch results
+            for holding_id, raw in batch_results.items():
+                config = config_map[holding_id]
+                run_log = HoldingRunLog(
+                    holding_id=config.holding_id,
+                    holding_name=config.holding_name,
+                    search_strategy=config.search_strategy,
+                )
+                run_log.start_time = datetime.now().isoformat()
+
+                if isinstance(raw, str):
+                    # Error result
+                    run_log.error = raw
+                    log.error("[BATCH] FAILED: %s — %s", config.holding_name, raw)
+                    failed_holdings.append((0, config))
+                    run_log.end_time = datetime.now().isoformat()
+                    holding_logs.append(run_log)
+                    continue
+
+                run_log.raw_response_success = True
+
+                # Save raw response
+                raw_path = os.path.join(
+                    run_dir, "raw_responses", f"{config.holding_id}.txt"
+                )
+                with open(raw_path, "w", encoding="utf-8") as f:
+                    f.write(raw.text)
+
+                if raw.no_material:
+                    run_log.no_material = True
+                    log.info("[BATCH] %s — No material developments.", config.holding_name)
+                    run_log.end_time = datetime.now().isoformat()
+                    holding_logs.append(run_log)
+                    continue
+
+                # Parse structured events + markdown
+                parsed = parse_response(raw.text, config.holding_id)
+                run_log.candidate_event_count = len(parsed.events)
+
+                events_path = os.path.join(
+                    run_dir, "parsed_events", f"{config.holding_id}.json"
+                )
+                with open(events_path, "w", encoding="utf-8") as f:
+                    json.dump(
+                        [e.to_dict() for e in parsed.events],
+                        f, indent=2, ensure_ascii=False,
+                    )
+
+                if parsed.parse_errors:
+                    for err in parsed.parse_errors:
+                        log.warning("  Parse: %s", err)
+
+                # Classify events
+                classifications = {}
+                dedup_counts = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
+                for event in parsed.events:
+                    cls = classify_event(event, event_memory) if use_memory else "new"
+                    classifications[event.title] = cls
+                    dedup_counts[cls] = dedup_counts.get(cls, 0) + 1
+                run_log.memory_dedup_decisions = dedup_counts
+
+                # Select events
+                selected, decisions = select_events(
+                    parsed.events, config, classifications, thresholds
+                )
+                run_log.selected_event_count = len(selected)
+
+                markdown = parsed.markdown if parsed.markdown else raw.text
+
+                if selected or markdown:
+                    log.info(
+                        "[BATCH] %s: %d/%d events selected",
+                        config.holding_name, len(selected), len(parsed.events),
+                    )
+                    label = config.asset_type_label
+                    if label not in results:
+                        results[label] = []
+                    results[label].append(HoldingResult(config, selected, markdown))
+                    for ev in selected:
+                        all_selected_events.append(ev.to_dict())
+
+                    if use_memory and selected:
+                        update_event_memory(
+                            event_memory, config.holding_id, selected, classifications
+                        )
+                    if use_memory:
+                        new_wt = []
+                        for ev in selected:
+                            new_wt.extend(ev.watch_triggers)
+                        if new_wt:
+                            add_watch_triggers(
+                                watch_triggers, config.holding_id,
+                                config.holding_name, new_wt
+                            )
+                        active_trigs = prompt_map[holding_id]["active_trigs"]
+                        if active_trigs:
+                            resolve_triggers(
+                                watch_triggers, config.holding_id,
+                                [t["description"] for t in active_trigs]
+                            )
+
+                    # Memory summarization (synchronous — depends on result)
+                    if use_memory:
+                        new_items = summarize_for_memory(
+                            client, config.holding_name, markdown
+                        )
+                        update_legacy_memory(
+                            legacy_memory, config.holding_name, new_items
+                        )
+                        time.sleep(INTER_CALL_DELAY)
+                else:
+                    run_log.no_material = True
+                    log.info("[BATCH] %s — No material events after selection.", config.holding_name)
+
+                run_log.end_time = datetime.now().isoformat()
+                holding_logs.append(run_log)
+
+            log.info(
+                "Batch processing complete: %d succeeded, %d failed.",
+                len(batch_results) - len(failed_holdings), len(failed_holdings),
+            )
+
+    else:
+        # ===================================================================
+        # Phase 4 (SEQUENTIAL MODE): Process holdings one at a time
+        # ===================================================================
+
+        for i, config in enumerate(configs, 1):
+            # Resume: skip holdings already completed in a previous run
+            if config.holding_id in completed_holdings:
+                log.info(
+                    "[%d/%d] SKIP (resumed): %s — already has raw response",
+                    i, len(configs), config.holding_name,
+                )
+                continue
+
+            # Early exit if credits were exhausted on a prior holding
+            if credit_exhausted:
+                run_log = HoldingRunLog(
+                    holding_id=config.holding_id,
+                    holding_name=config.holding_name,
+                    search_strategy=config.search_strategy,
+                    error="Skipped — API credits exhausted",
+                )
+                run_log.start_time = run_log.end_time = datetime.now().isoformat()
+                holding_logs.append(run_log)
+                continue
+
             run_log = HoldingRunLog(
                 holding_id=config.holding_id,
                 holding_name=config.holding_name,
                 search_strategy=config.search_strategy,
-                error="Skipped — API credits exhausted",
             )
-            run_log.start_time = run_log.end_time = datetime.now().isoformat()
-            holding_logs.append(run_log)
-            continue
+            run_log.start_time = datetime.now().isoformat()
+            hold_start = time.time()
 
-        run_log = HoldingRunLog(
-            holding_id=config.holding_id,
-            holding_name=config.holding_name,
-            search_strategy=config.search_strategy,
-        )
-        run_log.start_time = datetime.now().isoformat()
-        hold_start = time.time()
-
-        log.info(
-            "[%d/%d] Processing: %s (%s) [strategy=%s]",
-            i, len(configs), config.holding_name, config.ticker_display,
-            config.search_strategy,
-        )
-
-        try:
-            # Step A: Get legacy prior items for prompt injection
-            prior_items = (
-                get_prior_items(legacy_memory, config.holding_name)
-                if use_memory
-                else []
-            )
-            if prior_items:
-                log.info("  %d prior items in legacy memory", len(prior_items))
-
-            # Step A2: Get active watch triggers for this holding
-            today_str = datetime.now().strftime("%Y-%m-%d")
-            active_trigs = (
-                get_active_triggers(watch_triggers, config.holding_id, today_str)
-                if use_memory
-                else []
-            )
-            if active_trigs:
-                log.info("  %d active watch triggers due", len(active_trigs))
-
-            # Step B: Build prompt from config
-            user_prompt = build_prompt(
-                config, prior_items=prior_items, active_triggers=active_trigs
+            log.info(
+                "[%d/%d] Processing: %s (%s) [strategy=%s]",
+                i, len(configs), config.holding_name, config.ticker_display,
+                config.search_strategy,
             )
 
-            # Step C: Call Claude
-            raw_response = query_holding(
-                client, SYSTEM_PROMPT, user_prompt, config.holding_name
-            )
-            run_log.raw_response_success = True
+            try:
+                # Step A: Get legacy prior items for prompt injection
+                prior_items = (
+                    get_prior_items(legacy_memory, config.holding_name)
+                    if use_memory
+                    else []
+                )
+                if prior_items:
+                    log.info("  %d prior items in legacy memory", len(prior_items))
 
-            # Save raw response
-            raw_path = os.path.join(
-                run_dir, "raw_responses", f"{config.holding_id}.txt"
-            )
-            with open(raw_path, "w", encoding="utf-8") as f:
-                f.write(raw_response.text)
+                # Step A2: Get active watch triggers for this holding
+                today_str = datetime.now().strftime("%Y-%m-%d")
+                active_trigs = (
+                    get_active_triggers(watch_triggers, config.holding_id, today_str)
+                    if use_memory
+                    else []
+                )
+                if active_trigs:
+                    log.info("  %d active watch triggers due", len(active_trigs))
 
-            if raw_response.no_material:
-                run_log.no_material = True
-                log.info("  No material developments.")
-                run_log.end_time = datetime.now().isoformat()
-                run_log.duration_seconds = round(time.time() - hold_start, 2)
-                holding_logs.append(run_log)
-                if i < len(configs):
-                    time.sleep(INTER_CALL_DELAY)
-                continue
-
-            # Step D: Parse structured events + markdown
-            parsed = parse_response(raw_response.text, config.holding_id)
-            run_log.candidate_event_count = len(parsed.events)
-
-            # Save parsed events
-            events_path = os.path.join(
-                run_dir, "parsed_events", f"{config.holding_id}.json"
-            )
-            with open(events_path, "w", encoding="utf-8") as f:
-                json.dump(
-                    [e.to_dict() for e in parsed.events],
-                    f,
-                    indent=2,
-                    ensure_ascii=False,
+                # Step B: Build prompt from config
+                user_prompt = build_prompt(
+                    config, prior_items=prior_items, active_triggers=active_trigs
                 )
 
-            if parsed.parse_errors:
-                for err in parsed.parse_errors:
-                    log.warning("  Parse: %s", err)
-
-            # Step E: Classify events against memory
-            classifications = {}
-            dedup_counts = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
-            for event in parsed.events:
-                cls = classify_event(event, event_memory) if use_memory else "new"
-                classifications[event.title] = cls
-                dedup_counts[cls] = dedup_counts.get(cls, 0) + 1
-            run_log.memory_dedup_decisions = dedup_counts
-
-            # Step F: Select events via inclusion rules
-            selected, decisions = select_events(
-                parsed.events, config, classifications, thresholds
-            )
-            run_log.selected_event_count = len(selected)
-
-            # Use markdown from parsed response (or fallback to raw text)
-            markdown = parsed.markdown if parsed.markdown else raw_response.text
-
-            if selected or markdown:
-                log.info(
-                    "  %d/%d events selected, dedup: %s",
-                    len(selected), len(parsed.events), dedup_counts,
+                # Step C: Call Claude
+                raw_response = query_holding(
+                    client, SYSTEM_PROMPT, user_prompt, config.holding_name
                 )
+                run_log.raw_response_success = True
 
-                label = config.asset_type_label
-                if label not in results:
-                    results[label] = []
-                results[label].append(
-                    HoldingResult(config, selected, markdown)
+                # Save raw response
+                raw_path = os.path.join(
+                    run_dir, "raw_responses", f"{config.holding_id}.txt"
                 )
+                with open(raw_path, "w", encoding="utf-8") as f:
+                    f.write(raw_response.text)
 
-                # Collect for run artifact
-                for ev in selected:
-                    all_selected_events.append(ev.to_dict())
+                if raw_response.no_material:
+                    run_log.no_material = True
+                    log.info("  No material developments.")
+                    run_log.end_time = datetime.now().isoformat()
+                    run_log.duration_seconds = round(time.time() - hold_start, 2)
+                    holding_logs.append(run_log)
+                    if i < len(configs):
+                        time.sleep(INTER_CALL_DELAY)
+                    continue
 
-                # Step G: Update event memory
-                if use_memory and selected:
-                    update_event_memory(
-                        event_memory, config.holding_id, selected, classifications
+                # Step D: Parse structured events + markdown
+                parsed = parse_response(raw_response.text, config.holding_id)
+                run_log.candidate_event_count = len(parsed.events)
+
+                # Save parsed events
+                events_path = os.path.join(
+                    run_dir, "parsed_events", f"{config.holding_id}.json"
+                )
+                with open(events_path, "w", encoding="utf-8") as f:
+                    json.dump(
+                        [e.to_dict() for e in parsed.events],
+                        f,
+                        indent=2,
+                        ensure_ascii=False,
                     )
 
-                # Step G2: Collect watch triggers from events
-                if use_memory:
-                    new_wt = []
+                if parsed.parse_errors:
+                    for err in parsed.parse_errors:
+                        log.warning("  Parse: %s", err)
+
+                # Step E: Classify events against memory
+                classifications = {}
+                dedup_counts = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
+                for event in parsed.events:
+                    cls = classify_event(event, event_memory) if use_memory else "new"
+                    classifications[event.title] = cls
+                    dedup_counts[cls] = dedup_counts.get(cls, 0) + 1
+                run_log.memory_dedup_decisions = dedup_counts
+
+                # Step F: Select events via inclusion rules
+                selected, decisions = select_events(
+                    parsed.events, config, classifications, thresholds
+                )
+                run_log.selected_event_count = len(selected)
+
+                # Use markdown from parsed response (or fallback to raw text)
+                markdown = parsed.markdown if parsed.markdown else raw_response.text
+
+                if selected or markdown:
+                    log.info(
+                        "  %d/%d events selected, dedup: %s",
+                        len(selected), len(parsed.events), dedup_counts,
+                    )
+
+                    label = config.asset_type_label
+                    if label not in results:
+                        results[label] = []
+                    results[label].append(
+                        HoldingResult(config, selected, markdown)
+                    )
+
+                    # Collect for run artifact
                     for ev in selected:
-                        new_wt.extend(ev.watch_triggers)
-                    if new_wt:
-                        add_watch_triggers(
-                            watch_triggers, config.holding_id,
-                            config.holding_name, new_wt
-                        )
-                        log.info("  %d new watch triggers stored", len(new_wt))
+                        all_selected_events.append(ev.to_dict())
 
-                    # Mark active triggers as resolved (they were investigated this run)
-                    if active_trigs:
-                        resolve_triggers(
-                            watch_triggers, config.holding_id,
-                            [t["description"] for t in active_trigs]
+                    # Step G: Update event memory
+                    if use_memory and selected:
+                        update_event_memory(
+                            event_memory, config.holding_id, selected, classifications
                         )
 
-                # Step G3: Update legacy memory
-                if use_memory:
-                    new_items = summarize_for_memory(
-                        client, config.holding_name, markdown
-                    )
-                    update_legacy_memory(
-                        legacy_memory, config.holding_name, new_items
-                    )
-                    time.sleep(INTER_CALL_DELAY)
-            else:
-                run_log.no_material = True
-                log.info("  No material events after selection.")
+                    # Step G2: Collect watch triggers from events
+                    if use_memory:
+                        new_wt = []
+                        for ev in selected:
+                            new_wt.extend(ev.watch_triggers)
+                        if new_wt:
+                            add_watch_triggers(
+                                watch_triggers, config.holding_id,
+                                config.holding_name, new_wt
+                            )
+                            log.info("  %d new watch triggers stored", len(new_wt))
 
-        except CreditExhaustedError as e:
-            run_log.error = f"CreditExhaustedError: {e}"
-            log.error(
-                "[%d/%d] FAILED: %s — %s",
-                i, len(configs), config.holding_name, e,
-            )
-            credit_exhausted = True
-            log.error(
-                "Stopping research — %d/%d holdings remaining. "
-                "Use --resume %s to continue after adding credits.",
-                len(configs) - i, len(configs), run_dir,
-            )
+                        # Mark active triggers as resolved (they were investigated this run)
+                        if active_trigs:
+                            resolve_triggers(
+                                watch_triggers, config.holding_id,
+                                [t["description"] for t in active_trigs]
+                            )
 
-        except Exception as e:
-            run_log.error = f"{type(e).__name__}: {e}"
-            log.error(
-                "[%d/%d] FAILED: %s — %s",
-                i, len(configs), config.holding_name, e,
-            )
-            log.debug(traceback.format_exc())
+                    # Step G3: Update legacy memory
+                    if use_memory:
+                        new_items = summarize_for_memory(
+                            client, config.holding_name, markdown
+                        )
+                        update_legacy_memory(
+                            legacy_memory, config.holding_name, new_items
+                        )
+                        time.sleep(INTER_CALL_DELAY)
+                else:
+                    run_log.no_material = True
+                    log.info("  No material events after selection.")
 
-        run_log.end_time = datetime.now().isoformat()
-        run_log.duration_seconds = round(time.time() - hold_start, 2)
-        holding_logs.append(run_log)
+            except CreditExhaustedError as e:
+                run_log.error = f"CreditExhaustedError: {e}"
+                log.error(
+                    "[%d/%d] FAILED: %s — %s",
+                    i, len(configs), config.holding_name, e,
+                )
+                credit_exhausted = True
+                log.error(
+                    "Stopping research — %d/%d holdings remaining. "
+                    "Use --resume %s to continue after adding credits.",
+                    len(configs) - i, len(configs), run_dir,
+                )
 
-        # Pace API calls
-        if i < len(configs):
-            time.sleep(INTER_CALL_DELAY)
+            except Exception as e:
+                run_log.error = f"{type(e).__name__}: {e}"
+                log.error(
+                    "[%d/%d] FAILED: %s — %s",
+                    i, len(configs), config.holding_name, e,
+                )
+                log.debug(traceback.format_exc())
+                failed_holdings.append((i, config))
+
+            run_log.end_time = datetime.now().isoformat()
+            run_log.duration_seconds = round(time.time() - hold_start, 2)
+            holding_logs.append(run_log)
+
+            # Pace API calls
+            if i < len(configs):
+                time.sleep(INTER_CALL_DELAY)
 
     # -----------------------------------------------------------------------
     # Phase 4b: Reload previously-completed holdings (resume mode)
@@ -610,7 +817,157 @@ def main():
                 log.info("  Reloaded: %s (%d events)", config.holding_name, len(selected))
 
     # -----------------------------------------------------------------------
-    # Phase 4c: Second-pass follow-up for resolvable action items
+    # Phase 4c: Retry queue — re-attempt failed holdings after cooldown
+    # -----------------------------------------------------------------------
+    if failed_holdings and not credit_exhausted:
+        RETRY_COOLDOWN = 120  # seconds — let API pressure subside
+        log.info(
+            "Retry queue: %d failed holdings. Cooling down %ds before retrying...",
+            len(failed_holdings), RETRY_COOLDOWN,
+        )
+        time.sleep(RETRY_COOLDOWN)
+
+        recovered = 0
+        for orig_idx, config in failed_holdings:
+            if credit_exhausted:
+                break
+
+            run_log = HoldingRunLog(
+                holding_id=config.holding_id,
+                holding_name=config.holding_name,
+                search_strategy=config.search_strategy,
+            )
+            run_log.start_time = datetime.now().isoformat()
+            hold_start = time.time()
+
+            log.info(
+                "[RETRY %d/%d] %s (%s)",
+                failed_holdings.index((orig_idx, config)) + 1,
+                len(failed_holdings),
+                config.holding_name,
+                config.ticker_display,
+            )
+
+            try:
+                prior_items = (
+                    get_prior_items(legacy_memory, config.holding_name)
+                    if use_memory else []
+                )
+                today_str = datetime.now().strftime("%Y-%m-%d")
+                active_trigs = (
+                    get_active_triggers(watch_triggers, config.holding_id, today_str)
+                    if use_memory else []
+                )
+                user_prompt = build_prompt(
+                    config, prior_items=prior_items, active_triggers=active_trigs
+                )
+
+                raw_response = query_holding(
+                    client, SYSTEM_PROMPT, user_prompt, config.holding_name
+                )
+                run_log.raw_response_success = True
+
+                raw_path = os.path.join(
+                    run_dir, "raw_responses", f"{config.holding_id}.txt"
+                )
+                with open(raw_path, "w", encoding="utf-8") as f:
+                    f.write(raw_response.text)
+
+                if raw_response.no_material:
+                    run_log.no_material = True
+                    log.info("  [RETRY] No material developments.")
+                else:
+                    parsed = parse_response(raw_response.text, config.holding_id)
+                    run_log.candidate_event_count = len(parsed.events)
+
+                    events_path = os.path.join(
+                        run_dir, "parsed_events", f"{config.holding_id}.json"
+                    )
+                    with open(events_path, "w", encoding="utf-8") as f:
+                        json.dump(
+                            [e.to_dict() for e in parsed.events],
+                            f, indent=2, ensure_ascii=False,
+                        )
+
+                    classifications = {}
+                    dedup_counts = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
+                    for event in parsed.events:
+                        cls = classify_event(event, event_memory) if use_memory else "new"
+                        classifications[event.title] = cls
+                        dedup_counts[cls] = dedup_counts.get(cls, 0) + 1
+                    run_log.memory_dedup_decisions = dedup_counts
+
+                    selected, decisions = select_events(
+                        parsed.events, config, classifications, thresholds
+                    )
+                    run_log.selected_event_count = len(selected)
+
+                    markdown = parsed.markdown if parsed.markdown else raw_response.text
+
+                    if selected or markdown:
+                        log.info(
+                            "  [RETRY] %d/%d events selected, dedup: %s",
+                            len(selected), len(parsed.events), dedup_counts,
+                        )
+                        label = config.asset_type_label
+                        if label not in results:
+                            results[label] = []
+                        results[label].append(HoldingResult(config, selected, markdown))
+                        for ev in selected:
+                            all_selected_events.append(ev.to_dict())
+
+                        if use_memory and selected:
+                            update_event_memory(
+                                event_memory, config.holding_id, selected, classifications
+                            )
+                        if use_memory:
+                            new_wt = []
+                            for ev in selected:
+                                new_wt.extend(ev.watch_triggers)
+                            if new_wt:
+                                add_watch_triggers(
+                                    watch_triggers, config.holding_id,
+                                    config.holding_name, new_wt
+                                )
+                            if active_trigs:
+                                resolve_triggers(
+                                    watch_triggers, config.holding_id,
+                                    [t["description"] for t in active_trigs]
+                                )
+                        if use_memory:
+                            new_items = summarize_for_memory(
+                                client, config.holding_name, markdown
+                            )
+                            update_legacy_memory(
+                                legacy_memory, config.holding_name, new_items
+                            )
+
+                recovered += 1
+                log.info("  [RETRY] Recovered: %s", config.holding_name)
+
+            except CreditExhaustedError as e:
+                run_log.error = f"CreditExhaustedError: {e}"
+                log.error("[RETRY] Credits exhausted at %s", config.holding_name)
+                credit_exhausted = True
+
+            except Exception as e:
+                run_log.error = f"RETRY {type(e).__name__}: {e}"
+                log.error(
+                    "[RETRY] Failed again: %s — %s", config.holding_name, e
+                )
+
+            run_log.end_time = datetime.now().isoformat()
+            run_log.duration_seconds = round(time.time() - hold_start, 2)
+            holding_logs.append(run_log)
+            time.sleep(INTER_CALL_DELAY)
+
+        log.info(
+            "Retry queue complete: %d/%d recovered.",
+            recovered, len(failed_holdings),
+        )
+
+    # -----------------------------------------------------------------------
+    # Phase 4d: Second-pass follow-up for resolvable action items
     # -----------------------------------------------------------------------
     if not credit_exhausted and not args.dry_run:
         HUMAN_ONLY_KEYWORDS = [
