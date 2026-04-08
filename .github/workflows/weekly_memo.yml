@@ -148,7 +148,7 @@ jobs:
           retention-days: 90
 
       - name: Persist memory files to repo
-        if: success()
+        if: always()
         run: |
           # Ensure memory files exist (even if empty after reset)
           for f in memo_memory.json event_memory.json watch_triggers.json; do

@@ -1106,8 +1106,8 @@ def main():
                 exec_summary, team_memo, sendgrid_key, from_email, recipients
             )
         except Exception as e:
-            log.error("Email delivery failed: %s", e)
-            sys.exit(1)
+            log.error("Email delivery failed (non-fatal): %s", e)
+            log.error("Memos were generated successfully — fix email config and resend manually.")
 
     # Archive
     archive_memos(exec_summary, team_memo, ARCHIVE_DIR)
