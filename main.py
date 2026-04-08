@@ -348,9 +348,9 @@ def main():
     legacy_memory = load_legacy_memory(LEGACY_MEMORY_FILE) if use_memory else {"last_run": None, "holdings": {}}
     watch_triggers = load_watch_triggers(WATCH_TRIGGERS_FILE) if use_memory else {}
 
-    if use_memory and event_memory["last_run"]:
+    if use_memory and event_memory.get("last_run"):
         log.info("Loaded event memory from %s.", event_memory["last_run"])
-    if use_memory and legacy_memory["last_run"]:
+    if use_memory and legacy_memory.get("last_run"):
         log.info("Loaded legacy memory from %s.", legacy_memory["last_run"])
 
     # -----------------------------------------------------------------------

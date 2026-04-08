@@ -48,6 +48,10 @@ def load_event_memory(path: str, expiry_days: int = 60) -> dict:
     try:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
+        # Normalize: ensure required keys exist (handles empty {} seed files)
+        if "last_run" not in data or "holdings" not in data:
+            data.setdefault("last_run", None)
+            data.setdefault("holdings", {})
         # Expire old events
         cutoff = (datetime.now() - timedelta(days=expiry_days)).strftime("%Y-%m-%d")
         for hid, entry in data.get("holdings", {}).items():
@@ -168,6 +172,9 @@ def load_legacy_memory(path: str, expiry_days: int = 30) -> dict:
     try:
         with open(path, "r", encoding="utf-8") as f:
             data = json.load(f)
+        # Normalize: ensure required keys exist (handles empty {} seed files)
+        data.setdefault("last_run", None)
+        data.setdefault("holdings", {})
         cutoff = (datetime.now() - timedelta(days=expiry_days)).strftime("%Y-%m-%d")
         holdings = data.get("holdings", {})
         data["holdings"] = {
