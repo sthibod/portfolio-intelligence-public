@@ -2,10 +2,9 @@ name: Weekly Portfolio Memo
 
 on:
   schedule:
-    # Every Thursday at 6:00 AM Eastern (10:00 UTC during EDT Mar-Nov)
-    # Shifted from 05:00 UTC to avoid peak API contention.
+    # Every Friday at 6:00 AM Eastern (10:00 UTC during EDT Mar-Nov)
     # During EST (Nov-Mar) this fires at 5 AM ET.
-    - cron: "0 10 * * 4"
+    - cron: "0 10 * * 5"
   workflow_dispatch:
     inputs:
       recency_days:
@@ -90,7 +89,7 @@ jobs:
       - name: Run memo generator
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MEMO_RECIPIENTS: ${{ secrets.MEMO_RECIPIENTS }}
           MEMO_FROM_EMAIL: ${{ secrets.MEMO_FROM_EMAIL }}
         run: |
@@ -151,13 +150,15 @@ jobs:
         if: always()
         run: |
           # Ensure memory files exist (even if empty after reset)
-          for f in memo_memory.json event_memory.json watch_triggers.json; do
+          for f in memo_memory.json event_memory.json watch_triggers.json action_feedback.json; do
             [ -f "$f" ] || echo '{}' > "$f"
           done
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add memo_memory.json event_memory.json watch_triggers.json
+          git add memo_memory.json event_memory.json watch_triggers.json action_feedback.json
+          # action_items.xlsx is binary but small (<100KB) — persist for round-trip
+          [ -f "action_items.xlsx" ] && git add action_items.xlsx
 
           # Only commit if there are actual changes
           if git diff --cached --quiet; then

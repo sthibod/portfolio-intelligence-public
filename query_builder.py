@@ -292,10 +292,46 @@ WATCH TRIGGERS DUE — The following items were flagged in a prior run for inves
 You MUST search for and report on each of these items. Report your findings inline under Key Developments. Mark the trigger as resolved by including findings in your response."""
 
 
+AGENT_INSTRUCTION_BLOCK = """\
+RESEARCH METHODOLOGY (AGENT MODE):
+You are operating in multi-turn research mode. You have multiple search turns available.
+
+1. BROAD FIRST: Start with 2-3 broad searches covering the holding's primary categories.
+2. DEPTH ON FINDINGS: When you find something material, search deeper — cross-reference across sources, check SEC filings, verify dates and facts.
+3. SELF-VALIDATE: Do not report claims from a single low-confidence source. Cross-reference material events against at least one additional source.
+4. RESOLVE INLINE: If your research raises a follow-up question answerable with public records, resolve it NOW. Do not recommend that someone else search for publicly available information.
+5. COMPLETENESS CHECK: Before producing your final output, call the evaluate_research_completeness tool to verify you've covered all priority categories.
+6. SEC FILINGS: Use the sec_edgar_search tool for regulatory filings (10-K, 10-Q, 8-K, proxy, 13F, Form 4, Form D). It's more reliable than web search for these.
+
+TERMINATION:
+When you are satisfied with your research coverage, produce your final output: the ```json structured event array followed by the markdown briefing. Do not narrate your search process — begin your final response directly with the fenced JSON block."""
+
+
+def get_search_category_names(config: "HoldingConfig") -> list[str]:
+    """Extract search category names from the strategy profile for completeness checking."""
+    profile = get_strategy_profile(config)
+    categories_text = profile.get("search_categories", "")
+    # Extract numbered category headers like "1. CORPORATE DEVELOPMENTS"
+    import re
+    headers = re.findall(r"\d+\.\s+(.+)", categories_text)
+    return [h.strip() for h in headers]
+
+
+def build_agent_system_prompt(config: "HoldingConfig") -> str:
+    """
+    Build a system prompt for the agent research loop.
+
+    Combines the standard analyst system prompt with agent-specific instructions
+    for multi-turn research methodology, self-validation, and termination.
+    """
+    return SYSTEM_PROMPT + "\n\n" + AGENT_INSTRUCTION_BLOCK
+
+
 def build_prompt(
     config: HoldingConfig,
     prior_items: list[str] | None = None,
     active_triggers: list[dict] | None = None,
+    analyst_notes: list[str] | None = None,
 ) -> str:
     """
     Build the full user prompt for a holding using its config and strategy profile.
@@ -381,6 +417,9 @@ def build_prompt(
     sections.append(
         "[ONLY items requiring human contact, private access, or GP communication. "
         "Do NOT include items you could resolve with public record searches. "
+        "Do NOT flag routine items the team already receives or can access: "
+        "audited financials, quarterly/annual fund reports, monthly or quarterly NAV statements, "
+        "AUM figures or fund performance data, or standard capital call/distribution notices. "
         "Omit this section if no human-dependent actions are needed.]"
     )
     sections.append("")
@@ -417,6 +456,17 @@ def build_prompt(
         sections.append("")
         sections.append(
             WATCH_TRIGGERS_DUE_TEMPLATE.format(items="\n".join(trigger_lines))
+        )
+
+    # Analyst notes from action item feedback
+    if analyst_notes:
+        notes_text = "\n".join(f"- {note}" for note in analyst_notes)
+        sections.append("")
+        sections.append(
+            "PRIOR ANALYST NOTES — The following notes were recorded by the "
+            "analyst for this holding. Incorporate this context into your analysis "
+            "and do not re-raise action items that have already been addressed:\n"
+            f"{notes_text}"
         )
 
     prompt = "\n".join(sections)

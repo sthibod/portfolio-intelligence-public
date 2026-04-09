@@ -1,1 +1,1590 @@
-{}
+{
+  "contrarian_emerging_markets_lp": [
+    {
+      "check_date": "2026-05-01",
+      "description": "Monitor whether Strait of Hormuz disruption has resolved or escalated, affecting EM credit spreads and fund NAV trajectory.",
+      "condition": "Sustained closure beyond 60 days or renewed escalation would materially extend workout timelines and depress NAV marks on energy-import-sensitive EM credits.",
+      "holding_name": "Contrarian Emerging Markets LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-30",
+      "description": "Check whether Contrarian files any new 13D/13G or Schedule 13F disclosures reflecting repositioning into or out of EM equity/credit positions linked to the macro dislocation.",
+      "condition": "Material change in EM-linked equity holdings (e.g., Brazilian or Asian names) would signal thesis confirmation or thesis exit.",
+      "holding_name": "Contrarian Emerging Markets LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-05-15",
+      "description": "Monitor for any Contrarian fund-level announcements or LP communications regarding gate, side pocket, or redemption suspension activity.",
+      "condition": "Any restriction on redemptions or invocation of gate provisions would be a position-altering governance event.",
+      "holding_name": "Contrarian Emerging Markets LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-31",
+      "description": "Review next Form ADV annual amendment filing for Contrarian Capital Management (typically filed within 90 days of Dec 31 fiscal year end, due by March/April; check for any material mid-year amendment).",
+      "condition": "AUM decline >10%, changes to fund structure, or new risk disclosures would warrant reassessment.",
+      "holding_name": "Contrarian Emerging Markets LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-08-15",
+      "description": "Review Q2 2026 13F filing (expected ~August 2026) for changes in EM-linked equity positions reflecting portfolio response to Iran war dislocation.",
+      "condition": "New EM positions or significant exits from existing ones would signal whether Contrarian is deploying into or retreating from the dislocation.",
+      "holding_name": "Contrarian Emerging Markets LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "fourthstone_qp_opportunity_fund_lp": [
+    {
+      "check_date": "2026-05-20",
+      "description": "Retrieve Fourthstone Q1 2026 13F once filed (due ~May 15, 2026)",
+      "condition": "Material changes to top-10 concentration, new 5%+ ownership filings, or exit of key M&A target positions would be thesis-relevant",
+      "holding_name": "Fourthstone QP Opportunity Fund LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-04-15",
+      "description": "Check IAPD for Fourthstone LLC 2026 Form ADV annual amendment (due within 90 days of Dec 31 fiscal year-end, i.e., by March 31, 2026)",
+      "condition": "Any change in CCO designation, new disciplinary disclosures, material AUM change, or strategy amendment would be actionable",
+      "holding_name": "Fourthstone QP Opportunity Fund LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-30",
+      "description": "Monitor Community West Bancshares / United Security Bancshares merger close (expected Q2 2026)",
+      "condition": "Delay, repricing, or termination of this deal (Fourthstone's top-5 holding per Fintel) would be directly NAV-negative",
+      "holding_name": "Fourthstone QP Opportunity Fund LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Re-assess bank M&A deal volume H1 2026 vs. H1 2025 baseline",
+      "condition": "Deal count falling materially below H1 2025 pace would signal thesis degradation requiring position size review",
+      "holding_name": "Fourthstone QP Opportunity Fund LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-30",
+      "description": "Confirm regulatory approval and merger close for CWBC/United Security Bancshares",
+      "condition": "Failure to close, deal price cut, or extension beyond Q2 2026 would be directly NAV-relevant for this position",
+      "holding_name": "Fourthstone QP Opportunity Fund LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-15",
+      "description": "Monitor Eagle Financial Services (EFSI) for M&A announcement or 13D upgrade by Fourthstone",
+      "condition": "Any upgrade from 13G to 13D filing by Fourthstone would signal active engagement; an acquisition announcement by a third party would crystallize the M&A premium thesis",
+      "holding_name": "Fourthstone QP Opportunity Fund LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-15",
+      "description": "Monitor Bank of the James (BOTJ) for M&A announcement or strategic review disclosure given recent leadership transition",
+      "condition": "Any acquisition announcement or upgrade of Fourthstone's filing from 13G to 13D would be directly NAV-positive",
+      "holding_name": "Fourthstone QP Opportunity Fund LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "janus_henderson_biotech_innovation_fund": [
+    {
+      "check_date": "2026-04-16",
+      "description": "Janus Henderson shareholder vote on Trian/General Catalyst acquisition",
+      "condition": "If vote fails or is contested, re-evaluate GP continuity risk and assess whether LP consent mechanisms are triggered. If approved, monitor for post-close management announcements affecting the biotech team.",
+      "holding_name": "Janus Henderson Biotech Innovation Fund",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Mid-2026 targeted closing deadline",
+      "condition": "If closing delayed past June 30, 2026, Janus Henderson triggers $1.00/quarter interim dividend; monitor for any operational disruption to the biotech fund team during extended transition.",
+      "holding_name": "Janus Henderson Biotech Innovation Fund",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-04-17",
+      "description": "Post-shareholder vote: monitor for any public statements from biotech team PMs",
+      "condition": "Any public or reported indication that a key PM is departing, reducing hours, or shifting to a new vehicle would be position-altering.",
+      "holding_name": "Janus Henderson Biotech Innovation Fund",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-30",
+      "description": "Monitor Acker/Lyons mid-year commentary for any shift away from constructive 2026 biotech positioning",
+      "condition": "Any meaningful pivot toward defensive healthcare, reduction of net long exposure, or commentary on sector deterioration would update our risk model.",
+      "holding_name": "Janus Henderson Biotech Innovation Fund",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Monitor whether Medicare/Medicaid GLP-1 coverage implementation proceeds as agreed and whether additional pharma-White House pricing deals emerge that could reset pricing risk for other portfolio-relevant therapeutic areas.",
+      "condition": "Any reversal of the Lilly/Novo price deal or extension of most-favored-nation pricing to other drug categories would materially affect the fund's long book in GLP-1-adjacent names.",
+      "holding_name": "Janus Henderson Biotech Innovation Fund",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-04-30",
+      "description": "Monitor for Q1 2026 performance commentary or any interim NAV disclosure, given the April 2026 macro tariff volatility reintroducing sector pressure.",
+      "condition": "Any indication of material NAV drawdown or strategy change would update our risk assessment.",
+      "holding_name": "Janus Henderson Biotech Innovation Fund",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "marcho_partners_feeder_fund_lp": [
+    {
+      "check_date": "2026-05-15",
+      "description": "Q1 2026 13F-HR filing deadline",
+      "condition": "Monitor for further AUM changes, any new position initiations, or reduction in core ex-US holdings (TSM, MELI, NU) that would signal thesis drift or de-risking.",
+      "holding_name": "Marcho Partners Feeder Fund (Delaware) LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-05-15",
+      "description": "Q1 2026 13F filing",
+      "condition": "If QQQ position persists or grows as a long, escalate as thesis drift / mandate breach concern for LP committee review.",
+      "holding_name": "Marcho Partners Feeder Fund (Delaware) LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "nt_asian_discovery_fund": [
+    {
+      "check_date": "2025-07-09",
+      "description": "90-day US tariff pause expiration — check for final negotiated rates applicable to Thailand, Indonesia, Vietnam, and other core portfolio geographies.",
+      "condition": "If tariffs on Thailand/Indonesia/Vietnam are reinstated above 20%, re-evaluate NAV impact on export-oriented holdings and reassess position sizing.",
+      "holding_name": "NT Asian Discovery (US) Fund",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-05-15",
+      "description": "Check ntasset.com investor portal and any LP communications for Q1 2025 fund letter or commentary addressing tariff impact on portfolio.",
+      "condition": "Absence of manager commentary would itself be notable given the severity of the tariff event.",
+      "holding_name": "NT Asian Discovery (US) Fund",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-05-01",
+      "description": "Re-check Thompson and Ng LinkedIn/social media for any public commentary on tariff impact, new board appointments, or fund strategy updates.",
+      "condition": "Any announcement of role change, departure, or external board seat at a portfolio company would be immediately material.",
+      "holding_name": "NT Asian Discovery (US) Fund",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-07-09",
+      "description": "Re-screen Kenneth Ng external directorships via MarketScreener, SGX, SET, and IDX filings for any new board appointments or resignations.",
+      "condition": "Any new external board seat — especially at a publicly listed company — or resignation from NTAsset roles would be immediately material to key-man risk.",
+      "holding_name": "NT Asian Discovery (US) Fund",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "quantedge_global_fund": [
+    {
+      "check_date": "2026-04-30",
+      "description": "Q1 2026 NAV statement expected from Quantedge",
+      "condition": "A Q1 net return below -10% would indicate model failed to de-risk metals positions into March reversal and would trigger a drawdown-cycle review against the thesis",
+      "holding_name": "Quantedge Global Fund (US)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Check whether FEMA has published a 2026 NFIP traditional reinsurance placement notice and whether Quantedge is listed as a participant",
+      "condition": "Absence of a FEMA 2026 reinsurance placement by July 2026 would confirm Quantedge cannot renew NFIP exposure, reducing ILS sleeve opportunity and altering ILS risk/return profile",
+      "holding_name": "Quantedge Global Fund (US)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Monitor NFIP reauthorization by Congress ahead of September 30, 2026 deadline",
+      "condition": "A lapse in NFIP authorization past September 30 would suspend new NFIP reinsurance placements and could trap Quantedge collateral or delay premium settlement on any 2025 coverage period roll",
+      "holding_name": "Quantedge Global Fund (US)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "backed_encore_1_lp": [
+    {
+      "check_date": "2026-09-30",
+      "description": "Monitor Vuelo's UK-to-US expansion progress and any follow-on fundraise",
+      "condition": "If Vuelo raises a Series A within 12 months, this would validate Backed's seed-stage underwriting and may trigger Encore 1 follow-on capital deployment",
+      "holding_name": "Backed Encore 1 LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "FCA BNPL regulatory deadline — Vuelo already FCA-authorised but broader BNPL rules take effect",
+      "condition": "If new BNPL regulations materially impair Vuelo's business model, this is a NAV risk for the relevant Backed fund",
+      "holding_name": "Backed Encore 1 LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-30",
+      "description": "Check for any announced exits or IPO filings among Backed's 6 unicorn portfolio companies",
+      "condition": "Any liquidity event in a Fund I unicorn would be directly material to Encore 1 NAV and DPI",
+      "holding_name": "Backed Encore 1 LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Anniversary of October 2025 Fund I distribution — check for any further capital return or secondary activity in Fund I or Encore 1",
+      "condition": "Any additional Fund I distribution or secondary liquidity event would directly inform Encore 1 exit timeline modeling",
+      "holding_name": "Backed Encore 1 LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-15",
+      "description": "Check Q2 2026 global VC activity data for continuation of the funding boom",
+      "condition": "If funding environment contracts sharply in Q2, the follow-on funding risk for Encore 1 portfolio companies escalates",
+      "holding_name": "Backed Encore 1 LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "backed_2_lp": [
+    {
+      "check_date": "2026-07-09",
+      "description": "Monitor Vuelo for follow-on round or material traction update",
+      "condition": "Any valuation mark-up or distress signal would affect Fund III NAV; if Fund II capital was deployed, it would affect Fund II NAV directly",
+      "holding_name": "Backed 2 LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Check whether any Fund II portfolio companies have received co-investment from Fund III or are being actively managed for exit/secondary",
+      "condition": "Cross-fund conflicts or GP bandwidth compression would be material to Fund II LP thesis",
+      "holding_name": "Backed 2 LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Check for any Fund II secondary sale announcement or LP liquidity event, analogous to Fund I October 2025 secondary",
+      "condition": "Any secondary facilitation for Fund II would directly affect LP liquidity and NAV realization timeline",
+      "holding_name": "Backed 2 LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "big_league_advance_fund_iv_lp": [
+    {
+      "check_date": "2026-07-01",
+      "description": "Check status of MLB-MLBPA CBA negotiations and whether formal proposals have been exchanged",
+      "condition": "Any framework agreement or signed CBA would remove lockout risk; absence of progress by July would confirm high lockout probability",
+      "holding_name": "Big League Advance Fund IV LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Monitor whether a new MLBPA executive director has been formally elected and whether any salary-cap compromise language has emerged",
+      "condition": "A new ED aligned with compromise on cap structure would reduce lockout odds materially",
+      "holding_name": "Big League Advance Fund IV LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-12-02",
+      "description": "Confirm whether MLB owners have imposed a lockout following CBA expiration on December 1, 2026",
+      "condition": "Lockout confirmation triggers immediate call-up delay risk for all BLA 40-man roster athletes; triggers need for portfolio-level impact analysis",
+      "holding_name": "Big League Advance Fund IV LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-05-01",
+      "description": "Pull San Diego County Superior Court docket for Tatis v. Big League Advance Fund I (filed June 2025) to check for rulings, motions to dismiss, or summary judgment filings following the December 2025 case management conference",
+      "condition": "A ruling on BLA's motion to dismiss the California licensing claim, or a court order granting injunctive relief, would be position-altering — either a dismissal confirms enforceability thesis or injunctive relief triggers immediate review of all California-athlete contracts in the fund",
+      "holding_name": "Big League Advance Fund IV LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-01",
+      "description": "Monitor reported size of MLBPA war chest and any new reporting on the federal investigation into MLBPA finances",
+      "condition": "A war chest exceeding $400M would indicate players could sustain a 4–6 month lockout, materially extending the call-up delay risk for BLA's 40-man roster athletes",
+      "holding_name": "Big League Advance Fund IV LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "braemont_partners_i_lp": [
+    {
+      "check_date": "2026-06-30",
+      "description": "Royal Cup / Farmer Brothers acquisition closing",
+      "condition": "Confirm whether Farmer Brothers shareholder vote passed and transaction closed by June 30, 2026 fiscal Q4 deadline. Material if deal fails or is delayed beyond Q2 2026, or if closing terms are renegotiated.",
+      "holding_name": "Braemont Partners I LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-30",
+      "description": "Vero Networks operational and M&A progress",
+      "condition": "Check for announced acquisitions, FTTP subscriber growth milestones, or any refinancing activity that would affect valuation or exit timeline.",
+      "holding_name": "Braemont Partners I LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Fund II fundraising launch signal",
+      "condition": "Any public announcement, Form D filing, or GP communication referencing a successor fund would be material for LP re-up decision-making and key-person risk assessment.",
+      "holding_name": "Braemont Partners I LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "highpost_capital_fund_i": [
+    {
+      "check_date": "2026-07-12",
+      "description": "Monitor for any further senior team departures or additional promotions at HighPost that would signal further organizational restructuring post-Azimut",
+      "condition": "Departure of Weston or other senior investment team member would materially elevate execution and portfolio oversight risk for Fund I",
+      "holding_name": "HighPost Capital Fund I, L.P.",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Check WatchHouse US expansion progress — Park Avenue NYC location targeted for spring 2026",
+      "condition": "Failure to open NYC Park Avenue location on schedule, or store-level performance metrics indicating revenue shortfall, would be a negative signal for the US growth thesis underpinning HighPost's investment",
+      "holding_name": "HighPost Capital Fund I, L.P.",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2027-01-23",
+      "description": "Monitor WatchHouse for follow-on financing or revaluation events",
+      "condition": "A down-round or inability to raise follow-on capital within 12 months would signal execution risk and could impair Fund I's NAV mark on this position",
+      "holding_name": "HighPost Capital Fund I, L.P.",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "incline_energy_partners_iii_lp": [
+    {
+      "check_date": "2025-05-15",
+      "description": "Check RedOaks deal page and public sources for bid deadline, closing announcement, or buyer identification for Incline Delaware Basin mineral/royalty sale.",
+      "condition": "Closing of sale would trigger a distribution event (if Fund I/II) or confirm non-core disposition strategy (if Fund III); buyer identity may also signal asset quality.",
+      "holding_name": "Incline Energy Partners III LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-07-09",
+      "description": "Check for any announced senior hires (investment, land, operations) at Incline to support Fund III deployment ramp.",
+      "condition": "Absence of team expansion at 6-month mark after fund formation would elevate multi_basin_execution and fund_size_step_up risk scores.",
+      "holding_name": "Incline Energy Partners III LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-10-09",
+      "description": "Monitor for first capital call notices or LP communications indicating deployment pace for Fund III.",
+      "condition": "Unusually slow deployment (less than ~20% of capital called by 12 months post-formation) would be a negative signal on deal flow at the larger fund size.",
+      "holding_name": "Incline Energy Partners III LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-07-09",
+      "description": "Check whether Delaware Basin assets are being exited and replaced with Midland Basin acquisitions under Fund III, or whether the Delaware divestiture is a legacy fund event.",
+      "condition": "A pattern of Delaware exits + Midland acquisitions would constitute a strategy sub-shift within the Permian thesis worth updating in the investment memo.",
+      "holding_name": "Incline Energy Partners III LP",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "presidio_view_capital": [
+    {
+      "check_date": "2026-07-01",
+      "description": "Monitor Connected Cannabis / Alien Labs for additional state licensing deals or MSO partnerships following PA expansion.",
+      "condition": "Further multi-state licensing agreements would materially increase revenue run-rate and exit optionality for Connected Cannabis, directly affecting fund NAV.",
+      "holding_name": "Presidio View Capital",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Check DEA docket for resolution of interlocutory appeal and whether ALJ proceedings have been reinstated or the rulemaking pathway has been restructured.",
+      "condition": "Reinstatement of ALJ hearing or issuance of a new NPRM would materially accelerate the rescheduling timeline and trigger a reassessment of fund deployment posture.",
+      "holding_name": "Presidio View Capital",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-09",
+      "description": "Check for DOJ/DEA issuance of a final Schedule III rule or updated rulemaking timeline.",
+      "condition": "Any final rule publication in the Federal Register would be position-altering; litigation-based stay would extend near-inactive status.",
+      "holding_name": "Presidio View Capital",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-15",
+      "description": "Check Congress.gov for SAFER Banking Act or CLIMB Act floor scheduling in the Senate.",
+      "condition": "A floor vote or passage would be position-altering — triggers thesis reassessment and potential fund reactivation assessment.",
+      "holding_name": "Presidio View Capital",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "presidio_view_capital_fund_ii": [
+    {
+      "check_date": "2026-07-09",
+      "description": "Check DEA Federal Register for final rescheduling rule publication",
+      "condition": "Final rule published would be position-altering: triggers 280E elimination, potential fund deployment acceleration, and NAV re-rating of portfolio companies",
+      "holding_name": "Presidio View Capital Fund II",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Check status of interlocutory appeal in DEA administrative law judge proceedings (Village Farms et al.)",
+      "condition": "If appeal is denied and hearings resume, rescheduling timeline compresses; if upheld, further delay is likely into 2027",
+      "holding_name": "Presidio View Capital Fund II",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Check for SAFER Banking Act Senate floor vote scheduling or attachment to appropriations/NDAA vehicle",
+      "condition": "Any scheduling of a floor vote or inclusion in a must-pass vehicle would be thesis-altering and warrant immediate GP consultation on deployment readiness",
+      "holding_name": "Presidio View Capital Fund II",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-18",
+      "description": "Check for IRS interim guidance on 280E transition mechanics post-rescheduling",
+      "condition": "IRS guidance clarifying retroactivity, effective date, or transition period would be material to portfolio company cash flow modeling",
+      "holding_name": "Presidio View Capital Fund II",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Re-scan LinkedIn, Crunchbase, SEC EDGAR Form ADV, and press for Clifton/Tully activity",
+      "condition": "Any departure, new firm affiliation, or Form ADV amendment removing either co-founder would be immediately position-altering",
+      "holding_name": "Presidio View Capital Fund II",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "red_dot_capital_partners_fund_iii": [
+    {
+      "check_date": "2026-04-30",
+      "description": "Check Knesset approval status of foreign investor CGT exemption and GP carry reform provisions (separate from R&D credit bill)",
+      "condition": "Full Knesset approval of foreign investor exemption regulations would be immediately accretive to after-tax returns; budget failure/elections would delay by 6-12+ months",
+      "holding_name": "Red Dot Capital Partners Fund III",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Monitor whether Fund III makes its first defense tech investment",
+      "condition": "Any announced investment in an Israeli defense or dual-use startup by Red Dot would confirm a thesis drift requiring LP review of mandate compliance",
+      "holding_name": "Red Dot Capital Partners Fund III",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Check total number of Fund III investments and remaining dry powder against $320M fund size",
+      "condition": "If Fund III has deployed >50% of committed capital ($160M+), assess timing and sizing of remaining capital calls",
+      "holding_name": "Red Dot Capital Partners Fund III",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-09",
+      "description": "Monitor Bria AI and Oligo for next funding rounds or revenue milestones",
+      "condition": "A down-round or flat-round at either company would be a NAV impairment signal for Fund III",
+      "holding_name": "Red Dot Capital Partners Fund III",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "silverhawk_incline_energy": [
+    {
+      "check_date": "2025-10-09",
+      "description": "Check for SEC Form D filing for Incline Energy Partners III LP to confirm close date, total raise, and investor count.",
+      "condition": "Material if raise exceeds reported $600M or if new LPs/co-investors indicate secondary market interest in Fund I assets.",
+      "holding_name": "Silverhawk Incline Energy",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-01-09",
+      "description": "Re-check Incline website and public filings for any Fund I (Incline Niobrara Partners) asset sale or portfolio wind-down announcement.",
+      "condition": "Material if DJ Basin working interest or mineral packages are being marketed, signaling distribution activity for Fund I LPs.",
+      "holding_name": "Silverhawk Incline Energy",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Monitor for any DJ Basin A&D market activity involving Incline Niobrara Partners assets via PLSX, RedOaks, or RBC Capital Markets mandates.",
+      "condition": "Material if Incline engages an advisor to sell remaining Fund I working interest or mineral packages, as this would be a direct precursor to a final distribution.",
+      "holding_name": "Silverhawk Incline Energy",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "silverhawk_incline_energy_ii": [
+    {
+      "check_date": "2025-07-09",
+      "description": "Verify SEC Form D filing for Incline Energy Partners III LP on EDGAR to confirm close date, total raise, and any Silverhawk feeder vehicle filing.",
+      "condition": "Form D filed confirms Fund III close size and whether Silverhawk Incline Energy III feeder has been formed.",
+      "holding_name": "Silverhawk Incline Energy II",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-10-09",
+      "description": "Check for Fund II NAV mark and distribution activity as investment period concludes.",
+      "condition": "Any NAV step-down, distribution notice, or asset sale activity tied to Fund II wind-down would be material.",
+      "holding_name": "Silverhawk Incline Energy II",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-06-09",
+      "description": "Check RedOaks website and Hart Energy/Derrick for closing announcement on Incline Delaware Basin mineral sale.",
+      "condition": "Closing announcement or buyer identification would confirm distribution trigger for Fund II LPs.",
+      "holding_name": "Silverhawk Incline Energy II",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-07-09",
+      "description": "Search LinkedIn for Brandon Lakatta to confirm Managing Partner appointment at Incline and prior background.",
+      "condition": "If Lakatta is an external hire with a competing strategy background, this may represent a strategy shift at the GP level.",
+      "holding_name": "Silverhawk Incline Energy II",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-07-09",
+      "description": "Review Fund II quarterly report for any Midland Basin asset disclosures.",
+      "condition": "Midland Basin assets appearing in Fund II NAV report for the first time would confirm strategy drift beyond original mandate.",
+      "holding_name": "Silverhawk Incline Energy II",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "waverley": [
+    {
+      "check_date": "2026-07-01",
+      "description": "Monitor PFL for new broadcast deals, acquisition interest, or fundraising activity",
+      "condition": "Any M&A approach, new equity round, or major broadcast rights deal for PFL would be material to Fund I NAV and exit timeline",
+      "holding_name": "Waverley Capital Fund I",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Check Lil Snack for follow-on funding round or additional branded partnerships",
+      "condition": "A Series A or strategic investment at a valuation step-up would be a positive NAV signal for the position",
+      "holding_name": "Waverley Capital Fund I",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Check SEC EDGAR for Waverley Capital Fund II Form D filing or press announcements of a Fund II close",
+      "condition": "A Fund II final close would validate GP continuity and remove small-team-risk flag; absence by mid-2026 elevates key-person risk concern",
+      "holding_name": "Waverley Capital Fund I",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Monitor for Waverley public commentary or press on AI investment thesis at media conferences",
+      "condition": "A formal pivot announcement or new AI-focused fund vehicle would warrant re-evaluation of GP attention allocation to Fund I harvesting",
+      "holding_name": "Waverley Capital Fund I",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "joule_ventures_fund_v": [
+    {
+      "check_date": "2026-07-09",
+      "description": "Re-run SEC EDGAR Form D search for Joule Ventures Fund V / Janvest Capital Partners Fund V",
+      "condition": "Any new Form D amendment indicating a final close or change in offering amount would confirm fund size and LP base",
+      "holding_name": "Joule Ventures Fund V",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-09",
+      "description": "Check for new Fund V investment announcements on joulevc.com/lp and public databases",
+      "condition": "Fewer than 3 new deals by Q3 2026 would suggest deployment pace below expectations for a fund of this vintage",
+      "holding_name": "Joule Ventures Fund V",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-09",
+      "description": "Monitor for updated GP public commentary on Fund V portfolio ARR traction or Israel macro environment",
+      "condition": "Any shift in GP tone regarding geopolitical risk or portfolio performance would be material to thesis evaluation",
+      "holding_name": "Joule Ventures Fund V",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Monitor for additional Fund V investments outside cybersecurity/DevOps/fintech core",
+      "condition": "Two or more investments in non-core sectors would constitute a material strategy drift requiring LPA review",
+      "holding_name": "Joule Ventures Fund V",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "brisas_holdings": [
+    {
+      "check_date": "2026-05-30",
+      "description": "Check whether Brisas has opened East Hampton Season 3 (May 2026) and whether expanded amenities or new membership tiers have been announced.",
+      "condition": "Any expansion of court count, new amenities, pricing changes, or third-location announcements would be thesis-material.",
+      "holding_name": "Brisas Holdings LLC",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-15",
+      "description": "Monitor summer 2026 East Hampton membership sell-through and any public commentary from Kamdar or Gazcon on season performance.",
+      "condition": "Evidence of membership waitlists, sold-out tiers, or pricing increases would be a positive thesis signal; soft demand would be a risk flag.",
+      "holding_name": "Brisas Holdings LLC",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-05-01",
+      "description": "Check CityView and Brisas websites/socials for East Hampton Season 3 GM announcement or staff page updates.",
+      "condition": "Absence of a named East Hampton GM by Memorial Day weekend would be an execution risk flag.",
+      "holding_name": "Brisas Holdings LLC",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-15",
+      "description": "Post-summer review: check whether the All-Access bundle is renewed, repriced, or discontinued for the off-season/2027 cycle.",
+      "condition": "Continuation with price increase = strong retention signal; discontinuation or discount deepening = demand weakness.",
+      "holding_name": "Brisas Holdings LLC",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Monitor for any Pro Padel League or well-capitalized competitor (Ultra, Reserve, Padel Haus) announcement of a New York metro location.",
+      "condition": "A funded competitor opening within 15 miles of CityView LIC or in the Hamptons would be a direct competitive threat requiring thesis reassessment.",
+      "holding_name": "Brisas Holdings LLC",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "fleur_du_mal": [
+    {
+      "check_date": "2026-07-09",
+      "description": "Check whether Fleur du Mal Sport has been picked up by Bloomingdale's, Net-a-Porter, or Saks wholesale channels, or whether any new SKUs/colorways have been added to the DTC site — signals category conviction.",
+      "condition": "Wholesale uptake by at least one existing partner or expansion beyond initial 16 SKUs would confirm category permanence and TAM expansion.",
+      "holding_name": "Fleur du Mal",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-09",
+      "description": "Search for Fleur du Mal new store announcements, lease signings, or pop-up activity in NYC (Madison Ave), Florida, or international markets (London, Paris, Mexico City).",
+      "condition": "Any signed lease or confirmed opening announcement would be a capital deployment event requiring model update.",
+      "holding_name": "Fleur du Mal",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-09",
+      "description": "Monitor Selfridges sell-through data and any announcements of European or LATAM pop-up or retail partnerships.",
+      "condition": "Any confirmed non-U.S. revenue contribution above 5% or a named international wholesale/retail partner would validate international expansion leg of thesis.",
+      "holding_name": "Fleur du Mal",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Check LinkedIn for new VP-level marketing hire announcements at Fleur du Mal.",
+      "condition": "Hire filled within 90 days would signal the brand is investing behind growth; vacancy persisting past 6 months would indicate talent pipeline or budget constraints.",
+      "holding_name": "Fleur du Mal",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "purextracts": [
+    {
+      "check_date": "2026-07-01",
+      "description": "Check H1 2026 California DCC vape category data",
+      "condition": "If vape market share continues to expand and premium/cured resin sub-segments outperform, this further validates PureXtracts' Preserve positioning. If pricing compression accelerates within vape, flag for margin model update.",
+      "holding_name": "PureXtracts",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-15",
+      "description": "Monitor Element 7 California receivership auction outcome",
+      "condition": "Auction price establishes a comp for distressed California cannabis brand/license portfolios. If PureXtracts is considering a transaction, this sets the floor.",
+      "holding_name": "PureXtracts",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-11-01",
+      "description": "Track Congress federal hemp ban implementation deadline",
+      "condition": "If intoxicating hemp products are effectively banned federally, this eliminates a key competitive threat to licensed California vape brands like PureXtracts.",
+      "holding_name": "PureXtracts",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-04-23",
+      "description": "Follow up on hemp entity relationship clarification",
+      "condition": "If no response from Yader, escalate to Kip Clifton / Presidio View Capital. If hemp entity is confirmed as separate/unauthorized, assess IP enforcement options.",
+      "holding_name": "PureXtracts",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Monitor Q2 2026 California DCC tax revenue data",
+      "condition": "If Q2 2026 tax collections show material decline from Q4 2025 baseline of $255.1M, reconsider the market stabilization thesis and pressure-test PureXtracts revenue assumptions.",
+      "holding_name": "PureXtracts",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-04-23",
+      "description": "Confirm current distribution partner and retail door count from management",
+      "condition": "If retail coverage has dropped materially below 850 doors, or if no stable distribution partner is in place, this is a position-altering development requiring immediate thesis re-evaluation.",
+      "holding_name": "PureXtracts",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-05-15",
+      "description": "Track AB 2667 committee vote outcome and amended bill text",
+      "condition": "If bill passes committee with broadened scope beyond minor-appeal provisions (e.g., flavor bans, hardware restrictions), assess compliance cost impact for P2/Preserve product lines.",
+      "holding_name": "PureXtracts",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "clear_street": [
+    {
+      "check_date": "2026-07-09",
+      "description": "Check for Clear Street Digital client onboarding disclosures, revenue contribution mentions, or expansion of crypto product suite (derivatives, margining).",
+      "condition": "Any material client wins disclosed, revenue figures cited, or regulatory issues with Clear Street Digital LLC would be thesis-relevant.",
+      "holding_name": "Clear Street",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-23",
+      "description": "Monitor for client wins and revenue announcements attributed to Clear Street Digital / David Martin's coverage.",
+      "condition": "Any disclosed institutional client migration from FalconX or competing crypto primes would confirm competitive displacement thesis.",
+      "holding_name": "Clear Street",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-15",
+      "description": "Check for Hong Kong SFC approval of Boom Securities acquisition.",
+      "condition": "Approval on schedule (mid-2026) is base case; any SFC delay or conditional approval would push revenue contribution and signal regulatory friction in APAC.",
+      "holding_name": "Clear Street",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-01",
+      "description": "Monitor for Boom client migration milestones and first integration disclosures.",
+      "condition": "Any material client attrition during migration or platform disruption would be a negative signal for Clear Street's M&A playbook credibility.",
+      "holding_name": "Clear Street",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Monitor for any new S-1 re-filing or confidential IPO submission (S-1/A or draft registration statement) with the SEC.",
+      "condition": "A new S-1 filing within 12 months of deregistration would indicate market conditions have stabilized enough to relaunch; absence by Q4 2026 suggests IPO timeline has slipped to 2027 or later, pressure-testing $12B valuation mark.",
+      "holding_name": "Clear Street",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-12-31",
+      "description": "Assess whether Clear Street has made any public financial disclosures (press release, investor day, debt offering document) that reveal 2026 revenue/income trajectory.",
+      "condition": "Any indication of revenue growth deceleration below ~100% YoY or net income compression would be a valuation risk flag.",
+      "holding_name": "Clear Street",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-30",
+      "description": "Assess IPO market conditions for fintech/capital-markets-infrastructure peers and monitor for any confidential S-1 draft submission signals.",
+      "condition": "A recovery in fintech IPO multiples (e.g., successful listings of comparable infrastructure firms at 10–15x revenue) and market stabilization would materially improve re-filing probability. Continued market volatility or a fintech peer IPO that breaks issue would extend the hold period and compress our NAV mark.",
+      "holding_name": "Clear Street",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "commonwealth_fusion_systems": [
+    {
+      "check_date": "2026-07-01",
+      "description": "Check for additional third-party HTS magnet deals or licensing agreements announced by CFS",
+      "condition": "A third or fourth magnet partnership deal would confirm a deliberate platform strategy shift and likely warrants upward valuation model revision.",
+      "holding_name": "Commonwealth Fusion Systems",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Monitor whether Type One Energy licensing deal (already announced) converts to a hardware manufacturing contract",
+      "condition": "Hardware contract with Type One would further validate the B2B revenue model at scale.",
+      "holding_name": "Commonwealth Fusion Systems",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-15",
+      "description": "Check CFS press releases and Tokamak Times blog for confirmation that all 18 toroidal field magnets are installed and cryogenic testing has commenced",
+      "condition": "Any announcement of magnet installation delays or postponed cryogenic tests would be a direct first-plasma schedule risk signal warranting immediate portfolio review.",
+      "holding_name": "Commonwealth Fusion Systems",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-15",
+      "description": "Monitor for CFS announcement of completed cryogenic/power-supply integration tests",
+      "condition": "Successful integrated system testing would substantially de-risk the late-2026 first plasma milestone.",
+      "holding_name": "Commonwealth Fusion Systems",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-05-28",
+      "description": "Review NRC public comment file (Docket NRC-2023-0071) for CFS's formal comment submission",
+      "condition": "CFS comments would reveal technical priorities and potential concerns about the framework's adequacy for ARC licensing.",
+      "holding_name": "Commonwealth Fusion Systems",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-31",
+      "description": "Check Federal Register for NRC final fusion rule publication (targeted October 2026)",
+      "condition": "Final rule publication would formally de-risk the ARC licensing pathway; any delay into 2027 would extend regulatory uncertainty.",
+      "holding_name": "Commonwealth Fusion Systems",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-31",
+      "description": "Monitor TMTG/TAE merger closing and post-close DOE grant allocation announcements",
+      "condition": "If DOE Milestone Program funding disproportionately shifts toward TAE/TMTG post-merger, it would be a material risk to CFS's federal funding backstop.",
+      "holding_name": "Commonwealth Fusion Systems",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-01",
+      "description": "Check FY2027 appropriations outcome for DOE fusion budget line",
+      "condition": "Any reduction below $1.3B in fusion-dedicated funding or redirection away from Milestone Program participants would be material to CFS's government partnership revenue.",
+      "holding_name": "Commonwealth Fusion Systems",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "connected_cannabis_co_alien_labs": [
+    {
+      "check_date": "2026-05-09",
+      "description": "Check Alien Labs Pennsylvania availability and initial sell-through at Insa dispensaries",
+      "condition": "Alien Labs PA launch delayed or sell-through materially below CA/AZ benchmarks would indicate brand premium does not transfer to East Coast med-only market",
+      "holding_name": "Connected Cannabis Co. / Alien Labs",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-09",
+      "description": "Monitor FLUENT Corp. financial filings (CSE: FNT.U / OTCQB: CNTMF) for Q4 2025 / Q1 2026 results",
+      "condition": "Any covenant breach, credit facility amendment, or further asset sales would materially increase NY channel execution risk for Connected",
+      "holding_name": "Connected Cannabis Co. / Alien Labs",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-05-20",
+      "description": "Check whether Connected/AlienLabs NY products have reached FLUENT retail shelves and ENTOURAGE wholesale network (Q4 2025 target was already stated)",
+      "condition": "Absence of confirmed NY product availability by mid-Q2 2026 would indicate cultivation ramp delay at Buffalo facility — thesis timing risk",
+      "holding_name": "Connected Cannabis Co. / Alien Labs",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Check LinkedIn for VP Finance hire at Connected Cannabis Co.",
+      "condition": "Role still open 90 days into five-state operation would be a risk flag for financial controls and investor reporting capacity",
+      "holding_name": "Connected Cannabis Co. / Alien Labs",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "cylinder_health": [
+    {
+      "check_date": "2026-05-09",
+      "description": "Check for any public statement from Bill Snyder on LinkedIn or elsewhere about his departure and next role; check for Terry Boch LinkedIn profile and public commentary on strategy.",
+      "condition": "If Snyder departs the board entirely or joins a competitor, or if Boch signals a change in go-to-market strategy (e.g., de-emphasizing employer channel in favor of health plans), this would be thesis-altering.",
+      "holding_name": "Cylinder Health, Inc.",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Monitor for new funding round announcement under new CEO leadership.",
+      "condition": "A new equity raise under Boch within 90 days would signal board confidence and growth trajectory; absence would raise runway questions given Series B vintage (Sep 2023).",
+      "holding_name": "Cylinder Health, Inc.",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Check for member engagement data or published outcomes tied to Stool Scan; check whether Stool Scan is referenced in new employer/health plan contract announcements as a differentiating feature.",
+      "condition": "If Stool Scan drives measurable engagement lift or becomes a cited differentiator in new contract wins, this strengthens the AI moat thesis and supports a higher valuation mark.",
+      "holding_name": "Cylinder Health, Inc.",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-09",
+      "description": "Check whether Cylinder has cited PHTI report in new customer announcements or RFP wins; check if PHTI published a more detailed scoring or rating of Cylinder versus named competitors.",
+      "condition": "A named positive comparison against competitors in the PHTI report or a string of new contract announcements citing the report would be a positive thesis signal.",
+      "holding_name": "Cylinder Health, Inc.",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "electramet": [
+    {
+      "check_date": "2025-06-30",
+      "description": "Monitor Commerce Department Section 232 semiconductor investigation for interim findings or tariff announcements ahead of the 270-day deadline.",
+      "condition": "Any tariff imposition on semiconductor manufacturing equipment or fabs would be materially negative for ElectraMet's near-term pipeline. Exemption extended or investigation shelved would be neutral-to-positive.",
+      "holding_name": "Electramet",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-12-27",
+      "description": "Final Commerce report on Section 232 semiconductor investigation due by this date.",
+      "condition": "Tariff recommendations ≥15% on fab inputs or equipment would pressure ElectraMet's semiconductor customer CapEx and deployment pace.",
+      "holding_name": "Electramet",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-07-09",
+      "description": "Check ElectraMet LinkedIn and company news for announcement of Taiwan hire or first Asia customer engagement.",
+      "condition": "Filled role + first pilot or commercial deployment announcement would confirm Asia execution; persistent open role or silence after 90 days is a soft warning on international expansion timeline.",
+      "holding_name": "Electramet",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-08-15",
+      "description": "Reassess copper price environment after August 1, 2025 50% tariff effective date and any Commerce inclusion process announcements.",
+      "condition": "Sustained copper price above $12,000/ton maintains ROI tailwind; a sharp price reversal below $8,000/ton would weaken the economic case for new installations.",
+      "holding_name": "Electramet",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "fullstory": [
+    {
+      "check_date": "2026-06-30",
+      "description": "Check H1 FY2027 growth update from Fullstory for continuation of growth acceleration.",
+      "condition": "Material if growth rate decelerates relative to 'fastest in three years' H2 baseline, or if upmarket expansion stalls.",
+      "holding_name": "FullStory",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-30",
+      "description": "Monitor StoryAI adoption trajectory and whether >50% new account attach rate holds or improves in H1 FY2027.",
+      "condition": "Material if attach rate drops below 40% (signals saturation or competitive displacement) or if ASP uplift from StoryAI is quantified by management.",
+      "holding_name": "FullStory",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Check for Fullstory H1 FY2027 update referencing Guides and Surveys attach rates, customer count, or ACV contribution.",
+      "condition": "Material if Guides and Surveys is cited as a top-3 expansion driver or if management publishes attach rate above 20% of new accounts.",
+      "holding_name": "FullStory",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Check whether Braze and Databricks partnership volumes are referenced in next H2 update or customer success stories.",
+      "condition": "Material if any partnership drives a named enterprise logo win or contributes to multi-product upsell acceleration.",
+      "holding_name": "FullStory",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Monitor Contentsquare product and funding announcements. Check whether Fullstory's next update references any competitive displacement or changes in win/loss rates.",
+      "condition": "Material if Contentsquare closes another acquisition in behavioral analytics, announces enterprise displacement of Fullstory, or raises a new funding round signaling renewed competitive investment.",
+      "holding_name": "FullStory",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "magic_spoon": [
+    {
+      "check_date": "2025-05-15",
+      "description": "Monitor CPG trade press for any tariff-driven price increases or promotional activity in the premium cereal/snack category",
+      "condition": "Any evidence of Magic Spoon shelf price reductions, promotional markdowns, or competitor price cuts that compress Magic Spoon's price premium would be materially negative for margin thesis",
+      "holding_name": "Magic Spoon",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-07-09",
+      "description": "Check status of 90-day tariff pause expiration and any new levies on dairy protein or food ingredient imports",
+      "condition": "Resumption of double-digit tariffs on relevant ingredient categories would increase COGS pressure materially",
+      "holding_name": "Magic Spoon",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-06-30",
+      "description": "Check Circana/SPINS data (via HighPost or management) on Magic Spoon's retail velocity and market share in protein cereal segment vs. General Mills Cheerios Protein",
+      "condition": "Any decline in Magic Spoon's velocity per store or shelf space reduction at Walmart/Target would be a thesis-threatening signal requiring position review",
+      "holding_name": "Magic Spoon",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-09-30",
+      "description": "Monitor FDA formal guidance on synthetic dye timeline and any retailer mandates (Target, Walmart) requiring clean-label compliance from cereal brands",
+      "condition": "Formal retailer or FDA mandates would create a competitive moat for Magic Spoon and could justify requesting updated velocity data from management",
+      "holding_name": "Magic Spoon",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "spotter": [
+    {
+      "check_date": "2026-05-15",
+      "description": "Check post-Brandcast coverage and any Spotter Ads announcements timed to YouTube's May 13 Brandcast event at Lincoln Center",
+      "condition": "Any Spotter Ads brand partnership announcement or agency deal timed to upfronts season would validate Creator TV monetization traction",
+      "holding_name": "Spotter",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Monitor whether Creator TV report generates documented brand media plan commitments — analogous to the Kinigra Deon/Tubi deal that materialized 7 months after 2025 Showcase",
+      "condition": "Two or more announced multi-year brand integrations from 2026 Showcase creators would confirm pivot is gaining commercial traction",
+      "holding_name": "Spotter",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-04",
+      "description": "Check whether 2026 Showcase creators (Dude Perfect, Jordan Matter, Airrack, Michelle Khare, Try Guys, Kinigra Deon) have announced major brand integrations attributable to the event, consistent with the 7-month Kinigra Deon/Tubi benchmark from 2025",
+      "condition": "5+ documented brand deals from 2026 Showcase creators within 7 months would confirm event-driven deal funnel is scaling",
+      "holding_name": "Spotter",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-05-14",
+      "description": "Monitor YouTube Brandcast 2026 announcements for any new ad products or creator partnership tools that directly compete with Spotter Ads' measurement and curation offering",
+      "condition": "Any YouTube announcement of AI-powered brand-creator matching or measurement tools that replicate Spotter's Comscore-based approach would be a material threat to the Ads revenue line",
+      "holding_name": "Spotter",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-01",
+      "description": "Check for additional agency holding company partnerships (WPP, Omnicom, IPG, Dentsu) following the Havas precedent",
+      "condition": "Two or more agency holding company integrations would signal Creator TV is becoming a standard line item in managed media plans — a key inflection for Ads revenue at scale",
+      "holding_name": "Spotter",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "kalderos": [
+    {
+      "check_date": "2026-05-15",
+      "description": "Monitor HRSA RFI comment deadline and any agency signals on rebate pilot revival timeline",
+      "condition": "If HRSA announces intent to re-propose rebate pilot with rulemaking, this is a strong TAM expansion signal for Truzo; if RFI results in permanent withdrawal, re-evaluate Truzo revenue projections",
+      "holding_name": "Kalderos",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-30",
+      "description": "Monitor D.C. Circuit ruling on manufacturer-initiated 340B rebate model cases",
+      "condition": "A ruling in favor of manufacturers/Kalderos validates Truzo's architecture and could accelerate commercial rollout; adverse ruling would constitute a material thesis risk requiring position re-evaluation",
+      "holding_name": "Kalderos",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Monitor HRSA notice-and-comment rulemaking timeline for insulin/EpiPen 340B pricing rule",
+      "condition": "If finalized rule increases FQHC compliance burden, check whether Kalderos has updated Discount Hub to address insulin/EpiPen-specific tracking requirements",
+      "holding_name": "Kalderos",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-30",
+      "description": "Monitor Congressional appropriations process for 340B HRSA-to-CMS transfer language",
+      "condition": "If transfer language survives budget negotiations, assess how CMS oversight model affects Kalderos' regulatory positioning and manufacturer contracting pipeline",
+      "holding_name": "Kalderos",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "lila_sciences": [
+    {
+      "check_date": "2026-07-09",
+      "description": "Check lila.ai news and press for announced energy sector partnerships or customer wins (oil & gas, clean energy, materials for energy infrastructure).",
+      "condition": "Any named energy-sector customer or partnership would meaningfully reduce Flagship ecosystem concentration risk and be thesis-positive.",
+      "holding_name": "Lila Sciences",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-09",
+      "description": "Re-check PitchBook/LinkedIn headcount and any public signals of Series B activity or bridge financing.",
+      "condition": "Headcount above 350 or any Series B signal would indicate faster-than-expected capital consumption and trigger runway review.",
+      "holding_name": "Lila Sciences",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Monitor Periodic Labs for funding announcements or published benchmarks that could reframe the competitive threat to Lila.",
+      "condition": "A Series A or larger raise by Periodic Labs, or a peer-reviewed publication, would elevate competitive risk to thesis-relevant level.",
+      "holding_name": "Lila Sciences",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "parasight_system": [
+    {
+      "check_date": "2026-06-30",
+      "description": "Check for close or announced progress on $10M fundraise",
+      "condition": "Any announced close or failure of the $10M round materially affects conversion vs. repayment path for our note",
+      "holding_name": "Parasight System, Inc.",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Check for Parasight press release or SEC/state filing confirming close of $10M round",
+      "condition": "Close confirmation would be positive for thesis; failure or bridge-only close would escalate maturity overhang risk",
+      "holding_name": "Parasight System, Inc.",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Check LinkedIn and ZoomInfo for new sales hires at Parasight",
+      "condition": "No sales hire by mid-2026 with $10M raise still open would be a red flag for commercialization trajectory",
+      "holding_name": "Parasight System, Inc.",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "proven_software": [
+    {
+      "check_date": "2025-07-09",
+      "description": "Re-check company website, LinkedIn, and third-party data aggregators for behavioral health vertical positioning and customer references.",
+      "condition": "Material if BH customer wins or BH-specific product pages appear, confirming vertical expansion is live.",
+      "holding_name": "Proven Software",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-07-09",
+      "description": "Check for Series A or bridge financing announcement on Crunchbase, trade press, and company social media.",
+      "condition": "Material if new financing closes — resets valuation, dilution, and runway assumptions.",
+      "holding_name": "Proven Software",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "spacex": [
+    {
+      "check_date": "2026-06-08",
+      "description": "SpaceX IPO roadshow launch week",
+      "condition": "Confirm roadshow proceeds on schedule; monitor any valuation revision, deal structure change, or withdrawal signal",
+      "holding_name": "SpaceX",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-11",
+      "description": "SpaceX retail investor event at IPO launch",
+      "condition": "Watch for final valuation, share price range, and retail/institutional allocation ratio disclosed",
+      "holding_name": "SpaceX",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-30",
+      "description": "Post-IPO public debut",
+      "condition": "Assess post-listing performance; trigger position review if valuation prices below $1.75T or if offering is pulled/delayed",
+      "holding_name": "SpaceX",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-01",
+      "description": "Pre-roadshow S-1 public filing",
+      "condition": "Review disclosed 2025 actual revenue, EBITDA, and subscriber metrics vs. Quilty forecasts to validate or discount the $2T valuation anchor",
+      "holding_name": "SpaceX",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-05-15",
+      "description": "V3 Starship Flight 12 launch window",
+      "condition": "Any further delay past mid-May would push the debut after IPO roadshow launch, undermining a key valuation catalyst; monitor FAA mishap investigation closure",
+      "holding_name": "SpaceX",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-04-20",
+      "description": "33-engine static fire of Booster 19",
+      "condition": "Successful full static fire is the critical gate for Flight 12 — failure or abort would likely slip the timeline further and trigger FAA scrutiny",
+      "holding_name": "SpaceX",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-02",
+      "description": "FCC AWS-3 Auction 113 opens",
+      "condition": "Monitor whether SpaceX completes its application and actively bids — aggressive bidding would signal full terrestrial MNO ambition and potential incremental capex pressure",
+      "holding_name": "SpaceX",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "FCC approval of EchoStar spectrum sale to SpaceX",
+      "condition": "Closing of the $17B AWS-4/H-block + $2.6B AWS-3 deals expected mid-2026; any regulatory block or conditioned approval would materially affect Starlink Mobile TAM and IPO valuation narrative",
+      "holding_name": "SpaceX",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-01",
+      "description": "S-1 public filing disclosure",
+      "condition": "Review xAI integration costs, combined EBITDA margins, and Starlink segment profitability — any disclosed burn exceeding $1B/month or EBITDA margin below 60% would compress the $2T valuation case",
+      "holding_name": "SpaceX",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-05-01",
+      "description": "Golden Dome contract award announcement",
+      "condition": "A formal DoD contract award to SpaceX before the IPO roadshow would be a material positive for S-1 defense revenue disclosures; further delay or IG referral would be a headwind",
+      "holding_name": "SpaceX",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "thought_machine": [
+    {
+      "check_date": "2026-07-09",
+      "description": "Check for any announced Vault-based tokenized deposit or stablecoin product with a named Tier 1 client",
+      "condition": "Commercial conversion of crypto programme into a production deployment would be a meaningful new revenue signal",
+      "holding_name": "Thought Machine",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-09",
+      "description": "Assess whether the CPO/CTO split has introduced any friction in product delivery cycles or deployment timelines at Tier 1 clients",
+      "condition": "Any slippage in the 100% deployment record or client escalation would be a material negative signal",
+      "holding_name": "Thought Machine",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-09",
+      "description": "Re-check LinkedIn headcount for significant movement (>10% in either direction) as a leading indicator of fundraise activity or cost restructuring",
+      "condition": "A sudden headcount increase above ~600 would suggest a new funding round; a decline below ~470 would flag potential restructuring risk",
+      "holding_name": "Thought Machine",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "vulcanforms": [
+    {
+      "check_date": "2026-07-01",
+      "description": "Confirm V3 Devens facility commissioning status and production readiness",
+      "condition": "If V3 is commissioned and receiving production orders, materially de-risks H2 2026 shipment thesis; delay beyond Q3 would be a negative thesis signal",
+      "holding_name": "VulcanForms",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-01",
+      "description": "Check for V4 facility site announcement or permit filings",
+      "condition": "Site selection or permit filing would confirm multi-facility scale-up trajectory; absence would raise questions about pacing vs. burn rate",
+      "holding_name": "VulcanForms",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-30",
+      "description": "Verify first production shipments have commenced",
+      "condition": "Any confirmed production shipment to a named customer in medical, aerospace, defense, or consumer electronics would be highly material and thesis-confirming; absence or delay beyond H2 2026 would be a thesis-negative signal requiring re-evaluation",
+      "holding_name": "VulcanForms",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-15",
+      "description": "Re-check LinkedIn/ZoomInfo headcount and open roles for any hiring freeze or headcount reduction",
+      "condition": "A sudden hiring slowdown or freeze prior to H2 2026 would be an early warning of production ramp delay or cash burn concerns",
+      "holding_name": "VulcanForms",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "mercato_partners": [
+    {
+      "check_date": "2025-07-09",
+      "description": "Re-check Kaiser's total active board seat count and any public commentary on portfolio engagement cadence.",
+      "condition": "Any board seat addition at Kalderos or Cylinder Health by a junior Mercato partner (rather than Kaiser) would signal reduced conviction or bandwidth reallocation.",
+      "holding_name": "Mercato Partners (Co-Investor Monitoring)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-07-09",
+      "description": "Check whether Johnsen's competing 340B platform (launched Feb 2025) has secured funding or announced customers; assess whether Kalderos has responded publicly or via product expansion.",
+      "condition": "Any funded raise or major customer win by Johnsen's platform would validate competitive threat; any Kalderos product expansion to covered-entity side would indicate a strategic pivot worth modeling.",
+      "holding_name": "Mercato Partners (Co-Investor Monitoring)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-10-09",
+      "description": "Monitor Kalderos for a Series E or follow-on capital event, given the Jan 2025 Series D and active hiring signals.",
+      "condition": "A follow-on round within 12-18 months at a materially higher or lower valuation would update thesis confidence on trajectory.",
+      "holding_name": "Mercato Partners (Co-Investor Monitoring)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-09-30",
+      "description": "Monitor Cylinder Health for a new funding announcement (Series C) or additional M&A activity following the Dieta Health tuck-in.",
+      "condition": "A Series C raise — particularly with new lead investor — would confirm or challenge Mercato's lead position and pricing assumptions; any Mercato follow-on would validate continued co-investor conviction.",
+      "holding_name": "Mercato Partners (Co-Investor Monitoring)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2025-10-09",
+      "description": "Check for any Mercato Traverse Fund V fundraise announcement or SEC Form D filing.",
+      "condition": "A Fund V launch would signal confidence in Mercato's LP relationships and extend their capacity to support portfolio companies including Kalderos and Cylinder Health at later stages.",
+      "holding_name": "Mercato Partners (Co-Investor Monitoring)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "partners_capital": [
+    {
+      "check_date": "2026-07-09",
+      "description": "Re-check Partners Capital public commentary and any new Institutional Investor / Bloomberg coverage on private credit positioning",
+      "condition": "Any indication that default rates in firm-held credit sleeves are rising materially, or that the 'offensive' redeployment has been scaled back — would signal worsening credit environment affecting portfolio marks",
+      "holding_name": "Partners Capital (Discretionary Mandate)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-09",
+      "description": "Check whether Gayle Muers's hire has resulted in any changes to sustainable investing criteria, manager reviews, or reporting requirements that affect our mandate's compliance posture",
+      "condition": "Any new ESG reporting obligations or allocation changes pushed to clients would be material for our mandate documentation",
+      "holding_name": "Partners Capital (Discretionary Mandate)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "kentucky_truffle_farm": [
+    {
+      "check_date": "2026-07-01",
+      "description": "Monitor USMCA joint review (July 2026) and any new Section 232 agricultural investigations that could re-introduce import cost pressure on European truffles.",
+      "condition": "Any new tariff action targeting EU fresh or preserved agricultural products (HTS Chapter 20) would be a thesis tailwind to re-evaluate.",
+      "holding_name": "Kentucky Truffle Farm",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Check for NATGA 2026 annual congress announcement and whether Townsend retains NATGA presidency.",
+      "condition": "A leadership change at NATGA or cancellation of the annual congress would signal ecosystem stress; a new congress with expanded attendance would be a positive thesis signal.",
+      "holding_name": "Kentucky Truffle Farm",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-12-01",
+      "description": "Monitor for any new inoculation protocols or commercial cultivation guides for T. cumberlandense published by MSU, U of Florida, or NATGA.",
+      "condition": "A published inoculation methodology for T. cumberlandense would be a significant thesis-positive development, potentially accelerating the species into production timelines comparable to T. aestivum.",
+      "holding_name": "Kentucky Truffle Farm",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-01",
+      "description": "Check trufflegrowers.com for announcement of a 2026 in-person NATGA congress.",
+      "condition": "Return to in-person format = ecosystem health intact; second consecutive virtual-only year = potential signal of organizational or membership stress.",
+      "holding_name": "Kentucky Truffle Farm",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "halloween_video_game": [
+    {
+      "check_date": "2026-05-15",
+      "description": "Monitor for any major gaming convention demo (Summer Game Fest, Xbox Showcase, etc.) or beta announcement that builds on PAX East momentum",
+      "condition": "A public beta or closed beta announcement would materially accelerate wishlists and pre-orders, raising royalty revenue probability",
+      "holding_name": "Halloween Video Game (Gun Media)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-06-01",
+      "description": "Check Steam wishlist count and social follower growth trajectory ahead of Summer Game Fest",
+      "condition": "Acceleration in Steam wishlists above 500K would be a positive signal for day-one sales velocity",
+      "holding_name": "Halloween Video Game (Gun Media)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-15",
+      "description": "Monitor whether IllFonic announces a closed or open beta, and track community reception of gameplay previews from Summer Game Fest / Xbox Showcase coverage",
+      "condition": "Negative beta reception or meaningful content creator disengagement would be an early warning for weak day-one retention",
+      "holding_name": "Halloween Video Game (Gun Media)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-15",
+      "description": "Check whether IllFonic publishes a post-launch content roadmap within 45 days of September 8 launch",
+      "condition": "Absence of a committed DLC/season roadmap by this date would reprise the TCM abandonment pattern and is a major negative thesis signal",
+      "holding_name": "Halloween Video Game (Gun Media)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-09-08",
+      "description": "At launch, check whether IllFonic has announced or teased any DLC from beyond the 1978 film canon",
+      "condition": "Confirmed expansion to additional Halloween film content would remove this ceiling risk and be materially positive for royalty duration",
+      "holding_name": "Halloween Video Game (Gun Media)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ],
+  "bourbon_barrels": [
+    {
+      "check_date": "2026-08-01",
+      "description": "Trump threatened a 30% across-the-board tariff on EU goods effective August 1; EU retaliatory list may be re-expanded to include bourbon if US-EU trade talks collapse.",
+      "condition": "Any reinclusion of bourbon on the EU retaliatory tariff list, or imposition of U.S. 30% tariff on EU imports, would materially compress export-demand-driven barrel valuations.",
+      "holding_name": "Bourbon Barrels (Wilderness Trail / Campari)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-11-01",
+      "description": "Check whether MGP resumes production at Lux Row/Limestone Branch and whether Beam Suntory restarts Clermont distillation.",
+      "condition": "Extended or expanded pauses across multiple producers would deepen the vintage gap benefiting aged barrel holders; early restart would signal demand recovery faster than expected.",
+      "holding_name": "Bourbon Barrels (Wilderness Trail / Campari)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-01",
+      "description": "Monitor Bourboneur Secondary Market Index and auction clearing prices for Wilderness Trail single-barrel bottles specifically.",
+      "condition": "Further index decline exceeding 5% or emergence of Wilderness Trail barrels/bottles at significant secondary discounts would warrant downward revision of barrel exit-price assumptions.",
+      "holding_name": "Bourbon Barrels (Wilderness Trail / Campari)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-08-01",
+      "description": "Monitor Campari H1 2026 results for further details on Wild Turkey/Wilderness Trail production volumes, storage cost disclosures, or any bourbon strategic review.",
+      "condition": "Any announcement of reduced production at Wilderness Trail, renegotiation of storage terms, or bourbon brand divestiture would be directly position-altering.",
+      "holding_name": "Bourbon Barrels (Wilderness Trail / Campari)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2031-01-01",
+      "description": "Campari option to acquire remaining 30% of Wilderness Trail at $180mn triggers. Strategic posture toward the distillery in 2026–2028 will signal whether Campari exercises or restructures this option.",
+      "condition": "Any indication Campari is reconsidering the 2031 acquisition option or seeking to renegotiate distillery valuation terms would affect counterparty risk for our barrel storage relationship.",
+      "holding_name": "Bourbon Barrels (Wilderness Trail / Campari)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-10-15",
+      "description": "Kentucky Distillers' Association expected to release updated barrel count for the year.",
+      "condition": "If total aging barrels remain above 16M or continue growing, it confirms the surplus has not begun to clear and materially impairs near-term exit pricing. A decline toward 14–15M would be a positive inflection signal.",
+      "holding_name": "Bourbon Barrels (Wilderness Trail / Campari)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    },
+    {
+      "check_date": "2026-07-01",
+      "description": "Monitor for any U.S.-Canada trade deal or Canadian province-level lifting of the spirits ban.",
+      "condition": "Restoration of Canadian market access would meaningfully expand the buyer pool and support export-driven barrel valuations.",
+      "holding_name": "Bourbon Barrels (Wilderness Trail / Campari)",
+      "created_at": "2026-04-09",
+      "status": "pending"
+    }
+  ]
+}

@@ -43,22 +43,29 @@ def compile_team_memo(
     results: dict[str, list[HoldingResult]],
     total_holdings: int,
     pending_triggers: list[dict] | None = None,
+    skipped_followups: list[dict] | None = None,
+    suppressed_actions: set[str] | None = None,
 ) -> str:
     """
     Compile the full investment team memo from holding results.
 
     results: {asset_type_label: [HoldingResult, ...]}
+    suppressed_actions: set of action keys to exclude from Consolidated Action Items.
     """
     today = datetime.now()
     week_ago = today - timedelta(days=7)
     date_range = f"{week_ago.strftime('%B %d')} — {today.strftime('%B %d, %Y')}"
     update_count = sum(len(v) for v in results.values())
 
-    # Collect all action items
+    # Collect all action items (with suppression)
     all_action_items = []
     for entries in results.values():
         for hr in entries:
-            items = _extract_action_items(hr.markdown, hr.config.holding_name)
+            items = _extract_action_items(
+                hr.markdown, hr.config.holding_name,
+                holding_id=hr.config.holding_id,
+                suppressed=suppressed_actions,
+            )
             all_action_items.extend(items)
 
     lines = []
@@ -129,6 +136,23 @@ def compile_team_memo(
                     f"*(Material if: {t.get('condition', 'N/A')})*"
                 )
             lines.append("")
+        lines.append("---")
+        lines.append("")
+
+    # Unresolved follow-ups (capped by --max-followups)
+    if skipped_followups:
+        lines.append("# Unresolved Follow-Ups")
+        lines.append("")
+        lines.append(
+            f"*{len(skipped_followups)} follow-up queries were not auto-resolved "
+            f"due to the per-run cap. These may warrant manual review:*"
+        )
+        lines.append("")
+        for item in skipped_followups:
+            lines.append(
+                f"- **{item['holding_name']}:** {item['action']}"
+            )
+        lines.append("")
         lines.append("---")
         lines.append("")
 
@@ -248,8 +272,12 @@ def _extract_development_bullets(text: str) -> list[str]:
     return bullets
 
 
-def _extract_action_items(text: str, holding_name: str) -> list[str]:
-    """Extract action items from markdown response."""
+def extract_action_items_raw(text: str, holding_id: str) -> list[tuple[str, str]]:
+    """Extract raw action items from markdown response.
+
+    Returns list of (holding_id, raw_action_text) tuples — used by
+    action_feedback.py for key computation.
+    """
     items = []
     in_action_section = False
     for line in text.split("\n"):
@@ -262,7 +290,28 @@ def _extract_action_items(text: str, holding_name: str) -> list[str]:
                 break
             if stripped.startswith(("- ", "* ", "1.", "2.", "3.", "4.", "5.")):
                 clean = stripped.lstrip("-*0123456789. ")
-                items.append(f"**{holding_name}:** {clean}")
+                items.append((holding_id, clean))
+    return items
+
+
+def _extract_action_items(text: str, holding_name: str, holding_id: str = "",
+                          suppressed: set[str] | None = None) -> list[str]:
+    """Extract action items from markdown response, with optional suppression.
+
+    Args:
+        text: Markdown content to scan.
+        holding_name: Display name for formatting.
+        holding_id: Used for suppression key computation.
+        suppressed: Set of action keys to exclude.
+    """
+    from action_feedback import compute_action_key
+
+    raw_items = extract_action_items_raw(text, holding_id)
+    items = []
+    for hid, raw_text in raw_items:
+        if suppressed and compute_action_key(hid, raw_text) in suppressed:
+            continue
+        items.append(f"**{holding_name}:** {raw_text}")
     return items
 
 

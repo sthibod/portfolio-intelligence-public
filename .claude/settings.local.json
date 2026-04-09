@@ -49,7 +49,26 @@
       "Bash(python main.py --resume runs/2026-04-07_0102 --output memo_output.md --no-email)",
       "Bash(start \"\" \"/c/Users/sean.thibodeaux/OneDrive - Gainesway Farm/weekly_memo/runs/2026-04-07_0102/team_memo_2026-04-07.pdf\")",
       "Bash(start \"\" \"/c/Users/sean.thibodeaux/OneDrive - Gainesway Farm/weekly_memo/runs/2026-04-07_0102/executive_summary_2026-04-07.pdf\")",
-      "Bash(python main.py --holding SpaceX --no-email --dry-run --output /tmp/spacex_test.md)"
+      "Bash(python main.py --holding SpaceX --no-email --dry-run --output /tmp/spacex_test.md)",
+      "Bash(python -c \"import py_compile; py_compile.compile\\(''main.py'', doraise=True\\); print\\(''main.py OK''\\)\")",
+      "Bash(python -c \"import yaml; yaml.safe_load\\(open\\(''.github/workflows/weekly_memo.yml''\\)\\); print\\(''YAML OK''\\)\")",
+      "Bash(python -c \"import py_compile; py_compile.compile\\(''event_parser.py'', doraise=True\\); print\\(''OK''\\)\")",
+      "Bash(python -c \"import py_compile; py_compile.compile\\(''research_client.py'', doraise=True\\); py_compile.compile\\(''batch_client.py'', doraise=True\\); py_compile.compile\\(''event_parser.py'', doraise=True\\); print\\(''All OK''\\)\")",
+      "Bash(python -c \"import py_compile; py_compile.compile\\('delivery.py', doraise=True\\); py_compile.compile\\('main.py', doraise=True\\); print\\('OK'\\)\")",
+      "Read(//c/tmp/**)",
+      "Bash(python3)",
+      "Bash(cp /tmp/consolidated_team_memo.md \"/c/Users/sean.thibodeaux/OneDrive - Gainesway Farm/weekly_memo/consolidated_team_memo.md\")",
+      "Bash(cp /tmp/consolidated_executive_summary.md \"/c/Users/sean.thibodeaux/OneDrive - Gainesway Farm/weekly_memo/consolidated_executive_summary.md\")",
+      "Bash(python3 -c \"from delivery import save_pdfs; save_pdfs\\(open\\('consolidated_executive_summary.md'\\).read\\(\\), open\\('consolidated_team_memo.md'\\).read\\(\\), '.'\\)\")",
+      "Bash(python -c ':*)",
+      "Read(//tmp/**)",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('research_agent.py'\\).read\\(\\)\\); print\\('research_agent.py: OK'\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('query_builder.py'\\).read\\(\\)\\); print\\('query_builder.py: OK'\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('memory_manager.py'\\).read\\(\\)\\); print\\('memory_manager.py: OK'\\)\")",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('main.py'\\).read\\(\\)\\); print\\('main.py: OK'\\)\")",
+      "Bash(python main.py --test --no-email --dry-run --no-agent)",
+      "Bash(python main.py --no-email --compare-mode)",
+      "Bash(python main.py --no-email --compare-mode --resume runs/2026-04-09_1137)"
     ]
   }
 }

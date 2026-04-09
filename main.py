@@ -31,13 +31,14 @@ from config_loader import (
     find_holdings,
     ASSET_TYPE_LABELS,
 )
-from query_builder import build_prompt, SYSTEM_PROMPT
+from query_builder import build_prompt, build_agent_system_prompt, get_search_category_names, SYSTEM_PROMPT
 from research_client import (
     query_holding,
     summarize_for_memory,
     RawResponse,
     CreditExhaustedError,
 )
+from research_agent import research_holding, AgentBudget, AgentResult
 from batch_client import run_research_batch
 from event_parser import parse_response, StructuredEvent
 from memory_manager import (
@@ -55,6 +56,7 @@ from memory_manager import (
     get_all_pending_triggers,
     add_watch_triggers,
     resolve_triggers,
+    get_event_context_for_agent,
 )
 from event_selector import select_events, SelectionThresholds
 from memo_renderer import (
@@ -63,6 +65,17 @@ from memo_renderer import (
     compile_executive_summary,
 )
 from delivery import send_memos, archive_memos, save_pdfs
+from action_feedback import (
+    load_action_feedback,
+    save_action_feedback,
+    collect_action_items,
+    merge_feedback,
+    get_suppressed_keys,
+    get_notes_by_holding,
+    generate_action_xlsx,
+    read_action_xlsx,
+    compute_action_key,
+)
 
 # ---------------------------------------------------------------------------
 # Logging
@@ -87,6 +100,8 @@ PORTFOLIO_FILE = os.path.join(BASE_DIR, "portfolio_combined.json")
 LEGACY_MEMORY_FILE = os.path.join(BASE_DIR, "memo_memory.json")
 EVENT_MEMORY_FILE = os.path.join(BASE_DIR, "event_memory.json")
 WATCH_TRIGGERS_FILE = os.path.join(BASE_DIR, "watch_triggers.json")
+ACTION_FEEDBACK_FILE = os.path.join(BASE_DIR, "action_feedback.json")
+ACTION_XLSX_FILE = os.path.join(BASE_DIR, "action_items.xlsx")
 ARCHIVE_DIR = os.path.join(BASE_DIR, "archive")
 RUNS_DIR = os.path.join(BASE_DIR, "runs")
 
@@ -262,6 +277,22 @@ def main():
         action="store_true",
         help="Use Message Batches API for primary research (50%% cheaper, avoids 529s)",
     )
+    parser.add_argument(
+        "--no-agent",
+        action="store_true",
+        help="Skip agent deep-dive phase (run pipeline exactly as before)",
+    )
+    parser.add_argument(
+        "--compare-mode",
+        action="store_true",
+        help="Run both single-shot and agent, save both outputs side-by-side for comparison",
+    )
+    parser.add_argument(
+        "--max-run-cost",
+        type=float,
+        default=None,
+        help="Max run cost in USD (overrides MAX_RUN_COST_USD env var, default: 80)",
+    )
     args = parser.parse_args()
 
     # Load env
@@ -277,12 +308,12 @@ def main():
         log.error("ANTHROPIC_API_KEY not set.")
         sys.exit(1)
 
-    sendgrid_key = os.environ.get("SENDGRID_API_KEY")
+    smtp_password = os.environ.get("SMTP_PASSWORD")
     recipients_str = os.environ.get("MEMO_RECIPIENTS", "")
     from_email = os.environ.get("MEMO_FROM_EMAIL", "")
 
     if not args.no_email and not args.dry_run:
-        if not sendgrid_key or not recipients_str or not from_email:
+        if not smtp_password or not recipients_str or not from_email:
             log.error(
                 "Email config incomplete. Use --no-email or --dry-run to skip."
             )
@@ -347,6 +378,20 @@ def main():
     event_memory = load_event_memory(EVENT_MEMORY_FILE) if use_memory else {"last_run": None, "holdings": {}}
     legacy_memory = load_legacy_memory(LEGACY_MEMORY_FILE) if use_memory else {"last_run": None, "holdings": {}}
     watch_triggers = load_watch_triggers(WATCH_TRIGGERS_FILE) if use_memory else {}
+    action_feedback = load_action_feedback(ACTION_FEEDBACK_FILE) if use_memory else {"last_updated": None, "items": {}}
+
+    # If user has edited the xlsx, merge their feedback back
+    if use_memory and os.path.exists(ACTION_XLSX_FILE):
+        user_edits = read_action_xlsx(ACTION_XLSX_FILE)
+        if user_edits:
+            for key, edits in user_edits.items():
+                if key in action_feedback["items"]:
+                    action_feedback["items"][key]["status"] = edits["status"]
+                    action_feedback["items"][key]["owner"] = edits["owner"]
+                    action_feedback["items"][key]["notes"] = edits["notes"]
+                    if edits["status"] in ("resolved", "skip") and not action_feedback["items"][key].get("resolved_date"):
+                        action_feedback["items"][key]["resolved_date"] = datetime.now().strftime("%Y-%m-%d")
+            log.info("Merged %d user edits from action_items.xlsx", len(user_edits))
 
     if use_memory and event_memory.get("last_run"):
         log.info("Loaded event memory from %s.", event_memory["last_run"])
@@ -416,8 +461,10 @@ def main():
                 get_active_triggers(watch_triggers, config.holding_id, today_str)
                 if use_memory else []
             )
+            holding_notes = get_notes_by_holding(action_feedback).get(config.holding_id, [])
             user_prompt = build_prompt(
-                config, prior_items=prior_items, active_triggers=active_trigs
+                config, prior_items=prior_items, active_triggers=active_trigs,
+                analyst_notes=holding_notes,
             )
             batch_requests.append({
                 "custom_id": config.holding_id,
@@ -626,8 +673,10 @@ def main():
                     log.info("  %d active watch triggers due", len(active_trigs))
 
                 # Step B: Build prompt from config
+                holding_notes = get_notes_by_holding(action_feedback).get(config.holding_id, [])
                 user_prompt = build_prompt(
-                    config, prior_items=prior_items, active_triggers=active_trigs
+                    config, prior_items=prior_items, active_triggers=active_trigs,
+                    analyst_notes=holding_notes,
                 )
 
                 # Step C: Call Claude
@@ -858,8 +907,10 @@ def main():
                     get_active_triggers(watch_triggers, config.holding_id, today_str)
                     if use_memory else []
                 )
+                holding_notes = get_notes_by_holding(action_feedback).get(config.holding_id, [])
                 user_prompt = build_prompt(
-                    config, prior_items=prior_items, active_triggers=active_trigs
+                    config, prior_items=prior_items, active_triggers=active_trigs,
+                    analyst_notes=holding_notes,
                 )
 
                 raw_response = query_holding(
@@ -967,8 +1018,219 @@ def main():
         )
 
     # -----------------------------------------------------------------------
+    # Phase 4.5: Agent deep-dive for holdings with material findings
+    # -----------------------------------------------------------------------
+    use_agent = not args.no_agent and not credit_exhausted
+    max_run_cost = args.max_run_cost or float(os.environ.get("MAX_RUN_COST_USD", "80"))
+
+    if use_agent:
+        # Identify holdings with material findings that could benefit from deeper research
+        agent_candidates = []
+        for label, holding_results in results.items():
+            for hr in holding_results:
+                if hr.selected_events:  # Has material findings from triage pass
+                    agent_candidates.append(hr)
+
+        if agent_candidates:
+            log.info(
+                "Agent deep-dive: %d holdings with material findings eligible for deeper research.",
+                len(agent_candidates),
+            )
+
+            # Estimate current cost and remaining budget
+            # Rough estimate: input tokens cost ~$3/M, output tokens ~$15/M for Sonnet
+            current_cost_est = (
+                sum(h.duration_seconds for h in holding_logs) * 0.01  # rough proxy
+            )
+            remaining_budget = max_run_cost - current_cost_est
+
+            agent_count = 0
+            for hr in agent_candidates:
+                if credit_exhausted:
+                    break
+
+                config = hr.config
+                budget = AgentBudget.from_priority(config.priority_tier)
+
+                # Estimate cost for this holding and check budget
+                est_cost = {
+                    "high": 1.50, "medium": 0.80, "low": 0.40,
+                }.get(config.priority_tier, 0.80)
+
+                if remaining_budget < est_cost:
+                    log.warning(
+                        "Agent budget exhausted (est remaining: $%.2f). "
+                        "Skipping remaining %d agent candidates.",
+                        remaining_budget,
+                        len(agent_candidates) - agent_count,
+                    )
+                    break
+
+                hold_start = time.time()
+                log.info(
+                    "[AGENT %d/%d] Deep-diving: %s (%s) [priority=%s, max_turns=%d]",
+                    agent_count + 1, len(agent_candidates),
+                    config.holding_name, config.ticker_display,
+                    config.priority_tier, budget.max_turns,
+                )
+
+                try:
+                    # Build agent-specific prompt with event memory context
+                    prior_items = (
+                        get_prior_items(legacy_memory, config.holding_name)
+                        if use_memory else []
+                    )
+                    today_str = datetime.now().strftime("%Y-%m-%d")
+                    active_trigs = (
+                        get_active_triggers(watch_triggers, config.holding_id, today_str)
+                        if use_memory else []
+                    )
+                    holding_notes = get_notes_by_holding(action_feedback).get(config.holding_id, [])
+
+                    # Build the user prompt (same as triage, but with event context)
+                    user_prompt = build_prompt(
+                        config, prior_items=prior_items, active_triggers=active_trigs,
+                        analyst_notes=holding_notes,
+                    )
+
+                    # Add structured event memory context
+                    event_context = get_event_context_for_agent(event_memory, config.holding_id)
+                    if event_context:
+                        user_prompt += "\n\n" + event_context
+
+                    # Build agent system prompt (standard + agent instructions)
+                    agent_sys_prompt = build_agent_system_prompt(config)
+
+                    # Get search categories for completeness tool
+                    search_cats = get_search_category_names(config)
+
+                    # Run the agent
+                    agent_result = research_holding(
+                        client=client,
+                        config=config,
+                        system_prompt=agent_sys_prompt,
+                        user_prompt=user_prompt,
+                        search_categories=search_cats,
+                        budget=budget,
+                    )
+
+                    if agent_result.raw_text and not agent_result.no_material:
+                        # Re-parse the agent's output through the same pipeline
+                        agent_parsed = parse_response(agent_result.raw_text, config.holding_id)
+
+                        if agent_parsed.events:
+                            # Classify and select agent events
+                            agent_classifications = {}
+                            agent_dedup = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
+                            for event in agent_parsed.events:
+                                cls = classify_event(event, event_memory) if use_memory else "new"
+                                agent_classifications[event.title] = cls
+                                agent_dedup[cls] = agent_dedup.get(cls, 0) + 1
+
+                            agent_selected, _ = select_events(
+                                agent_parsed.events, config, agent_classifications, thresholds
+                            )
+
+                            if agent_selected:
+                                agent_markdown = agent_parsed.markdown if agent_parsed.markdown else agent_result.raw_text
+
+                                # Merge agent results: replace existing holding result
+                                # with the deeper agent result
+                                for result_list in results.values():
+                                    for idx, existing_hr in enumerate(result_list):
+                                        if existing_hr.config.holding_id == config.holding_id:
+                                            if args.compare_mode:
+                                                # Save both versions side-by-side
+                                                compare_dir = os.path.join(run_dir, "agent_comparison")
+                                                os.makedirs(compare_dir, exist_ok=True)
+                                                with open(os.path.join(compare_dir, f"{config.holding_id}_triage.txt"), "w", encoding="utf-8") as f:
+                                                    f.write(existing_hr.markdown)
+                                                with open(os.path.join(compare_dir, f"{config.holding_id}_agent.txt"), "w", encoding="utf-8") as f:
+                                                    f.write(agent_markdown)
+                                                with open(os.path.join(compare_dir, f"{config.holding_id}_agent_meta.json"), "w", encoding="utf-8") as f:
+                                                    json.dump({
+                                                        "turns_used": agent_result.turns_used,
+                                                        "searches_used": agent_result.searches_used,
+                                                        "tools_used": agent_result.tools_used,
+                                                        "input_tokens": agent_result.total_input_tokens,
+                                                        "output_tokens": agent_result.total_output_tokens,
+                                                        "duration_seconds": agent_result.duration_seconds,
+                                                        "terminated_by": agent_result.terminated_by,
+                                                        "triage_events": len(existing_hr.selected_events),
+                                                        "agent_events": len(agent_selected),
+                                                    }, f, indent=2)
+
+                                            # Replace with agent result (deeper research takes precedence)
+                                            result_list[idx] = HoldingResult(config, agent_selected, agent_markdown)
+
+                                            # Update tracking
+                                            for ev in agent_selected:
+                                                all_selected_events.append(ev.to_dict())
+
+                                            log.info(
+                                                "  [AGENT] %s: %d events (was %d from triage), "
+                                                "%d turns, %d searches, %.1fs",
+                                                config.holding_name,
+                                                len(agent_selected),
+                                                len(existing_hr.selected_events),
+                                                agent_result.turns_used,
+                                                agent_result.searches_used,
+                                                agent_result.duration_seconds,
+                                            )
+                                            break
+
+                                # Update memory with agent findings
+                                if use_memory:
+                                    update_event_memory(
+                                        event_memory, config.holding_id,
+                                        agent_selected, agent_classifications,
+                                    )
+                                    new_wt = []
+                                    for ev in agent_selected:
+                                        new_wt.extend(ev.watch_triggers)
+                                    if new_wt:
+                                        add_watch_triggers(
+                                            watch_triggers, config.holding_id,
+                                            config.holding_name, new_wt,
+                                        )
+                        else:
+                            log.info("  [AGENT] %s: no structured events in agent output", config.holding_name)
+                    else:
+                        log.info("  [AGENT] %s: agent returned no material", config.holding_name)
+
+                    # Save agent raw response
+                    agent_raw_path = os.path.join(
+                        run_dir, "raw_responses", f"{config.holding_id}_agent.txt"
+                    )
+                    with open(agent_raw_path, "w", encoding="utf-8") as f:
+                        f.write(agent_result.raw_text)
+
+                    remaining_budget -= est_cost
+                    agent_count += 1
+
+                except CreditExhaustedError as e:
+                    log.error("[AGENT] Credits exhausted at %s", config.holding_name)
+                    credit_exhausted = True
+
+                except Exception as e:
+                    log.error(
+                        "[AGENT] Failed for %s: %s", config.holding_name, e,
+                    )
+                    log.debug(traceback.format_exc())
+
+                # Pace between agent runs
+                time.sleep(INTER_CALL_DELAY)
+
+            log.info("Agent deep-dive complete: %d/%d holdings processed.", agent_count, len(agent_candidates))
+        else:
+            log.info("Agent deep-dive: no holdings with material findings — skipping.")
+    elif args.no_agent:
+        log.info("Agent deep-dive: skipped (--no-agent flag).")
+
+    # -----------------------------------------------------------------------
     # Phase 4d: Second-pass follow-up for resolvable action items
     # -----------------------------------------------------------------------
+    skipped_followups = []
     if not credit_exhausted and not args.dry_run:
         HUMAN_ONLY_KEYWORDS = [
             "contact", "request from", "schedule call", "schedule a call",
@@ -988,12 +1250,33 @@ def main():
                     # This looks resolvable — queue it
                     followup_queue.append((hr.config, ev, hr))
 
+        # Filter out resolved/skipped items from feedback
+        if use_memory and followup_queue:
+            suppressed = get_suppressed_keys(action_feedback)
+            if suppressed:
+                original_len = len(followup_queue)
+                followup_queue = [
+                    (cfg, ev, hr) for cfg, ev, hr in followup_queue
+                    if compute_action_key(cfg.holding_id, ev.recommended_action) not in suppressed
+                ]
+                removed = original_len - len(followup_queue)
+                if removed:
+                    log.info("Suppressed %d resolved/skipped items from follow-up queue", removed)
+
         if followup_queue and args.max_followups > 0:
             if len(followup_queue) > args.max_followups:
                 log.info(
                     "Second pass: %d resolvable items found, capping at %d.",
                     len(followup_queue), args.max_followups,
                 )
+                skipped_followups = [
+                    {
+                        "holding_name": cfg.holding_name,
+                        "event_title": ev.title,
+                        "action": ev.recommended_action,
+                    }
+                    for cfg, ev, _hr in followup_queue[args.max_followups:]
+                ]
                 followup_queue = followup_queue[:args.max_followups]
             else:
                 log.info(
@@ -1045,8 +1328,18 @@ def main():
     update_count = sum(len(v) for v in results.values())
     log.info("Compiling memos: %d holdings with updates.", update_count)
 
+    # Collect action items and merge into feedback before rendering
+    if use_memory:
+        collected = collect_action_items(results)
+        action_feedback = merge_feedback(action_feedback, collected)
+        log.info("Action feedback: %d total items tracked.", len(action_feedback.get("items", {})))
+
+    suppressed_actions = get_suppressed_keys(action_feedback) if use_memory else set()
     all_pending = get_all_pending_triggers(watch_triggers) if use_memory else []
-    team_memo = compile_team_memo(results, total_holdings, all_pending)
+    team_memo = compile_team_memo(
+        results, total_holdings, all_pending, skipped_followups,
+        suppressed_actions=suppressed_actions,
+    )
     exec_summary = compile_executive_summary(results, total_holdings)
 
     # -----------------------------------------------------------------------
@@ -1065,6 +1358,11 @@ def main():
     # PDFs in run directory
     save_pdfs(exec_summary, team_memo, run_dir)
 
+    # Action items checklist
+    if use_memory:
+        generate_action_xlsx(action_feedback, os.path.join(run_dir, "action_items.xlsx"))
+        generate_action_xlsx(action_feedback, ACTION_XLSX_FILE)
+
     # Run summary
     run_duration = time.time() - run_start
     save_run_summary(run_dir, holding_logs, run_duration)
@@ -1076,6 +1374,7 @@ def main():
         save_event_memory(EVENT_MEMORY_FILE, event_memory)
         save_legacy_memory(LEGACY_MEMORY_FILE, legacy_memory)
         save_watch_triggers(WATCH_TRIGGERS_FILE, watch_triggers)
+        save_action_feedback(ACTION_FEEDBACK_FILE, action_feedback)
 
     # -----------------------------------------------------------------------
     # Phase 8: Output + delivery
@@ -1103,7 +1402,7 @@ def main():
         log.info("Sending memos to: %s", ", ".join(recipients))
         try:
             send_memos(
-                exec_summary, team_memo, sendgrid_key, from_email, recipients
+                exec_summary, team_memo, smtp_password, from_email, recipients
             )
         except Exception as e:
             log.error("Email delivery failed (non-fatal): %s", e)

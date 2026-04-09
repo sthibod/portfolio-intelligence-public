@@ -173,6 +173,9 @@
   .phase-deliver .step-number { background: #dc2626; }
   .phase-deliver h3 .icon { background: #fef2f2; color: #dc2626; }
 
+  .phase-feedback .step-number { background: #0891b2; }
+  .phase-feedback h3 .icon { background: #ecfeff; color: #0891b2; }
+
   /* Loop indicator */
   .loop-badge {
     display: flex;
@@ -188,42 +191,27 @@
     margin: 4px 0;
   }
 
+  /* Feedback loop badge */
+  .feedback-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #ecfeff;
+    border: 1px dashed #67e8f9;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #0e7490;
+    font-weight: 600;
+    margin: 4px 0;
+  }
+
   /* Footer */
   .footer {
     text-align: center;
     margin-top: 40px;
     font-size: 12px;
     color: #9ca3af;
-  }
-
-  /* Memory loop arrow */
-  .memory-loop {
-    position: relative;
-    width: 100%;
-    max-width: 780px;
-    display: flex;
-    justify-content: flex-end;
-    margin-top: -8px;
-    margin-bottom: -8px;
-  }
-  .memory-loop .loop-line {
-    width: 60px;
-    height: 80px;
-    border: 2px dashed #7c3aed;
-    border-left: none;
-    border-radius: 0 12px 12px 0;
-    margin-right: 20px;
-    position: relative;
-  }
-  .memory-loop .loop-label {
-    position: absolute;
-    right: 90px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 11px;
-    color: #7c3aed;
-    font-weight: 600;
-    white-space: nowrap;
   }
 </style>
 </head>
@@ -232,7 +220,7 @@
 
   <div class="header">
     <h1>Weekly Portfolio Intelligence Memo</h1>
-    <p>Automated workflow &mdash; from portfolio data to delivered intelligence</p>
+    <p>Automated workflow &mdash; from portfolio data to delivered intelligence, with analyst feedback loop</p>
   </div>
 
   <div class="flow">
@@ -258,13 +246,16 @@
     <!-- Step 2: Memory -->
     <div class="step phase-memory">
       <div class="step-number">STEP 2</div>
-      <h3><span class="icon">&#129504;</span> Load Memory (Dual System)</h3>
+      <h3><span class="icon">&#129504;</span> Load Memory &amp; Action Feedback</h3>
       <div class="details">
         <ul>
           <li><strong>Event memory</strong> <span class="tech">event_memory.json</span> &mdash; fingerprint-based structured event dedup (60-day expiry)</li>
           <li><strong>Legacy memory</strong> <span class="tech">memo_memory.json</span> &mdash; one-liner prompt injection (30-day expiry, secondary guardrail)</li>
-          <li>Event memory classifies each event: <code>new</code>, <code>duplicate</code>, <code>update</code>, <code>escalation</code></li>
-          <li><strong>Module:</strong> <span class="tech">memory_manager.py</span></li>
+          <li><strong>Watch triggers</strong> <span class="tech">watch_triggers.json</span> &mdash; time-gated monitoring items (pending/resolved)</li>
+          <li><strong>Action feedback</strong> <span class="tech">action_feedback.json</span> + <span class="tech">action_items.xlsx</span> &mdash; analyst triage round-trip</li>
+          <li>If user has edited the xlsx, merge status/owner/notes edits back into feedback store</li>
+          <li>Build suppression set from resolved/skipped action items; build analyst notes by holding</li>
+          <li><strong>Module:</strong> <span class="tech">memory_manager.py</span> <span class="tech">action_feedback.py</span></li>
         </ul>
       </div>
     </div>
@@ -274,21 +265,22 @@
     <!-- Step 3: Research -->
     <div class="step phase-research">
       <div class="step-number">STEP 3</div>
-      <h3><span class="icon">&#128270;</span> Holdings-Driven Research (per holding)</h3>
+      <h3><span class="icon">&#128270;</span> Holdings-Driven Research (Batch API)</h3>
       <div class="details">
         <ul>
           <li><strong>Strategy routing:</strong> each holding's <code>search_strategy</code> selects a prompt profile (public_equity, fund, private_company, special_situation)</li>
-          <li>Prompt assembled deterministically from HoldingConfig: search terms, exclude terms, disambiguation, key people, event priorities, source domains</li>
-          <li>Call <span class="tech">Claude API (Sonnet)</span> with <span class="tech">Web Search</span> &mdash; returns structured JSON events + markdown briefing</li>
-          <li>Parse response: extract <code>```json</code> block into <span class="tech">StructuredEvent</span> objects; preserve markdown for memo rendering</li>
-          <li>Graceful fallback if JSON malformed &mdash; markdown-only output still works</li>
-          <li>Rate-limited: 5s delay between calls, exponential backoff on 429s, per-holding failure isolation</li>
+          <li>Prompt assembled from HoldingConfig: search terms, exclude terms, key people, event priorities, source domains</li>
+          <li>Prior analyst notes from action feedback injected into prompt context</li>
+          <li>Active watch triggers injected for holdings with due monitoring items</li>
+          <li>Submit all holdings as a <span class="tech">Claude Batch API</span> request for parallel processing</li>
+          <li>Parse responses: extract <code>```json</code> block into <span class="tech">StructuredEvent</span> objects; preserve markdown</li>
+          <li>Failed holdings queued for sequential retry with exponential backoff</li>
         </ul>
         <div class="loop-badge">
-          &#128260; Loops through all active holdings sequentially (~20 min total runtime)
+          &#128260; Batch processes all holdings in parallel; retries failed holdings sequentially
         </div>
         <ul style="margin-top: 8px;">
-          <li><strong>Modules:</strong> <span class="tech">query_builder.py</span> <span class="tech">research_client.py</span> <span class="tech">event_parser.py</span></li>
+          <li><strong>Modules:</strong> <span class="tech">query_builder.py</span> <span class="tech">batch_client.py</span> <span class="tech">research_client.py</span> <span class="tech">event_parser.py</span></li>
         </ul>
       </div>
     </div>
@@ -308,6 +300,24 @@
           <li>Elevate events tied to high-priority key people (lower materiality bar)</li>
           <li>Log every inclusion/exclusion decision with reason</li>
           <li><strong>Module:</strong> <span class="tech">event_selector.py</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div></div>
+
+    <!-- Step 4d: Follow-up Resolution -->
+    <div class="step phase-research">
+      <div class="step-number">STEP 4d</div>
+      <h3><span class="icon">&#128269;</span> Follow-Up Resolution (Second Pass)</h3>
+      <div class="details">
+        <ul>
+          <li>Scan selected events for machine-resolvable action items (exclude human-only: "contact GP", "schedule call", etc.)</li>
+          <li>Filter out items already marked resolved/skip in <span class="tech">action_feedback.json</span></li>
+          <li>Cap at <code>--max-followups</code> (default 15); unresolved overflow listed in memo</li>
+          <li>For each queued item: targeted web search via <span class="tech">Claude Sonnet</span> to resolve the question</li>
+          <li>Append resolution as <code>### Follow-Up</code> section in holding's markdown</li>
+          <li><strong>Module:</strong> <span class="tech">main.py</span> (Phase 4d)</li>
         </ul>
       </div>
     </div>
@@ -336,44 +346,70 @@
             <li><strong>Audience:</strong> Investment team</li>
             <li>Full analysis per holding</li>
             <li>Key person updates</li>
-            <li>Consolidated action items</li>
+            <li>Consolidated action items (resolved/skipped items suppressed)</li>
+            <li>Unresolved follow-ups section (capped overflow)</li>
+            <li>Active watch triggers</li>
           </ul>
         </div>
       </div>
     </div>
     <div class="details" style="text-align: center; margin-top: 4px; font-size: 12px; color: #6b7280;">
-      <strong>Module:</strong> <span class="tech">memo_renderer.py</span> &mdash; memo generation is downstream of event selection
+      <strong>Module:</strong> <span class="tech">memo_renderer.py</span> &mdash; both memos rendered as Markdown &rarr; PDF via <span class="tech">WeasyPrint</span>
     </div>
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 6: Memory update -->
-    <div class="step phase-memory">
+    <!-- Step 6: Action Feedback -->
+    <div class="step phase-feedback">
       <div class="step-number">STEP 6</div>
-      <h3><span class="icon">&#128190;</span> Update Memory</h3>
+      <h3><span class="icon">&#128221;</span> Generate Action Items Checklist</h3>
       <div class="details">
         <ul>
-          <li>Update <span class="tech">event_memory.json</span> with new/updated event fingerprints, timestamps, and status</li>
-          <li>Update <span class="tech">memo_memory.json</span> (legacy) &mdash; summarize reported items into one-liners via Claude</li>
-          <li>Both memory systems maintained until structured event memory proves reliable</li>
+          <li>Collect all action items from markdown extraction + structured event <code>recommended_action</code></li>
+          <li>Merge into <span class="tech">action_feedback.json</span> &mdash; new items added, existing items preserve user edits</li>
+          <li>Routine items auto-skipped via keyword filter (audited financials, NAVs, 13Fs, etc.)</li>
+          <li>Generate <span class="tech">action_items.xlsx</span> with status dropdown, owner, notes columns</li>
+          <li>Snapshot copy saved to <span class="tech">runs/{timestamp}/</span>; live copy at repo root for user editing</li>
+        </ul>
+        <div class="feedback-badge">
+          &#128257; Round-trip: user edits xlsx &rarr; next run reads edits back &rarr; suppresses resolved items &amp; injects analyst notes into prompts
+        </div>
+        <ul style="margin-top: 8px;">
+          <li><strong>Module:</strong> <span class="tech">action_feedback.py</span></li>
         </ul>
       </div>
     </div>
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 7: Deliver -->
-    <div class="step phase-deliver">
+    <!-- Step 7: Memory update -->
+    <div class="step phase-memory">
       <div class="step-number">STEP 7</div>
+      <h3><span class="icon">&#128190;</span> Update &amp; Persist Memory</h3>
+      <div class="details">
+        <ul>
+          <li>Update <span class="tech">event_memory.json</span> with new/updated event fingerprints, timestamps, and status</li>
+          <li>Update <span class="tech">memo_memory.json</span> (legacy) &mdash; summarize reported items into one-liners</li>
+          <li>Update <span class="tech">watch_triggers.json</span> &mdash; add new triggers, resolve due items</li>
+          <li>Save <span class="tech">action_feedback.json</span> with merged state</li>
+          <li>All memory files committed back to repo via GitHub Actions for cross-run persistence</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div></div>
+
+    <!-- Step 8: Deliver -->
+    <div class="step phase-deliver">
+      <div class="step-number">STEP 8</div>
       <h3><span class="icon">&#128232;</span> Deliver, Archive &amp; Log</h3>
       <div class="details">
         <ul>
-          <li>Convert both memos to HTML via built-in markdown renderer</li>
-          <li>Send two emails via <span class="tech">SendGrid API</span> to all recipients</li>
-          <li>Archive memos locally as timestamped Markdown</li>
-          <li>Write run artifacts to <span class="tech">runs/{timestamp}/</span>: raw responses, parsed events, selected events, run log</li>
+          <li>Generate PDFs from both memos via <span class="tech">WeasyPrint</span></li>
+          <li>Email PDFs to recipients via <span class="tech">SMTP (Office 365)</span></li>
+          <li>Write run artifacts to <span class="tech">runs/{timestamp}/</span>: raw responses, parsed events, selected events, PDFs, xlsx, run log</li>
           <li>Structured run summary: success/failure counts, event stats, per-holding logs</li>
-          <li>Automated via <span class="tech">GitHub Actions</span> &mdash; runs every Friday at 3:00 PM ET</li>
+          <li>Automated via <span class="tech">GitHub Actions</span> &mdash; every Thursday at 6:00 AM ET</li>
           <li><strong>Module:</strong> <span class="tech">delivery.py</span></li>
         </ul>
       </div>
@@ -384,11 +420,13 @@
   <!-- Tech stack bar -->
   <div style="margin-top: 48px; text-align: center;">
     <div style="display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Python (10 modules)</span>
-      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Claude API (Sonnet)</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Python (11 modules)</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Claude Batch API (Sonnet)</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Web Search Tool</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Structured Events</span>
-      <span class="tech" style="padding: 6px 14px; font-size: 13px;">SendGrid</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">WeasyPrint (PDF)</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">openpyxl (Excel)</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">SMTP / Office 365</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">GitHub Actions</span>
     </div>
   </div>

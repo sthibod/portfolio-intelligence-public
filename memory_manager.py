@@ -304,3 +304,43 @@ def resolve_triggers(triggers: dict, holding_id: str, trigger_descriptions: list
         if t.get("description", "").lower() in desc_set:
             t["status"] = "resolved"
             t["resolved_at"] = datetime.now().strftime("%Y-%m-%d")
+
+
+# ---------------------------------------------------------------------------
+# Agent context helpers
+# ---------------------------------------------------------------------------
+def get_event_context_for_agent(event_memory: dict, holding_id: str) -> str:
+    """
+    Format prior events from event memory for injection into the agent's prompt.
+
+    Returns a formatted string listing previously reported events with their
+    fingerprints, types, dates, and statuses. This enables the agent to self-dedup
+    during research rather than relying solely on post-hoc classification.
+    """
+    holding_data = event_memory.get("holdings", {}).get(holding_id, {})
+    events = holding_data.get("events", [])
+
+    if not events:
+        return ""
+
+    lines = [
+        "PREVIOUSLY REPORTED EVENTS (from structured event memory):",
+        "Do not repeat these unless there is a material UPDATE, status change, or escalation.",
+        "",
+    ]
+    for e in events:
+        date_str = e.get("first_seen_at", "?")
+        last_seen = e.get("last_seen_at", "?")
+        appearances = e.get("memo_appearances", 0)
+        lines.append(
+            f"- [{e.get('event_type', '?')}] {e.get('title', 'Unknown')} "
+            f"(first: {date_str}, last: {last_seen}, appearances: {appearances}, "
+            f"status: {e.get('status', 'new')})"
+        )
+
+    lines.append("")
+    lines.append(
+        "Focus on NEW developments not listed above. Only report a listed event "
+        "again if there is a genuinely new development, status change, or escalation."
+    )
+    return "\n".join(lines)

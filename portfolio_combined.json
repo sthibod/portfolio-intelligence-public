@@ -840,9 +840,9 @@
         "one_line": "China internet ETF (~$9B AUM, 0.70% expense ratio) tracking the CSI Overseas China Internet Index across ~30 holdings; top positions in Tencent, Alibaba, PDD, and Meituan."
       },
       "investment_context": {
-        "thesis_summary": "China tech re-rating driven by DeepSeek AI catalyst and 15th Five-Year Plan (2026-2030) tech self-reliance push. Tariff headwinds easing (reduced from 34% to 10%) with Trump state visit to China scheduled April 2026. HFCAA enforcement risk revived but PCAOB access agreement still in place.",
-        "why_we_own_it": "Concentrated macro/thematic exposure to China tech re-rating with diversification across major internet platforms.",
-        "key_debate": "Will tariff relief and AI-driven re-rating sustain momentum, or will HFCAA enforcement revival and geopolitical escalation risk reverse gains?",
+        "thesis_summary": "Strategic allocation to the world's second-largest economy (~18% of global GDP) to reduce US home bias. Current catalysts: DeepSeek AI breakthrough driving China tech re-rating, 15th Five-Year Plan (2026-2030) tech self-reliance push, and tariff headwinds easing (34% to 10%) with Trump state visit to China scheduled April 2026. HFCAA enforcement risk revived but PCAOB access agreement still in place.",
+        "why_we_own_it": "Core international diversification into the world's second-largest economy. As US-based investors we need meaningful exposure to China's growth trajectory; KWEB provides that through concentrated access to major Chinese internet platforms (Alibaba, Tencent, PDD, Meituan) without single-stock risk.",
+        "key_debate": "Is the structural case for China exposure — second-largest economy, long-term growth trajectory, reducing home bias — strong enough to hold through near-term risks (HFCAA enforcement, geopolitical escalation, regulatory crackdown)?",
         "risk_tags": [
           "geopolitical_tension",
           "regulatory_crackdown",
@@ -855,6 +855,9 @@
           "china_policy"
         ],
         "thesis_keywords": [
+          "China_GDP_exposure",
+          "home_bias_reduction",
+          "international_diversification",
           "DeepSeek",
           "China_AI",
           "PCAOB_audit_compliance",
