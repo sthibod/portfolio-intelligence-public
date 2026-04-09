@@ -167,6 +167,9 @@
   .phase-research .step-number { background: #059669; }
   .phase-research h3 .icon { background: #ecfdf5; color: #059669; }
 
+  .phase-agent .step-number { background: #0d9488; }
+  .phase-agent h3 .icon { background: #f0fdfa; color: #0d9488; }
+
   .phase-output .step-number { background: #d97706; }
   .phase-output h3 .icon { background: #fffbeb; color: #d97706; }
 
@@ -191,6 +194,21 @@
     margin: 4px 0;
   }
 
+  /* Agent loop badge */
+  .agent-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0fdfa;
+    border: 1px dashed #5eead4;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #0f766e;
+    font-weight: 600;
+    margin: 4px 0;
+  }
+
   /* Feedback loop badge */
   .feedback-badge {
     display: flex;
@@ -204,6 +222,27 @@
     color: #0e7490;
     font-weight: 600;
     margin: 4px 0;
+  }
+
+  /* Budget table */
+  .budget-table {
+    margin: 8px 0;
+    border-collapse: collapse;
+    font-size: 12px;
+    width: 100%;
+  }
+  .budget-table th {
+    background: #f1f5f9;
+    padding: 4px 10px;
+    text-align: left;
+    font-weight: 600;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .budget-table td {
+    padding: 4px 10px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #4b5563;
   }
 
   /* Footer */
@@ -220,7 +259,7 @@
 
   <div class="header">
     <h1>Weekly Portfolio Intelligence Memo</h1>
-    <p>Automated workflow &mdash; from portfolio data to delivered intelligence, with analyst feedback loop</p>
+    <p>Hybrid triage + agent architecture &mdash; from portfolio data to delivered intelligence, with multi-turn deep research and analyst feedback loops</p>
   </div>
 
   <div class="flow">
@@ -262,25 +301,71 @@
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 3: Research -->
+    <!-- Step 3: Triage Research -->
     <div class="step phase-research">
       <div class="step-number">STEP 3</div>
-      <h3><span class="icon">&#128270;</span> Holdings-Driven Research (Batch API)</h3>
+      <h3><span class="icon">&#128270;</span> Triage Pass &mdash; Single-Shot Research</h3>
       <div class="details">
         <ul>
-          <li><strong>Strategy routing:</strong> each holding's <code>search_strategy</code> selects a prompt profile (public_equity, fund, private_company, special_situation)</li>
+          <li><strong>Strategy routing:</strong> each holding's <code>search_strategy</code> selects a prompt profile (public_equity, fund, private_company, special_situation, etf)</li>
           <li>Prompt assembled from HoldingConfig: search terms, exclude terms, key people, event priorities, source domains</li>
           <li>Prior analyst notes from action feedback injected into prompt context</li>
           <li>Active watch triggers injected for holdings with due monitoring items</li>
-          <li>Submit all holdings as a <span class="tech">Claude Batch API</span> request for parallel processing</li>
+          <li><strong>Batch mode:</strong> submit all holdings as a <span class="tech">Claude Batch API</span> request (50% cheaper, avoids rate limits)</li>
+          <li><strong>Sequential mode:</strong> process one at a time with <span class="tech">web_search</span> (max 5 searches per holding)</li>
           <li>Parse responses: extract <code>```json</code> block into <span class="tech">StructuredEvent</span> objects; preserve markdown</li>
           <li>Failed holdings queued for sequential retry with exponential backoff</li>
         </ul>
         <div class="loop-badge">
-          &#128260; Batch processes all holdings in parallel; retries failed holdings sequentially
+          &#128260; Triage identifies which holdings have material developments &mdash; these advance to agent deep-dive
         </div>
         <ul style="margin-top: 8px;">
           <li><strong>Modules:</strong> <span class="tech">query_builder.py</span> <span class="tech">batch_client.py</span> <span class="tech">research_client.py</span> <span class="tech">event_parser.py</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div></div>
+
+    <!-- Step 3.5: Agent Deep-Dive -->
+    <div class="step phase-agent">
+      <div class="step-number">STEP 3.5</div>
+      <h3><span class="icon">&#129302;</span> Agent Deep-Dive &mdash; Multi-Turn Research</h3>
+      <div class="details">
+        <ul>
+          <li><strong>Triggered for:</strong> every holding with material findings from the triage pass</li>
+          <li>Each holding gets its own agent invocation &mdash; independent, failure-isolated</li>
+          <li>Agent system prompt = standard analyst prompt + multi-turn research methodology instructions</li>
+          <li><strong>Event memory context:</strong> prior events (fingerprints, titles, dates) injected so agent self-deduplicates during research</li>
+          <li><strong>Tools available to agent:</strong></li>
+        </ul>
+        <ul style="margin-left: 24px; margin-top: 2px;">
+          <li><span class="tech">web_search</span> &mdash; uncapped (budget-controlled, not hard-limited to 5)</li>
+          <li><span class="tech">sec_edgar_search</span> &mdash; SEC EDGAR full-text search API for 10-K, 10-Q, 8-K, proxy, 13F, Form 4, Form D</li>
+          <li><span class="tech">evaluate_research_completeness</span> &mdash; self-assessment checklist against strategy profile categories</li>
+        </ul>
+        <ul style="margin-top: 6px;">
+          <li><strong>Research methodology:</strong> broad search first, depth on findings, cross-reference across sources, resolve follow-ups inline</li>
+          <li><strong>Termination:</strong> agent produces final output, or hard limits hit (turns, tokens, wall clock)</li>
+          <li><strong>Budget tiers</strong> (mapped from holding <code>priority_tier</code>):</li>
+        </ul>
+        <table class="budget-table" style="margin-left: 0;">
+          <tr><th>Priority</th><th>Max Turns</th><th>Max Input Tokens</th><th>Timeout</th><th>Est. Cost</th></tr>
+          <tr><td>High</td><td>15</td><td>200K</td><td>240s</td><td>~$1.20</td></tr>
+          <tr><td>Medium</td><td>10</td><td>120K</td><td>180s</td><td>~$0.60</td></tr>
+          <tr><td>Low</td><td>6</td><td>60K</td><td>120s</td><td>~$0.30</td></tr>
+        </table>
+        <ul style="margin-top: 6px;">
+          <li><strong>Run-level cost cap:</strong> <code>MAX_RUN_COST_USD</code> env var (default $80) &mdash; stops agent phase when budget exhausted</li>
+          <li>Agent results replace triage results (deeper research takes precedence)</li>
+          <li><strong>Compare mode</strong> (<code>--compare-mode</code>): saves both triage and agent output side-by-side in <span class="tech">agent_comparison/</span></li>
+          <li><strong>Rollback:</strong> <code>--no-agent</code> flag skips this phase entirely, runs classic pipeline</li>
+        </ul>
+        <div class="agent-badge">
+          &#128257; Agent loop: search &rarr; evaluate &rarr; search deeper &rarr; cross-reference &rarr; completeness check &rarr; produce structured output
+        </div>
+        <ul style="margin-top: 8px;">
+          <li><strong>Module:</strong> <span class="tech">research_agent.py</span></li>
         </ul>
       </div>
     </div>
@@ -293,12 +378,12 @@
       <h3><span class="icon">&#9878;</span> Event Selection &amp; Dedup</h3>
       <div class="details">
         <ul>
-          <li>Classify each structured event against event memory (fingerprint match)</li>
+          <li>Classify each structured event against event memory (fingerprint match: MD5 of holding + type + title + date bucket)</li>
+          <li>Classification: <strong>new</strong> (include), <strong>duplicate</strong> (suppress), <strong>update</strong> (include), <strong>escalation</strong> (always include)</li>
           <li>Apply deterministic inclusion rules: materiality &ge; 0.4, confidence &ge; 0.3</li>
-          <li>Suppress duplicates; allow updates and escalations</li>
           <li>Always include priority event types (litigation, regulatory, exec changes)</li>
-          <li>Elevate events tied to high-priority key people (lower materiality bar)</li>
-          <li>Log every inclusion/exclusion decision with reason</li>
+          <li>Elevate events tied to high-priority key people (lower materiality bar to 0.25)</li>
+          <li>Log every inclusion/exclusion decision with reason for audit trail</li>
           <li><strong>Module:</strong> <span class="tech">event_selector.py</span></li>
         </ul>
       </div>
@@ -309,7 +394,7 @@
     <!-- Step 4d: Follow-up Resolution -->
     <div class="step phase-research">
       <div class="step-number">STEP 4d</div>
-      <h3><span class="icon">&#128269;</span> Follow-Up Resolution (Second Pass)</h3>
+      <h3><span class="icon">&#128269;</span> Follow-Up Resolution (Legacy Second Pass)</h3>
       <div class="details">
         <ul>
           <li>Scan selected events for machine-resolvable action items (exclude human-only: "contact GP", "schedule call", etc.)</li>
@@ -317,6 +402,7 @@
           <li>Cap at <code>--max-followups</code> (default 15); unresolved overflow listed in memo</li>
           <li>For each queued item: targeted web search via <span class="tech">Claude Sonnet</span> to resolve the question</li>
           <li>Append resolution as <code>### Follow-Up</code> section in holding's markdown</li>
+          <li><em>Note: most follow-ups are now resolved inline by the agent in Step 3.5; this phase catches any remaining items</em></li>
           <li><strong>Module:</strong> <span class="tech">main.py</span> (Phase 4d)</li>
         </ul>
       </div>
@@ -347,7 +433,7 @@
             <li>Full analysis per holding</li>
             <li>Key person updates</li>
             <li>Consolidated action items (resolved/skipped items suppressed)</li>
-            <li>Unresolved follow-ups section (capped overflow)</li>
+            <li>Unresolved follow-ups section</li>
             <li>Active watch triggers</li>
           </ul>
         </div>
@@ -394,6 +480,9 @@
           <li>Save <span class="tech">action_feedback.json</span> with merged state</li>
           <li>All memory files committed back to repo via GitHub Actions for cross-run persistence</li>
         </ul>
+        <div class="feedback-badge">
+          &#128260; Memory flows forward: event fingerprints suppress duplicates next run; watch triggers surface at check_date; analyst notes shape future prompts
+        </div>
       </div>
     </div>
 
@@ -407,9 +496,11 @@
         <ul>
           <li>Generate PDFs from both memos via <span class="tech">WeasyPrint</span></li>
           <li>Email PDFs to recipients via <span class="tech">SMTP (Office 365)</span></li>
-          <li>Write run artifacts to <span class="tech">runs/{timestamp}/</span>: raw responses, parsed events, selected events, PDFs, xlsx, run log</li>
-          <li>Structured run summary: success/failure counts, event stats, per-holding logs</li>
-          <li>Automated via <span class="tech">GitHub Actions</span> &mdash; every Thursday at 6:00 AM ET</li>
+          <li>Write run artifacts to <span class="tech">runs/{timestamp}/</span>: raw responses (triage + agent), parsed events, selected events, PDFs, xlsx, run log</li>
+          <li>Agent comparison files saved to <span class="tech">agent_comparison/</span> when <code>--compare-mode</code> is active</li>
+          <li>Structured run summary: success/failure counts, event stats, agent metrics (turns, searches, termination reason), per-holding logs</li>
+          <li>Supports <code>--resume {run_dir}</code> to continue interrupted runs</li>
+          <li>Automated via <span class="tech">GitHub Actions</span> &mdash; every Friday at 6:00 AM ET</li>
           <li><strong>Module:</strong> <span class="tech">delivery.py</span></li>
         </ul>
       </div>
@@ -420,9 +511,12 @@
   <!-- Tech stack bar -->
   <div style="margin-top: 48px; text-align: center;">
     <div style="display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Python (11 modules)</span>
-      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Claude Batch API (Sonnet)</span>
-      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Web Search Tool</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Python (12 modules)</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Claude Sonnet 4.6</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Batch API (triage)</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Agent Loop (deep-dive)</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Web Search</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">SEC EDGAR API</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Structured Events</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">WeasyPrint (PDF)</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">openpyxl (Excel)</span>
