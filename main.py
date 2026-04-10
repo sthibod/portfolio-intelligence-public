@@ -314,10 +314,11 @@ def main():
 
     if not args.no_email and not args.dry_run:
         if not smtp_password or not recipients_str or not from_email:
-            log.error(
-                "Email config incomplete. Use --no-email or --dry-run to skip."
+            log.warning(
+                "Email config incomplete (missing SMTP_PASSWORD, MEMO_RECIPIENTS, "
+                "or MEMO_FROM_EMAIL). Email delivery will be skipped this run."
             )
-            sys.exit(1)
+            args.no_email = True
 
     recipients = [r.strip() for r in recipients_str.split(",") if r.strip()]
 
