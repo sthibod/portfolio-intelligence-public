@@ -68,7 +68,11 @@
       "Bash(python -c \"import ast; ast.parse\\(open\\('main.py'\\).read\\(\\)\\); print\\('main.py: OK'\\)\")",
       "Bash(python main.py --test --no-email --dry-run --no-agent)",
       "Bash(python main.py --no-email --compare-mode)",
-      "Bash(python main.py --no-email --compare-mode --resume runs/2026-04-09_1137)"
+      "Bash(python main.py --no-email --compare-mode --resume runs/2026-04-09_1137)",
+      "Bash(ls \"/c/Users/sean.thibodeaux/OneDrive - Gainesway Farm/weekly_memo/\"*.md \"/c/Users/sean.thibodeaux/OneDrive - Gainesway Farm/weekly_memo/\"*.pdf)",
+      "Bash(python -c \"import event_parser, query_builder, main; print\\('OK'\\)\")",
+      "Bash(python -c \"import main; print\\('OK'\\)\")",
+      "Bash(python -c \"import research_agent, query_builder, main; print\\('OK'\\)\")"
     ]
   }
 }
