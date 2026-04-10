@@ -95,6 +95,10 @@ class HoldingConfig:
     emit_team_memo: bool = True
     include_in_weekly_run: bool = True
 
+    # Fund family (for sibling-fund dedup)
+    fund_family: str = ""
+    fund_family_primary: bool = False
+
     # Notes
     notes: dict = field(default_factory=dict)
 
@@ -173,6 +177,8 @@ def holding_to_config(holding: dict) -> HoldingConfig:
         emit_executive_summary=wc.get("emit_executive_summary", True),
         emit_team_memo=wc.get("emit_team_memo", True),
         include_in_weekly_run=wc.get("include_in_weekly_run", True),
+        fund_family=holding.get("fund_family", ""),
+        fund_family_primary=holding.get("fund_family_primary", False),
         notes=holding.get("notes", {}),
         raw=holding,
     )

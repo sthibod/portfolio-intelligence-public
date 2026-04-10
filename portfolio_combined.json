@@ -60,7 +60,10 @@
       "last_updated": "2026-04-06",
       "identifiers": {
         "ticker": "EQX",
-        "exchanges": ["NYSE American", "TSX"]
+        "exchanges": [
+          "NYSE American",
+          "TSX"
+        ]
       },
       "aliases": [
         "EQX",
@@ -221,7 +224,10 @@
       "priority_tier": "high",
       "last_updated": "2026-04-06",
       "identifiers": {
-        "tickers": {"NYSE": "IAG", "TSX": "IMG"}
+        "tickers": {
+          "NYSE": "IAG",
+          "TSX": "IMG"
+        }
       },
       "aliases": [
         "IAG",
@@ -231,11 +237,11 @@
         "IAMGOLD Corp."
       ],
       "description": {
-        "one_line": "North America and West Africa gold producer with ~750k oz guidance for 2026; Côté Gold now at full production with Gosselin expansion study underway."
+        "one_line": "North America and West Africa gold producer with ~750k oz guidance for 2026; CÃ´tÃ© Gold now at full production with Gosselin expansion study underway."
       },
       "investment_context": {
-        "thesis_summary": "Côté Gold has reached nameplate capacity, transforming IAMGOLD into a ~750k oz producer. Story now shifts to Gosselin expansion study (Q4 2026 technical report), rapid deleveraging from ~$650M, and sustaining strong shareholder returns including a $0.50/yr dividend.",
-        "why_we_own_it": "Côté at full production in strong gold price environment, significant free cash flow generation funding rapid debt paydown, meaningful dividend ($0.125/quarter), and organic expansion optionality via Gosselin pit integration.",
+        "thesis_summary": "CÃ´tÃ© Gold has reached nameplate capacity, transforming IAMGOLD into a ~750k oz producer. Story now shifts to Gosselin expansion study (Q4 2026 technical report), rapid deleveraging from ~$650M, and sustaining strong shareholder returns including a $0.50/yr dividend.",
+        "why_we_own_it": "CÃ´tÃ© at full production in strong gold price environment, significant free cash flow generation funding rapid debt paydown, meaningful dividend ($0.125/quarter), and organic expansion optionality via Gosselin pit integration.",
         "key_debate": "Can IAMGOLD deliver the Gosselin expansion on budget while maintaining balance sheet discipline, and how durable is Essakane production given Burkina Faso geopolitical risk?",
         "risk_tags": [
           "gosselin_expansion_execution",
@@ -246,7 +252,7 @@
           "permitting_regulatory"
         ],
         "thesis_keywords": [
-          "Côté Gold",
+          "CÃ´tÃ© Gold",
           "gosselin_expansion",
           "nameplate_capacity",
           "full_production",
@@ -283,7 +289,7 @@
           "name": "Renaud Adams",
           "title": "President & CEO",
           "priority": "high",
-          "relevance": "Appointed April 2023, formerly CEO of New Gold and Richmont Mines. Successfully led Côté Gold to full production. Now focused on Gosselin expansion, deleveraging, and capital returns. Any departure would be a significant negative signal.",
+          "relevance": "Appointed April 2023, formerly CEO of New Gold and Richmont Mines. Successfully led CÃ´tÃ© Gold to full production. Now focused on Gosselin expansion, deleveraging, and capital returns. Any departure would be a significant negative signal.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -318,7 +324,7 @@
           "name": "Bruno Lemelin",
           "title": "COO",
           "priority": "medium",
-          "relevance": "Oversees operational execution across Côté, Westwood, and Essakane. Critical for sustaining Côté at nameplate capacity and managing Essakane in a challenging geopolitical environment.",
+          "relevance": "Oversees operational execution across CÃ´tÃ©, Westwood, and Essakane. Critical for sustaining CÃ´tÃ© at nameplate capacity and managing Essakane in a challenging geopolitical environment.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -329,7 +335,7 @@
         "search_terms_include": [
           "IAMGOLD",
           "IAG",
-          "Côté Gold",
+          "CÃ´tÃ© Gold",
           "Gosselin zone",
           "Essakane mine",
           "Westwood mine"
@@ -343,7 +349,7 @@
         "disambiguation_terms": [
           "IAMGOLD Corp",
           "TSX listed",
-          "Côté Gold mine",
+          "CÃ´tÃ© Gold mine",
           "Canadian gold mining"
         ],
         "preferred_source_types": [
@@ -432,7 +438,7 @@
           "name": "Jan van Eck",
           "title": "CEO, VanEck",
           "priority": "low",
-          "relevance": "Firm leadership — relevant only if structural changes to the fund or fee adjustments are announced.",
+          "relevance": "Firm leadership â€” relevant only if structural changes to the fund or fee adjustments are announced.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -842,7 +848,7 @@
       "investment_context": {
         "thesis_summary": "Strategic allocation to the world's second-largest economy (~18% of global GDP) to reduce US home bias. Current catalysts: DeepSeek AI breakthrough driving China tech re-rating, 15th Five-Year Plan (2026-2030) tech self-reliance push, and tariff headwinds easing (34% to 10%) with Trump state visit to China scheduled April 2026. HFCAA enforcement risk revived but PCAOB access agreement still in place.",
         "why_we_own_it": "Core international diversification into the world's second-largest economy. As US-based investors we need meaningful exposure to China's growth trajectory; KWEB provides that through concentrated access to major Chinese internet platforms (Alibaba, Tencent, PDD, Meituan) without single-stock risk.",
-        "key_debate": "Is the structural case for China exposure — second-largest economy, long-term growth trajectory, reducing home bias — strong enough to hold through near-term risks (HFCAA enforcement, geopolitical escalation, regulatory crackdown)?",
+        "key_debate": "Is the structural case for China exposure â€” second-largest economy, long-term growth trajectory, reducing home bias â€” strong enough to hold through near-term risks (HFCAA enforcement, geopolitical escalation, regulatory crackdown)?",
         "risk_tags": [
           "geopolitical_tension",
           "regulatory_crackdown",
@@ -895,7 +901,7 @@
           "name": "Jonathan Krane",
           "title": "CEO, KraneShares",
           "priority": "low",
-          "relevance": "Firm leadership — relevant primarily if structural changes to fund, regulatory concerns, or major AUM shifts occur.",
+          "relevance": "Firm leadership â€” relevant primarily if structural changes to fund, regulatory concerns, or major AUM shifts occur.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -1114,7 +1120,10 @@
       "priority_tier": "high",
       "last_updated": "2026-04-06",
       "identifiers": {
-        "tickers": {"NYSE": "TM", "TSE": "7203"}
+        "tickers": {
+          "NYSE": "TM",
+          "TSE": "7203"
+        }
       },
       "aliases": [
         "TM",
@@ -1127,9 +1136,9 @@
         "one_line": "World's largest automaker by sales; 51%+ US hybrid market share, $912M US plant investment, incoming CEO Kenta Kon (April 2026) pivoting toward financial discipline."
       },
       "investment_context": {
-        "thesis_summary": "Kenta Kon assumes CEO April 1, 2026, signaling pivot to financial discipline. Toyota raised FY2026 operating profit forecast to ¥3.8T and investing $912M in US hybrid production. Hybrid-first strategy validated with 51%+ US market share, while EV target scaled back from 1.5M to 1M units. Tariff headwind estimated at ¥1.45T, mitigated by North American production shift.",
+        "thesis_summary": "Kenta Kon assumes CEO April 1, 2026, signaling pivot to financial discipline. Toyota raised FY2026 operating profit forecast to Â¥3.8T and investing $912M in US hybrid production. Hybrid-first strategy validated with 51%+ US market share, while EV target scaled back from 1.5M to 1M units. Tariff headwind estimated at Â¥1.45T, mitigated by North American production shift.",
         "why_we_own_it": "Dominant hybrid franchise, rising profits under financial discipline pivot, 5.09% shareholder yield (2.73% dividend + 2.36% buyback), and tariff mitigation via $10B US investment plan through 2030.",
-        "key_debate": "Can Kon deliver on profitability targets while absorbing ¥1.45T in tariff costs and keeping pace with Chinese EV competitors and the software-defined vehicle transition?",
+        "key_debate": "Can Kon deliver on profitability targets while absorbing Â¥1.45T in tariff costs and keeping pace with Chinese EV competitors and the software-defined vehicle transition?",
         "risk_tags": [
           "tariff_exposure",
           "china_competition",
@@ -1202,7 +1211,7 @@
           "name": "Akio Toyoda",
           "title": "Chairman",
           "priority": "high",
-          "relevance": "Grandson of founder, former CEO, controls strategic vision from the chairman role. Kon is a close Toyoda ally — this transition is widely seen as Toyoda maintaining influence. Any signals about Daisuke Toyoda (Akio's son, senior in software unit) matter for long-term succession.",
+          "relevance": "Grandson of founder, former CEO, controls strategic vision from the chairman role. Kon is a close Toyoda ally â€” this transition is widely seen as Toyoda maintaining influence. Any signals about Daisuke Toyoda (Akio's son, senior in software unit) matter for long-term succession.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -1461,7 +1470,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "PROGRAM-LEVEL MONITORING: The following government/agency programs should be monitored independently of Voyager mentions, as competitor awards, funding decisions, and program restructuring all impact the thesis: (1) NASA CLD Phase 2 — commercial LEO destination contract (~$1.5B total, award expected 2026), (2) Golden Dome — missile defense system-of-systems (~$1.6B pipeline for Voyager), (3) SDA Transport Layer — satellite constellation propulsion contracts, (4) DARPA Blackjack — LEO satellite demonstration program. News about these programs that does not mention Voyager is still high-signal.",
+        "analyst_notes": "PROGRAM-LEVEL MONITORING: The following government/agency programs should be monitored independently of Voyager mentions, as competitor awards, funding decisions, and program restructuring all impact the thesis: (1) NASA CLD Phase 2 â€” commercial LEO destination contract (~$1.5B total, award expected 2026), (2) Golden Dome â€” missile defense system-of-systems (~$1.6B pipeline for Voyager), (3) SDA Transport Layer â€” satellite constellation propulsion contracts, (4) DARPA Blackjack â€” LEO satellite demonstration program. News about these programs that does not mention Voyager is still high-signal.",
         "known_false_positive_patterns": [
           "Voyager space probe (NASA deep space mission)",
           "Voyager Digital (bankrupt cryptocurrency firm)"
@@ -1485,7 +1494,7 @@
         "Contrarian Emerging Markets LP"
       ],
       "description": {
-        "one_line": "Evergreen EM distressed credit fund ($1.887B AUM) managed by Contrarian Capital (~$5B firm AUM); specialist team with offices in Greenwich, London, Paris, São Paulo, and Hong Kong."
+        "one_line": "Evergreen EM distressed credit fund ($1.887B AUM) managed by Contrarian Capital (~$5B firm AUM); specialist team with offices in Greenwich, London, Paris, SÃ£o Paulo, and Hong Kong."
       },
       "investment_context": {
         "thesis_summary": "Capture manager alpha in illiquid EM credit through Contrarian's specialist team and opportunistic restructuring expertise. Value lies in illiquid dislocations not available via passive EM credit exposure.",
@@ -1537,7 +1546,7 @@
           "name": "Xiao Song",
           "title": "Managing Director & Portfolio Manager, EM Strategy",
           "priority": "high",
-          "relevance": "Has managed the Emerging Markets strategy since its inception in 2006. Joined Contrarian in 2003 from Merrill Lynch M&A. Responsible for all EM sourcing, investing, and research. Has served on numerous creditor committees. BS Finance UIUC, fluent Mandarin. His continuity is a core part of the GP's pitch — any departure would be a significant event warranting reassessment.",
+          "relevance": "Has managed the Emerging Markets strategy since its inception in 2006. Joined Contrarian in 2003 from Merrill Lynch M&A. Responsible for all EM sourcing, investing, and research. Has served on numerous creditor committees. BS Finance UIUC, fluent Mandarin. His continuity is a core part of the GP's pitch â€” any departure would be a significant event warranting reassessment.",
           "monitor_for": [
             "departure",
             "appointment"
@@ -1648,7 +1657,7 @@
         "one_line": "St. Louis-based long/short equity fund ($957M AUM) specializing in micro to mid-cap U.S. bank equities; positioned for accelerating bank M&A consolidation cycle."
       },
       "investment_context": {
-        "thesis_summary": "Exploits inefficiencies in regional and community bank valuations through concentrated specialist expertise. Bank M&A entering a favorable cycle — deal volume expected to double vs. 2025, with permissive regulatory window through 2026-27 and rate cuts supporting valuations. Targets mid-teens returns via variable net exposure and modest leverage.",
+        "thesis_summary": "Exploits inefficiencies in regional and community bank valuations through concentrated specialist expertise. Bank M&A entering a favorable cycle â€” deal volume expected to double vs. 2025, with permissive regulatory window through 2026-27 and rate cuts supporting valuations. Targets mid-teens returns via variable net exposure and modest leverage.",
         "why_we_own_it": "Differentiated access to skilled bank sector specialist with 16-year track record (strategy launched 2010), $957M AUM, and modest leverage. Positioned to benefit from accelerating community bank consolidation.",
         "key_debate": "Can Fourthstone capture upside from the bank M&A wave while managing downside from credit quality deterioration and interest rate volatility in a slowing economy?",
         "risk_tags": [
@@ -1987,11 +1996,11 @@
         "Marcho Partners Feeder Fund (Delaware) LP"
       ],
       "description": {
-        "one_line": "London-based hedge fund (~$1.5B portfolio) investing in ex-US/ex-China technology stocks across Europe, India, Latin America, and Southeast Asia. Strategic backing from Sienna Capital/GBL (€175M committed)."
+        "one_line": "London-based hedge fund (~$1.5B portfolio) investing in ex-US/ex-China technology stocks across Europe, India, Latin America, and Southeast Asia. Strategic backing from Sienna Capital/GBL (â‚¬175M committed)."
       },
       "investment_context": {
         "thesis_summary": "High-conviction bet on global tech innovation outside dominant US-China markets. Concentrated portfolio targeting EM fintech, semiconductors, and regional tech leaders across Europe, Canada, India, and Southeast Asia.",
-        "why_we_own_it": "Access to experienced ex-US/ex-China tech specialist (Anderson: Princeton, Stanford GSB, Social Capital, Stonebrook) with strategic backing from Sienna Capital/GBL (€175M committed). Targets highest-growth tech opportunities in underexplored geographies.",
+        "why_we_own_it": "Access to experienced ex-US/ex-China tech specialist (Anderson: Princeton, Stanford GSB, Social Capital, Stonebrook) with strategic backing from Sienna Capital/GBL (â‚¬175M committed). Targets highest-growth tech opportunities in underexplored geographies.",
         "key_debate": "Can concentrated ex-US tech thesis outperform amid geopolitical fragmentation, currency volatility, and China tech restrictions?",
         "risk_tags": [
           "concentration_risk",
@@ -2043,7 +2052,7 @@
           "name": "Carl Anderson",
           "title": "Founder & CIO",
           "priority": "high",
-          "relevance": "Sole founder and Chief Investment Officer. Princeton BA Economics, Stanford GSB MBA. Co-founded AllAdvantage.com, then Partner at Stonebrook Fund Management (2001-2008, global tech/media/telecom L/S equity), then Partner at Social Capital (Chamath Palihapitiya's firm), also at Glynn Capital Management. His investment judgment IS the product — a single-manager concentrated fund. Any departure or health issue would necessitate immediate reassessment.",
+          "relevance": "Sole founder and Chief Investment Officer. Princeton BA Economics, Stanford GSB MBA. Co-founded AllAdvantage.com, then Partner at Stonebrook Fund Management (2001-2008, global tech/media/telecom L/S equity), then Partner at Social Capital (Chamath Palihapitiya's firm), also at Glynn Capital Management. His investment judgment IS the product â€” a single-manager concentrated fund. Any departure or health issue would necessitate immediate reassessment.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2171,7 +2180,7 @@
           "name": "Kenneth Ng",
           "title": "Co-Founder & CIO",
           "priority": "high",
-          "relevance": "Co-founded NTAsset (Cayman) and has co-managed the fund since its 2006 inception. CEO of the management company. Previously at Macquarie Securities, ING Securities, Baring Securities, and Worldsec Securities. His ground-level approach — visiting hundreds of companies annually across Asia — is the fund's core edge. Also holds director role at Holmusk (health data). Any succession concerns would be material.",
+          "relevance": "Co-founded NTAsset (Cayman) and has co-managed the fund since its 2006 inception. CEO of the management company. Previously at Macquarie Securities, ING Securities, Baring Securities, and Worldsec Securities. His ground-level approach â€” visiting hundreds of companies annually across Asia â€” is the fund's core edge. Also holds director role at Holmusk (health data). Any succession concerns would be material.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2266,7 +2275,7 @@
       "investment_context": {
         "thesis_summary": "Diversified systematic quantitative strategy across ~300 global markets (bonds, equities, commodities, currencies, ILS) delivering ~19% net annualized returns since 2006 with 25% target volatility. Returned 31% in 2024 and +10% in January 2026 alone. Now in 20th year managing ~$6B.",
         "why_we_own_it": "Uncorrelated return driver with strong employee alignment, deterministic quantitative models, and daily dynamic rebalancing generating consistent alpha across major macro asset classes.",
-        "key_debate": "Can systematic model withstand regime shifts while managing inherent drawdown cycles (45% max in 2008)? AUM growth from $3M to $6B — capacity constraints vs. 300-market breadth.",
+        "key_debate": "Can systematic model withstand regime shifts while managing inherent drawdown cycles (45% max in 2008)? AUM growth from $3M to $6B â€” capacity constraints vs. 300-market breadth.",
         "risk_tags": [
           "drawdown_risk",
           "systematic_model_risk",
@@ -2439,7 +2448,7 @@
       "investment_context": {
         "thesis_summary": "Rigorous quantitative approach to public market leverage and business cycle contrarianism generates superior risk-adjusted returns while avoiding illiquid alternative fees. Part of Verdad's ~$1B platform that hit AUM milestone in 2024. Research-driven 'think tank that manages money' culture with prolific weekly output.",
         "why_we_own_it": "Access to Verdad's differentiated multi-strategy expertise and contrarian public market positioning with proven risk management. Strong intellectual framework via prolific weekly research output and academic advisory network.",
-        "key_debate": "Whether quantitative public market strategies can consistently replicate private equity returns without illiquidity drag. Deephaven AUM (~$87M) modest relative to firm-wide ~$1B — monitoring for resource allocation across expanding fund lineup.",
+        "key_debate": "Whether quantitative public market strategies can consistently replicate private equity returns without illiquidity drag. Deephaven AUM (~$87M) modest relative to firm-wide ~$1B â€” monitoring for resource allocation across expanding fund lineup.",
         "risk_tags": [
           "hedge_fund_concentration",
           "strategy_concentration",
@@ -2484,7 +2493,7 @@
           "name": "Daniel Rasmussen",
           "title": "Founder, Managing Partner & CIO",
           "priority": "high",
-          "relevance": "Founded Verdad in 2014. Harvard summa cum laude, Stanford MBA. Previously at Bain Capital PE and Bridgewater Associates. Forbes 30 Under 30. Author of 'The Humble Investor' (2025). Prolific researcher — publishes weekly research and views Verdad as 'a think tank that manages money.' His intellectual framework drives all of Verdad's strategies. Single-manager key-person risk.",
+          "relevance": "Founded Verdad in 2014. Harvard summa cum laude, Stanford MBA. Previously at Bain Capital PE and Bridgewater Associates. Forbes 30 Under 30. Author of 'The Humble Investor' (2025). Prolific researcher â€” publishes weekly research and views Verdad as 'a think tank that manages money.' His intellectual framework drives all of Verdad's strategies. Single-manager key-person risk.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2601,7 +2610,7 @@
         "one_line": "LP commitment in Backed Encore 1 (Fund III), London-based follow-on fund to Fund I. Backed invests at seed stage in European frontier tech across deep tech, biotech, fintech, and advanced manufacturing. Team of 17 with 4 partners; 90+ investments, 3 portfolio unicorns."
       },
       "investment_context": {
-        "thesis_summary": "Exposure to early-stage European frontier tech through Backed's follow-on vehicle for Fund I. Backed has raised €240M+ across 3 funds, made 90+ investments including 3 unicorns (e.g. Thought Machine at $1B+ valuation). Fund III capped at €86M (Nov 2025 close). Focus on seed-stage deep tech, biotech, fintech, and advanced manufacturing.",
+        "thesis_summary": "Exposure to early-stage European frontier tech through Backed's follow-on vehicle for Fund I. Backed has raised â‚¬240M+ across 3 funds, made 90+ investments including 3 unicorns (e.g. Thought Machine at $1B+ valuation). Fund III capped at â‚¬86M (Nov 2025 close). Focus on seed-stage deep tech, biotech, fintech, and advanced manufacturing.",
         "why_we_own_it": "Direct LP stake in proven European seed-stage VC with strong portfolio (3 unicorns, 9 exits). Follow-on vehicle captures value from Fund I's best performers.",
         "key_debate": "Portfolio company follow-on funding success and Backed's ability to generate strong returns from seed-stage deep tech investments.",
         "risk_tags": [
@@ -2627,7 +2636,7 @@
           "fund_I_follow_on",
           "Thought_Machine",
           "3_unicorns",
-          "€240M_raised"
+          "â‚¬240M_raised"
         ]
       },
       "monitoring_profile": {
@@ -2665,7 +2674,7 @@
           "name": "Andre de Haes",
           "title": "Co-Founder & Managing Partner",
           "priority": "high",
-          "relevance": "Co-founded Backed VC in 2015. Previously at Goldman Sachs (investment banking) and Andreessen Horowitz (VC). Board director on 17 portfolio companies including Thought Machine ($1B+). Has raised €240M+ across 3 funds. Focuses on fintech, biotech, blockchain, and advanced manufacturing.",
+          "relevance": "Co-founded Backed VC in 2015. Previously at Goldman Sachs (investment banking) and Andreessen Horowitz (VC). Board director on 17 portfolio companies including Thought Machine ($1B+). Has raised â‚¬240M+ across 3 funds. Focuses on fintech, biotech, blockchain, and advanced manufacturing.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2693,7 +2702,7 @@
           "Backed VC London",
           "Fund III",
           "European deep tech",
-          "€86M",
+          "â‚¬86M",
           "November 2025 close"
         ],
         "preferred_source_types": [
@@ -2728,7 +2737,9 @@
         "fund_structure": "drawdown",
         "strategy": "venture_fund"
       },
-      "last_updated": "2026-04-06"
+      "last_updated": "2026-04-06",
+      "fund_family": "backed",
+      "fund_family_primary": false
     },
     {
       "holding_id": "backed_2_lp",
@@ -2746,7 +2757,7 @@
         "Backed 2 LP"
       ],
       "description": {
-        "one_line": "LP commitment in Backed Fund II, London-based seed/Series A European tech venture fund. Part of Backed's €240M+ platform with 90+ investments and 3 portfolio unicorns."
+        "one_line": "LP commitment in Backed Fund II, London-based seed/Series A European tech venture fund. Part of Backed's â‚¬240M+ platform with 90+ investments and 3 portfolio unicorns."
       },
       "investment_context": {
         "thesis_summary": "Exposure to early-stage European tech through Backed's second fund. Seed/Series A focus across software, deep tech, biotech, and fintech. Backed has 90+ investments including 3 unicorns and 9 exits. Continuation of GP relationship from Fund I.",
@@ -2806,7 +2817,7 @@
           "name": "Andre de Haes",
           "title": "Co-Founder & Managing Partner",
           "priority": "high",
-          "relevance": "Co-founded Backed VC in 2015. Previously at Goldman Sachs (investment banking) and Andreessen Horowitz (VC). Board director on 17 portfolio companies including Thought Machine ($1B+). Has raised €240M+ across 3 funds. Focuses on fintech, biotech, blockchain, and advanced manufacturing.",
+          "relevance": "Co-founded Backed VC in 2015. Previously at Goldman Sachs (investment banking) and Andreessen Horowitz (VC). Board director on 17 portfolio companies including Thought Machine ($1B+). Has raised â‚¬240M+ across 3 funds. Focuses on fintech, biotech, blockchain, and advanced manufacturing.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -2867,7 +2878,9 @@
         "fund_structure": "drawdown",
         "strategy": "venture_fund"
       },
-      "last_updated": "2026-04-06"
+      "last_updated": "2026-04-06",
+      "fund_family": "backed",
+      "fund_family_primary": true
     },
     {
       "holding_id": "bc_wood_real_estate_fund_iii",
@@ -3032,7 +3045,7 @@
         "one_line": "LP commitment in Big League Advance Fund IV, an athlete investment fund providing upfront capital to minor league and college athletes against a percentage of future professional earnings. 700+ athletes signed, $190M+ deployed across MLB, NFL, and NIL."
       },
       "investment_context": {
-        "thesis_summary": "Early-stage alternative asset class monetizing athlete earnings (MLB/NFL/NIL). 700+ athletes signed with $190M+ deployed. ~100 MLB call-ups. Tatis Jr. arbitration ruled in BLA's favor (Sept 2025, $3.74M award); California lawsuit still pending but weakened. Expanding into college NIL deals (NFL prospects). MLB CBA expires Dec 1, 2026 — lockout widely expected with salary cap as central dispute. MLBPA executive director Tony Clark resigned during 2026 spring training, adding uncertainty. A lockout would freeze MLB free agency/trades but most minor leaguers (non-40-man) continue playing; 40-man roster prospects lose development time, potentially delaying call-ups that drive BLA returns.",
+        "thesis_summary": "Early-stage alternative asset class monetizing athlete earnings (MLB/NFL/NIL). 700+ athletes signed with $190M+ deployed. ~100 MLB call-ups. Tatis Jr. arbitration ruled in BLA's favor (Sept 2025, $3.74M award); California lawsuit still pending but weakened. Expanding into college NIL deals (NFL prospects). MLB CBA expires Dec 1, 2026 â€” lockout widely expected with salary cap as central dispute. MLBPA executive director Tony Clark resigned during 2026 spring training, adding uncertainty. A lockout would freeze MLB free agency/trades but most minor leaguers (non-40-man) continue playing; 40-man roster prospects lose development time, potentially delaying call-ups that drive BLA returns.",
         "why_we_own_it": "Exposure to high-growth athlete monetization trend with proven track record and significant capital deployment.",
         "key_debate": "Does regulatory/licensing risk materially impair returns? Tatis arbitration win (Sept 2025) validates enforceability, but California lawsuit still pending. Looming MLB lockout (Dec 2026) could delay call-ups for 40-man roster prospects and freeze MLB contract signings, directly impacting BLA's revenue timeline on its largest potential payoffs.",
         "risk_tags": [
@@ -3199,7 +3212,7 @@
       "investment_context": {
         "thesis_summary": "Relationship-driven buyout fund partnering with entrepreneurs, families, and management teams at growth inflection points. $525M Fund I (2021 vintage). Focus on defensive growth niches across tech/software, business services, financial services, and industrial services. Portfolio includes Vero Networks ($500M growth equity, Feb 2026), Royal Cup (specialty distribution, Nov 2025), Incline P&C Group, and RedTeam Software. One exit to date (Loenbro, Dec 2025). Invests $25-200M equity in control or minority positions across North America.",
         "why_we_own_it": "Access to experienced PE team with deep RedBird Capital and middle-market pedigree. Flexible capital structure (control or minority) and strong founder/family network differentiate deal sourcing. Defensive growth focus provides downside protection.",
-        "key_debate": "First-time fund risk (2021 vintage) — can team replicate RedBird-era returns independently? Portfolio still early (5 investments, 1 exit). Concentration in services/tech defensive growth niches vs. broader PE opportunity set.",
+        "key_debate": "First-time fund risk (2021 vintage) â€” can team replicate RedBird-era returns independently? Portfolio still early (5 investments, 1 exit). Concentration in services/tech defensive growth niches vs. broader PE opportunity set.",
         "risk_tags": [
           "first_time_fund",
           "gp_dependency",
@@ -3244,7 +3257,7 @@
           "name": "Robert Covington",
           "title": "Founder & Managing Partner",
           "priority": "high",
-          "relevance": "Founded Braemont Capital in 2021. Previously Co-Managing Partner at RedBird Capital, where he launched the Dallas office and led investments in Compass Datacenters (Chairman), Constellation, and N3. Key person risk — fund strategy and relationships are centered on him.",
+          "relevance": "Founded Braemont Capital in 2021. Previously Co-Managing Partner at RedBird Capital, where he launched the Dallas office and led investments in Compass Datacenters (Chairman), Constellation, and N3. Key person risk â€” fund strategy and relationships are centered on him.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -3365,9 +3378,9 @@
         "one_line": "LP commitment in HighPost Capital Fund I ($535M, 2022 vintage), growth-focused PE fund targeting consumer brands, media, health/wellness, and lifestyle sectors. Founded 2019 by Moross and Bezos families. $644M total AUM across Fund I and HIPstr I (consumer/tech VC). Azimut Group acquired 56% controlling stake in May 2025."
       },
       "investment_context": {
-        "thesis_summary": "Consumer-focused growth equity through experienced operators (Moross, Bezos). $535M Fund I investing in disruptive consumer businesses across sports, media, health, wellness, leisure, and lifestyle globally. Portfolio includes Front Row Group (Nov 2024), Caldera + Lab (Oct 2024), Equip Foods (Jun 2025), WatchHouse (Feb 2026). Azimut Group (major European asset manager) acquired 56% controlling stake in May 2025 — Moross/Bezos received Azimut shares, becoming significant Azimut shareholders. Founders are less involved going forward post-acquisition. Also runs HIPstr I, a consumer/tech VC fund making early-stage bets (e.g. After.com). Total platform AUM $644M.",
+        "thesis_summary": "Consumer-focused growth equity through experienced operators (Moross, Bezos). $535M Fund I investing in disruptive consumer businesses across sports, media, health, wellness, leisure, and lifestyle globally. Portfolio includes Front Row Group (Nov 2024), Caldera + Lab (Oct 2024), Equip Foods (Jun 2025), WatchHouse (Feb 2026). Azimut Group (major European asset manager) acquired 56% controlling stake in May 2025 â€” Moross/Bezos received Azimut shares, becoming significant Azimut shareholders. Founders are less involved going forward post-acquisition. Also runs HIPstr I, a consumer/tech VC fund making early-stage bets (e.g. After.com). Total platform AUM $644M.",
         "why_we_own_it": "Diversified access to consumer sector growth equity with experienced founding team (30yr PE track record via Moross, Bezos family brand/network). Azimut acquisition provides institutional backing and global distribution. Notable portfolio across consumer verticals.",
-        "key_debate": "Azimut's 56% controlling stake (May 2025) fundamentally changes GP dynamics — Moross and Bezos are less involved going forward. Does institutional ownership and reduced founder engagement risk strategy drift or diminished deal sourcing quality? Consumer sector sensitivity to economic cycles remains an overlay.",
+        "key_debate": "Azimut's 56% controlling stake (May 2025) fundamentally changes GP dynamics â€” Moross and Bezos are less involved going forward. Does institutional ownership and reduced founder engagement risk strategy drift or diminished deal sourcing quality? Consumer sector sensitivity to economic cycles remains an overlay.",
         "risk_tags": [
           "debut_fund",
           "consumer_sector_sensitivity",
@@ -3515,9 +3528,9 @@
         "one_line": "Direct LP commitment in Incline Energy Partners III LP ($600M, 2025 vintage). Denver-based asset manager acquiring and developing working, mineral, and overriding royalty interests across DJ, Williston, Permian, and Haynesville basins. Owns assets in 100+ counties across 16 states."
       },
       "investment_context": {
-        "thesis_summary": "Direct LP commitment in Incline's third and largest institutional fund ($600M, 2025). Acquiring working, mineral, and overriding royalty interests across DJ, Williston, Permian, and Haynesville basins. Significant scale-up from Fund II ($350M). Incline now owns assets in 100+ counties across 16 states. Management team (Francis, Louis) has 80+ years combined shale experience. No Silverhawk feeder layer — direct GP relationship.",
+        "thesis_summary": "Direct LP commitment in Incline's third and largest institutional fund ($600M, 2025). Acquiring working, mineral, and overriding royalty interests across DJ, Williston, Permian, and Haynesville basins. Significant scale-up from Fund II ($350M). Incline now owns assets in 100+ counties across 16 states. Management team (Francis, Louis) has 80+ years combined shale experience. No Silverhawk feeder layer â€” direct GP relationship.",
         "why_we_own_it": "Direct LP access to Incline's largest fund eliminates feeder layer fees. $600M fund represents significant platform growth and validates Incline's multi-basin strategy. Proven GP relationship from Funds I and II via Silverhawk.",
-        "key_debate": "Largest fund yet ($600M) — can Incline deploy at scale without diluting returns? Commodity price sensitivity remains. Direct structure vs. feeder is a positive but concentration in single GP increases.",
+        "key_debate": "Largest fund yet ($600M) â€” can Incline deploy at scale without diluting returns? Commodity price sensitivity remains. Direct structure vs. feeder is a positive but concentration in single GP increases.",
         "risk_tags": [
           "commodity_price_exposure",
           "energy_transition_risk",
@@ -3632,7 +3645,9 @@
         "fund_structure": "drawdown",
         "strategy": "energy_royalty_fund"
       },
-      "last_updated": "2026-04-06"
+      "last_updated": "2026-04-06",
+      "fund_family": "silverhawk_incline",
+      "fund_family_primary": false
     },
     {
       "holding_id": "presidio_view_capital",
@@ -3653,7 +3668,7 @@
         "one_line": "LP commitment in Presidio View Capital Fund I, a San Francisco-based cannabis-focused VC fund (founded 2017). One of the first VC firms exclusively focused on US cannabis, investing in plant-touching companies. Funds near-inactive pending progress on federal legalization and banking reform. Portfolio includes Alien Labs, Connected Cannabis, Henry's Original."
       },
       "investment_context": {
-        "thesis_summary": "Early-stage cannabis VC targeting plant-touching companies in the US market. Funds near-inactive due to slow progress on federal marijuana legalization. Key catalysts: Trump signed executive order (Dec 2025) directing DOJ to reschedule marijuana from Schedule I to Schedule III — DEA finalization still pending, expected 2026. SAFER Banking Act passed Senate Banking Committee (bipartisan 14-9) and awaits floor vote. 40 states now have medical cannabis laws. Florida may reintroduce recreational ballot measure for 2026. Full Schedule III rescheduling would unlock federal tax deductions (280E relief) and reduce research barriers but would not fully legalize cannabis.",
+        "thesis_summary": "Early-stage cannabis VC targeting plant-touching companies in the US market. Funds near-inactive due to slow progress on federal marijuana legalization. Key catalysts: Trump signed executive order (Dec 2025) directing DOJ to reschedule marijuana from Schedule I to Schedule III â€” DEA finalization still pending, expected 2026. SAFER Banking Act passed Senate Banking Committee (bipartisan 14-9) and awaits floor vote. 40 states now have medical cannabis laws. Florida may reintroduce recreational ballot measure for 2026. Full Schedule III rescheduling would unlock federal tax deductions (280E relief) and reduce research barriers but would not fully legalize cannabis.",
         "why_we_own_it": "Early LP commitment to cannabis sector VC with optionality on federal legalization. Portfolio includes established California cannabis brands (Alien Labs, Connected Cannabis). Returns contingent on regulatory progress.",
         "key_debate": "Federal legalization timeline remains highly uncertain despite rescheduling momentum. DEA rescheduling to Schedule III may finalize in 2026 but litigation could delay. SAFER Banking Act passage would be transformative for portfolio companies' access to banking. Until then, funds remain near-inactive with limited deployment opportunities.",
         "risk_tags": [
@@ -3774,7 +3789,9 @@
         "fund_structure": "drawdown",
         "strategy": "cannabis_venture_fund"
       },
-      "last_updated": "2026-04-06"
+      "last_updated": "2026-04-06",
+      "fund_family": "presidio",
+      "fund_family_primary": true
     },
     {
       "holding_id": "presidio_view_capital_fund_ii",
@@ -3914,7 +3931,9 @@
         "fund_structure": "drawdown",
         "strategy": "cannabis_venture_fund"
       },
-      "last_updated": "2026-04-06"
+      "last_updated": "2026-04-06",
+      "fund_family": "presidio",
+      "fund_family_primary": false
     },
     {
       "holding_id": "red_dot_capital_partners_fund_iii",
@@ -3932,12 +3951,12 @@
         "Red Dot Capital Partners Fund III"
       ],
       "description": {
-        "one_line": "LP commitment in Red Dot Capital Partners Fund III ($320M, 2024 vintage). Israel-based early growth-stage VC investing $10-20M per company in enterprise software, fintech, cybersecurity, and healthcare. GP manages $450M across 3 funds. Founded 2016 by Yoram Oron (ex-Vertex Venture Capital) and Yaniv Stern. Investment is taxable — monitoring Israeli high-tech tax reform (Nov 2025) which proposes capital gains exemption for foreign VC investors."
+        "one_line": "LP commitment in Red Dot Capital Partners Fund III ($320M, 2024 vintage). Israel-based early growth-stage VC investing $10-20M per company in enterprise software, fintech, cybersecurity, and healthcare. GP manages $450M across 3 funds. Founded 2016 by Yoram Oron (ex-Vertex Venture Capital) and Yaniv Stern. Investment is taxable â€” monitoring Israeli high-tech tax reform (Nov 2025) which proposes capital gains exemption for foreign VC investors."
       },
       "investment_context": {
-        "thesis_summary": "Exposure to Israeli tech ecosystem through Red Dot's third flagship fund ($320M, closed Jan 2024). Targets early growth-stage companies ($1-5M revenue) with $10-20M investments across enterprise software, fintech, cybersecurity, and healthcare. Fund III portfolio includes Bria AI, Oligo, Finout, Stigg. Red Dot manages $450M total across 3 funds with team of 9 (6 partners). Israeli high-tech tax reform (announced Nov 2, 2025) proposes capital gains exemption for foreign investors in Israeli high-tech — removes permanent establishment condition that previously limited exemptions. Carried interest tax for foreign GPs reduced to 10% (from ~50%). Reform subject to Knesset approval and phased implementation. If enacted, materially improves after-tax returns on our taxable investment.",
+        "thesis_summary": "Exposure to Israeli tech ecosystem through Red Dot's third flagship fund ($320M, closed Jan 2024). Targets early growth-stage companies ($1-5M revenue) with $10-20M investments across enterprise software, fintech, cybersecurity, and healthcare. Fund III portfolio includes Bria AI, Oligo, Finout, Stigg. Red Dot manages $450M total across 3 funds with team of 9 (6 partners). Israeli high-tech tax reform (announced Nov 2, 2025) proposes capital gains exemption for foreign investors in Israeli high-tech â€” removes permanent establishment condition that previously limited exemptions. Carried interest tax for foreign GPs reduced to 10% (from ~50%). Reform subject to Knesset approval and phased implementation. If enacted, materially improves after-tax returns on our taxable investment.",
         "why_we_own_it": "LP commitment to experienced Israeli VC team (Oron: 25+ years Israeli VC, founded Vertex in 1997). Diversified access to Israel's deep tech ecosystem with potential tax tailwind from 2025 reform.",
-        "key_debate": "Geopolitical risk in Israel (post-Oct 2023) versus long-term innovation ecosystem resilience and exit potential. Israeli high-tech tax reform (Nov 2025) could materially improve after-tax returns if enacted — monitoring Knesset approval timeline. Fund III still early (4 investments as of Mar 2025).",
+        "key_debate": "Geopolitical risk in Israel (post-Oct 2023) versus long-term innovation ecosystem resilience and exit potential. Israeli high-tech tax reform (Nov 2025) could materially improve after-tax returns if enacted â€” monitoring Knesset approval timeline. Fund III still early (4 investments as of Mar 2025).",
         "risk_tags": [
           "geopolitical_risk",
           "drawdown_illiquidity",
@@ -4067,7 +4086,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "Taxable investment — monitor Israeli high-tech tax reform (announced Nov 2, 2025). Proposes capital gains exemption for foreign VC investors and reduces carried interest tax for foreign GPs to 10%. Subject to Knesset approval. If enacted, materially improves after-tax returns.",
+        "analyst_notes": "Taxable investment â€” monitor Israeli high-tech tax reform (announced Nov 2, 2025). Proposes capital gains exemption for foreign VC investors and reduces carried interest tax for foreign GPs to 10%. Subject to Knesset approval. If enacted, materially improves after-tax returns.",
         "known_false_positive_patterns": []
       },
       "fund_profile": {
@@ -4221,7 +4240,9 @@
         "fund_structure": "drawdown",
         "strategy": "energy_royalty_fund"
       },
-      "last_updated": "2026-04-06"
+      "last_updated": "2026-04-06",
+      "fund_family": "silverhawk_incline",
+      "fund_family_primary": true
     },
     {
       "holding_id": "silverhawk_incline_energy_ii",
@@ -4370,7 +4391,9 @@
         "fund_structure": "drawdown",
         "strategy": "energy_royalty_fund"
       },
-      "last_updated": "2026-04-06"
+      "last_updated": "2026-04-06",
+      "fund_family": "silverhawk_incline",
+      "fund_family_primary": false
     },
     {
       "holding_id": "waverley",
@@ -4393,8 +4416,8 @@
       },
       "investment_context": {
         "thesis_summary": "Early-to-mid-stage VC focused exclusively on the $1T+ global media, entertainment, and sports industries. Fund I (~$100M, 2017). Portfolio of 30+ companies including multiple notable exits/outcomes: Roku (public), Pluto TV (acquired by Paramount), Wondery (acquired by Amazon), The Athletic (acquired by NYT), Headspace (public via SPAC). Bronfman's industry relationships and LP base of C-level media executives provide proprietary deal flow and portfolio support. Small team (3 investment professionals) but deep sector expertise.",
-        "why_we_own_it": "Access to differentiated media/entertainment/sports deal flow through Bronfman's industry network and Leff's VC track record. Fund I vintage (2017) is mature — monitoring for remaining exits and distributions.",
-        "key_debate": "Fund I is late-stage vintage (2017) — key question is remaining portfolio value and distribution timeline. Media sector has faced headwinds (streaming profitability, ad market cycles). Small team size (3) limits bandwidth. Strong early exits (Pluto TV, Wondery, The Athletic) set high bar for remaining portfolio.",
+        "why_we_own_it": "Access to differentiated media/entertainment/sports deal flow through Bronfman's industry network and Leff's VC track record. Fund I vintage (2017) is mature â€” monitoring for remaining exits and distributions.",
+        "key_debate": "Fund I is late-stage vintage (2017) â€” key question is remaining portfolio value and distribution timeline. Media sector has faced headwinds (streaming profitability, ad market cycles). Small team size (3) limits bandwidth. Strong early exits (Pluto TV, Wondery, The Athletic) set high bar for remaining portfolio.",
         "risk_tags": [
           "media_sector_cyclicality",
           "illiquidity",
@@ -4753,7 +4776,7 @@
           "name": "Christina Coniglio",
           "title": "Founder & Creative Director",
           "priority": "high",
-          "relevance": "Sole founder and creative force. SCAD-educated with 16 years of NYC design experience (Calypso St. Barth, LoveShackFancy). Her personal brand and deep Palm Beach family connections — daughter of five-time Palm Beach Mayor Gail Coniglio and restaurateur Frank Coniglio (E.R. Bradley's) — are central to brand identity, retail partnerships, and destination marketing strategy.",
+          "relevance": "Sole founder and creative force. SCAD-educated with 16 years of NYC design experience (Calypso St. Barth, LoveShackFancy). Her personal brand and deep Palm Beach family connections â€” daughter of five-time Palm Beach Mayor Gail Coniglio and restaurateur Frank Coniglio (E.R. Bradley's) â€” are central to brand identity, retail partnerships, and destination marketing strategy.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -4998,7 +5021,7 @@
         "one_line": "California-based premium cannabis extraction and vape cartridge company founded in 2011; brands include P2 (terpene-forward CCELL cartridges) and Preserve (cured resin); distributed through HERBL to 850+ retailers and Petalfast sales/marketing accelerator. Co-investment with Kip Clifton / Presidio View Capital."
       },
       "investment_context": {
-        "thesis_summary": "Leading light hydrocarbon extraction innovator with established brands (P2, Preserve) and 850+ retail distribution via HERBL exclusive partnership plus Petalfast sales accelerator. Thesis hinges on defending premium positioning amid California's persistent challenges — excise tax rolled back to 15% through 2028 (AB 564) but annual sales declining toward sub-$4B, wholesale flower at ~$300/lb, and accelerating industry consolidation. Geographic expansion (NY) and hemp product diversification provide optionality. Co-invested alongside Kip Clifton / Presidio View Capital.",
+        "thesis_summary": "Leading light hydrocarbon extraction innovator with established brands (P2, Preserve) and 850+ retail distribution via HERBL exclusive partnership plus Petalfast sales accelerator. Thesis hinges on defending premium positioning amid California's persistent challenges â€” excise tax rolled back to 15% through 2028 (AB 564) but annual sales declining toward sub-$4B, wholesale flower at ~$300/lb, and accelerating industry consolidation. Geographic expansion (NY) and hemp product diversification provide optionality. Co-invested alongside Kip Clifton / Presidio View Capital.",
         "why_we_own_it": "Long-tenured cannabis brand with differentiated extraction technology, dual distribution partnerships (HERBL + Petalfast), and premium positioning in a consolidating market. Co-invested with Presidio View Capital.",
         "key_debate": "Can PureXtracts' premium vape positioning and distribution partnerships sustain margins as California cannabis sales decline for a third consecutive year and consolidation accelerates?",
         "risk_tags": [
@@ -5052,7 +5075,7 @@
           "name": "Adam Yader",
           "title": "Founder & CEO",
           "priority": "high",
-          "relevance": "Founded PureXtracts in 2011 with 20+ years in cannabis industry. Pioneered first CCELL cartridge in California (P2, 2017). Drives product innovation, distribution partnerships (HERBL exclusive, Petalfast accelerator), and brand strategy. Key person risk — he IS the business.",
+          "relevance": "Founded PureXtracts in 2011 with 20+ years in cannabis industry. Pioneered first CCELL cartridge in California (P2, 2017). Drives product innovation, distribution partnerships (HERBL exclusive, Petalfast accelerator), and brand strategy. Key person risk â€” he IS the business.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -5148,7 +5171,7 @@
       },
       "investment_context": {
         "thesis_summary": "Cloud-native alternative to legacy clearing firms, now a profitable, high-growth platform with ~$1B expected 2025 net revenue (vs $464M in 2024) and $157M net income through 9 months. Filed S-1 for Nasdaq IPO (ticker CSIG) at ~$12B valuation in January 2026 but withdrew in February after cutting deal size 65% amid market volatility. Pre-IPO round closed at $12B valuation (Baillie Gifford, SBI Holdings). CEO transition from co-founder Chris Pento to Ed Tilly (former Cboe CEO, grew Cboe market cap from $2B to $18B). Success now depends on IPO re-filing timing, continued client acquisition, and maintaining growth trajectory in volatile market conditions.",
-        "why_we_own_it": "Early bet on capital markets modernization now validated — profitable, ~$1B revenue, $12B pre-IPO valuation represents massive appreciation from entry. IPO withdrawn but expected to refile when market conditions improve.",
+        "why_we_own_it": "Early bet on capital markets modernization now validated â€” profitable, ~$1B revenue, $12B pre-IPO valuation represents massive appreciation from entry. IPO withdrawn but expected to refile when market conditions improve.",
         "key_debate": "When does Clear Street refile its IPO, and can it sustain ~125% revenue growth and profitability to justify $12B valuation amid market volatility and AI disruption concerns?",
         "risk_tags": [
           "regulatory_complexity",
@@ -5289,7 +5312,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "IPO filed Jan 2026 at ~$12B valuation, withdrawn Feb 19 2026 citing market conditions. Expected to refile. CEO transitioned from co-founder Chris Pento to Ed Tilly (ex-Cboe CEO) in late 2024. NOTE: Original entry incorrectly listed 'Chris Ferraro' as CEO — corrected to Chris Pento/Ed Tilly.",
+        "analyst_notes": "IPO filed Jan 2026 at ~$12B valuation, withdrawn Feb 19 2026 citing market conditions. Expected to refile. CEO transitioned from co-founder Chris Pento to Ed Tilly (ex-Cboe CEO) in late 2024. NOTE: Original entry incorrectly listed 'Chris Ferraro' as CEO â€” corrected to Chris Pento/Ed Tilly.",
         "known_false_positive_patterns": []
       },
       "last_updated": "2026-04-06"
@@ -5316,7 +5339,7 @@
         "one_line": "MIT-spun fusion energy company developing compact tokamak reactors using high-temperature superconducting (HTS) magnets; ~$3B raised to date including $863M Series B2 (Aug 2025) from Nvidia, Google, Breakthrough Energy, Khosla, and others; SPARC device under assembly in Devens, MA with first plasma targeted 2026 and net energy (Q>1) in 2027; ARC commercial 400MW plant planned in Virginia for early 2030s with 200MW Google PPA signed. Co-investment via Tokamak Investors SPV led by Mark Platshon / Icebreaker Ventures / Redwoods Climate Capital."
       },
       "investment_context": {
-        "thesis_summary": "Long-duration bet on fusion commercialization via CFS's SPARC net-energy device (first plasma 2026, Q>1 targeted 2027) and ARC 400MW commercial plant (Virginia, early 2030s). ~$3B raised to date — roughly one-third of all private fusion capital globally. $863M Series B2 (Aug 2025) from Nvidia NVentures, Google, Morgan Stanley Counterpoint Global, Druckenmiller, Brevan Howard, Khosla, Breakthrough Energy, and Japanese consortium (Mitsui, Mitsubishi). Google signed landmark 200MW PPA for ARC plant. Nvidia partnering on AI-assisted reactor design (Siemens also collaborating). DOE validated magnet technology; first of 18 toroidal field magnets installed Jan 2026. 1,000+ employees. Co-invested via Tokamak Investors SPV organized by Mark Platshon (Icebreaker Ventures / Redwoods Climate Capital).",
+        "thesis_summary": "Long-duration bet on fusion commercialization via CFS's SPARC net-energy device (first plasma 2026, Q>1 targeted 2027) and ARC 400MW commercial plant (Virginia, early 2030s). ~$3B raised to date â€” roughly one-third of all private fusion capital globally. $863M Series B2 (Aug 2025) from Nvidia NVentures, Google, Morgan Stanley Counterpoint Global, Druckenmiller, Brevan Howard, Khosla, Breakthrough Energy, and Japanese consortium (Mitsui, Mitsubishi). Google signed landmark 200MW PPA for ARC plant. Nvidia partnering on AI-assisted reactor design (Siemens also collaborating). DOE validated magnet technology; first of 18 toroidal field magnets installed Jan 2026. 1,000+ employees. Co-invested via Tokamak Investors SPV organized by Mark Platshon (Icebreaker Ventures / Redwoods Climate Capital).",
         "why_we_own_it": "High-conviction play on fusion energy commercialization with world-class investor backing (~$3B raised), proven technical milestones (DOE-validated HTS magnets), and commercial validation (Google 200MW PPA). Co-invested via Mark Platshon's Tokamak Investors SPV.",
         "key_debate": "Can SPARC achieve first plasma in 2026 and net energy gain (Q>1) in 2027 on schedule, and will ARC's economics at 400MW scale achieve grid parity to justify early-2030s commercial deployment?",
         "risk_tags": [
@@ -5475,7 +5498,7 @@
         "one_line": "Premium vertically integrated cannabis brand portfolio (Connected, Alien Labs, Smoken Promises) operating in California, Arizona, and Florida; expanding to New York (FLUENT partnership, 68K sq ft Buffalo facility) and Pennsylvania (Insa partnership, March 2026). Co-investment with Kip Clifton / Presidio View Capital."
       },
       "investment_context": {
-        "thesis_summary": "Strong brand portfolio — Alien Labs cult genetics following, Connected premium flower, and new Smoken Promises lifestyle sub-brand (Broken Promises collab) — provides pricing power across five state markets. Multi-state expansion accelerating: NY via FLUENT cultivation partnership (68K sq ft Buffalo facility, Q4 2025 launch), PA via Insa (March 2026). California tax relief (AB 564, excise back to 15% through 2028) provides modest headwind relief, but annual sales declining and consolidation intensifying. Co-invested alongside Kip Clifton / Presidio View Capital.",
+        "thesis_summary": "Strong brand portfolio â€” Alien Labs cult genetics following, Connected premium flower, and new Smoken Promises lifestyle sub-brand (Broken Promises collab) â€” provides pricing power across five state markets. Multi-state expansion accelerating: NY via FLUENT cultivation partnership (68K sq ft Buffalo facility, Q4 2025 launch), PA via Insa (March 2026). California tax relief (AB 564, excise back to 15% through 2028) provides modest headwind relief, but annual sales declining and consolidation intensifying. Co-invested alongside Kip Clifton / Presidio View Capital.",
         "why_we_own_it": "Leading genetics-driven brand portfolio with proven multi-state replication model, now operating or launching across five states. Co-invested with Presidio View Capital.",
         "key_debate": "Can Connected's brand premium sustain margins as it scales to five states amid California's structural decline, and does the licensing-partnership model (FLUENT, Insa, Trulieve) generate adequate economics versus vertical ownership?",
         "risk_tags": [
@@ -5545,7 +5568,7 @@
           "name": "Ted Lidie",
           "title": "Founder, Alien Labs",
           "priority": "high",
-          "relevance": "Founded Alien Labs in 2014. Cannabis industry since 2009 (dispensary management). Known for genetics obsession and cultivation innovation — hand-pollinates selections for proprietary strain development. His continued involvement in product quality across all markets is key to brand premium. Cultural architect blending skate/counter-culture aesthetics into brand identity.",
+          "relevance": "Founded Alien Labs in 2014. Cannabis industry since 2009 (dispensary management). Known for genetics obsession and cultivation innovation â€” hand-pollinates selections for proprietary strain development. His continued involvement in product quality across all markets is key to brand premium. Cultural architect blending skate/counter-culture aesthetics into brand identity.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -5763,7 +5786,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "Co-investment with Mercato Partners (led $31M Series B). NOTE: Original entry incorrectly described as musculoskeletal/pain management — corrected to digestive/GI health platform. Acquired Dieta Health (AI stool imaging) March 2025.",
+        "analyst_notes": "Co-investment with Mercato Partners (led $31M Series B). NOTE: Original entry incorrectly described as musculoskeletal/pain management â€” corrected to digestive/GI health platform. Acquired Dieta Health (AI stool imaging) March 2025.",
         "known_false_positive_patterns": []
       },
       "last_updated": "2026-04-06"
@@ -5788,7 +5811,7 @@
         "one_line": "Electrochemical technology company recovering valuable metals from industrial wastewater using membrane-free, chemical-free electrode systems; serving semiconductor, EV battery recycling, defense, medical device, and mining sectors; $25M+ raised including $10M Series C (Jan 2025, led by Veriten NexTen); expanding internationally to Asia and Europe."
       },
       "investment_context": {
-        "thesis_summary": "Secular growth play at intersection of critical minerals recovery and water treatment. Proprietary electrochemical filter uses carbon-based electrodes to recover metals with >99% selectivity — membrane-free, chemical-free, on-site. Serving semiconductor, EV battery recycling, defense, medical devices, and mining. $25M+ total raised including $10M Series C (Jan 2025, led by Veriten NexTen, with HG Ventures and KY Science & Technology Corp). Expanding internationally to Asia (water recycling priority) and Europe. Oxidant abatement business emerging as potentially larger than metals recovery. Founded 2014 at University of Kentucky, NSF was first investor.",
+        "thesis_summary": "Secular growth play at intersection of critical minerals recovery and water treatment. Proprietary electrochemical filter uses carbon-based electrodes to recover metals with >99% selectivity â€” membrane-free, chemical-free, on-site. Serving semiconductor, EV battery recycling, defense, medical devices, and mining. $25M+ total raised including $10M Series C (Jan 2025, led by Veriten NexTen, with HG Ventures and KY Science & Technology Corp). Expanding internationally to Asia (water recycling priority) and Europe. Oxidant abatement business emerging as potentially larger than metals recovery. Founded 2014 at University of Kentucky, NSF was first investor.",
         "why_we_own_it": "Exposure to critical minerals and water treatment secular trends with defensible electrochemical IP, proven commercial deployments across multiple industries, and international expansion underway.",
         "key_debate": "Can ElectraMet scale international operations and oxidant abatement business before capital constraints or mining cycle downturn derail momentum, and will semiconductor/EV battery recycling demand sustain growth trajectory?",
         "risk_tags": [
@@ -6121,9 +6144,22 @@
         "recency_days": 14,
         "memory_days": 30,
         "community_monitoring": {
-          "platforms": ["reddit", "steam_reviews", "discord", "twitter"],
-          "sentiment_signals": ["player_count_drops", "review_bombing", "content_drought_complaints", "matchmaking_issues", "developer_communication_gaps"],
-          "key_subreddits": ["HalloweenTheGame"],
+          "platforms": [
+            "reddit",
+            "steam_reviews",
+            "discord",
+            "twitter"
+          ],
+          "sentiment_signals": [
+            "player_count_drops",
+            "review_bombing",
+            "content_drought_complaints",
+            "matchmaking_issues",
+            "developer_communication_gaps"
+          ],
+          "key_subreddits": [
+            "HalloweenTheGame"
+          ],
           "steamdb_tracking": true
         }
       },
@@ -6239,8 +6275,8 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Revenue royalty — not equity. Counterparty is Gun Media Holdings, Inc.",
-        "analyst_notes": "Revenue royalty — not equity. Counterparty is Gun Media Holdings, Inc. Game launches September 8, 2026 on PS5, Xbox Series X|S, PC (Steam/Epic). Includes both 1v4 multiplayer and standalone singleplayer campaign. Developed on UE5 by IllFonic. Community sentiment is a key revenue driver — monitor Reddit, Steam reviews, Discord, and player count trends closely around launch and post-launch windows.",
+        "structure_note": "Revenue royalty â€” not equity. Counterparty is Gun Media Holdings, Inc.",
+        "analyst_notes": "Revenue royalty â€” not equity. Counterparty is Gun Media Holdings, Inc. Game launches September 8, 2026 on PS5, Xbox Series X|S, PC (Steam/Epic). Includes both 1v4 multiplayer and standalone singleplayer campaign. Developed on UE5 by IllFonic. Community sentiment is a key revenue driver â€” monitor Reddit, Steam reviews, Discord, and player count trends closely around launch and post-launch windows.",
         "known_false_positive_patterns": []
       },
       "special_situation_profile": {
@@ -6281,10 +6317,10 @@
         "Magic Spoon Cereal"
       ],
       "description": {
-        "one_line": "High-protein, low-sugar cereal and snack brand scaling from DTC into nationwide retail (Target, Walmart, Kroger, Albertsons — 6,800+ stores); product line expanded to cereal, Treats bars, protein pastries, and granola; $209M+ total funding with $85M Series B led by HighPost Capital; celebrity investors include Shakira, Nas, Russell Westbrook, Amy Schumer. Co-investment with HighPost Capital."
+        "one_line": "High-protein, low-sugar cereal and snack brand scaling from DTC into nationwide retail (Target, Walmart, Kroger, Albertsons â€” 6,800+ stores); product line expanded to cereal, Treats bars, protein pastries, and granola; $209M+ total funding with $85M Series B led by HighPost Capital; celebrity investors include Shakira, Nas, Russell Westbrook, Amy Schumer. Co-investment with HighPost Capital."
       },
       "investment_context": {
-        "thesis_summary": "Better-for-you CPG brand leveraging nostalgia and health trends, now scaled from DTC into 6,800+ retail doors (Target, Walmart, Kroger, Albertsons). Product portfolio expanded beyond cereal into Treats bars (12g protein), protein pastries, and granola — diversifying revenue and shelf space. $209M+ raised including $85M Series B led by HighPost Capital (largest equity holder). Celebrity investor roster (Shakira, Nas, Westbrook, Schumer, Nick Jonas, Halsey, Chainsmokers) provides marketing amplification. Key upside tied to continued category expansion, retail velocity, and margin sustainability amid competitive CPG pressures. Co-invested alongside HighPost Capital (David Moross / Mark Bezos).",
+        "thesis_summary": "Better-for-you CPG brand leveraging nostalgia and health trends, now scaled from DTC into 6,800+ retail doors (Target, Walmart, Kroger, Albertsons). Product portfolio expanded beyond cereal into Treats bars (12g protein), protein pastries, and granola â€” diversifying revenue and shelf space. $209M+ raised including $85M Series B led by HighPost Capital (largest equity holder). Celebrity investor roster (Shakira, Nas, Westbrook, Schumer, Nick Jonas, Halsey, Chainsmokers) provides marketing amplification. Key upside tied to continued category expansion, retail velocity, and margin sustainability amid competitive CPG pressures. Co-invested alongside HighPost Capital (David Moross / Mark Bezos).",
         "why_we_own_it": "Exposure to CPG innovation in health-conscious snacking with proven DTC-to-retail playbook, expanding multi-product portfolio, and co-investment alongside HighPost Capital.",
         "key_debate": "Can Magic Spoon maintain margins and shelf velocity across four product categories against larger CPG competitors while scaling manufacturing efficiently?",
         "risk_tags": [
@@ -6446,7 +6482,7 @@
         "one_line": "Creator economy platform licensing YouTube channels' back catalogs for upfront capital; $851M+ total raised at $1.7B valuation (Series D led by SoftBank Vision Fund 2); Amazon minority investor with partnership across MGM Studios, Prime Video, Twitch; 250K+ licensed videos with 14B+ monthly views; pivoting from Spotter Studio AI tools to long-form 'Creator TV' brand ecosystem and Spotter Showcase upfronts. Co-investment with HighPost Capital."
       },
       "investment_context": {
-        "thesis_summary": "Spotter monetizes creator content at scale via licensing and ad revenue. $851M+ raised at $1.7B valuation (SoftBank-led Series D). Amazon minority stake validates model with partnership spanning MGM Studios, Prime Video, Twitch, Amazon Live, and merchandising. Top 5 content owner on YouTube with 250K+ videos and 14B+ monthly views. Deals with MrBeast, Dude Perfect, Like Nastya, Aphmau. However, significant headwinds: missed 2024 revenue goals, 40% staff layoffs, YouTube's short-form shift impacted long-form catalog economics. Spotter Studio AI tools shut down for public access (Oct 2025). Pivoting to 'Creator TV' — long-form episodic brand content via Spotter Showcase (2nd annual March 2026 NYC event positioned as TV upfront alternative). Co-invested alongside HighPost Capital (David Moross / Mark Bezos).",
+        "thesis_summary": "Spotter monetizes creator content at scale via licensing and ad revenue. $851M+ raised at $1.7B valuation (SoftBank-led Series D). Amazon minority stake validates model with partnership spanning MGM Studios, Prime Video, Twitch, Amazon Live, and merchandising. Top 5 content owner on YouTube with 250K+ videos and 14B+ monthly views. Deals with MrBeast, Dude Perfect, Like Nastya, Aphmau. However, significant headwinds: missed 2024 revenue goals, 40% staff layoffs, YouTube's short-form shift impacted long-form catalog economics. Spotter Studio AI tools shut down for public access (Oct 2025). Pivoting to 'Creator TV' â€” long-form episodic brand content via Spotter Showcase (2nd annual March 2026 NYC event positioned as TV upfront alternative). Co-invested alongside HighPost Capital (David Moross / Mark Bezos).",
         "why_we_own_it": "Early-stage exposure to creator economy consolidation and alternative media distribution. Amazon partnership and top-tier creator roster validate platform. Co-invested with HighPost Capital.",
         "key_debate": "Can Spotter reach profitability and successfully pivot from catalog licensing to a 'Creator TV' brand ecosystem after missing revenue targets, cutting 40% of staff, and shutting down Studio AI tools? Will long-form creator content attract sufficient brand ad spend to replace catalog economics?",
         "risk_tags": [
@@ -6768,7 +6804,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "Co-investment with Mercato Partners (Series A and B investor). Bain Capital Ventures also key investor. Truzo platform launched for end-to-end drug discount management. Federal court validated Kalderos transparency push in 340B. HHS lawsuit implementation remains paused — monitor closely for resolution as it directly impacts platform adoption.",
+        "analyst_notes": "Co-investment with Mercato Partners (Series A and B investor). Bain Capital Ventures also key investor. Truzo platform launched for end-to-end drug discount management. Federal court validated Kalderos transparency push in 340B. HHS lawsuit implementation remains paused â€” monitor closely for resolution as it directly impacts platform adoption.",
         "known_false_positive_patterns": []
       },
       "last_updated": "2026-04-06"
@@ -6795,7 +6831,7 @@
         "one_line": "Flagship Pioneering-incubated AI scientific superintelligence platform building autonomous research labs for life, chemical, and materials sciences; $550M total raised ($200M seed + $350M Series A) at $1.3B+ valuation; investors include Flagship, General Catalyst, Braidwell, Collective Global, ARK Venture Fund, ADIA (Abu Dhabi sovereign wealth), State of Michigan; CRISPR pioneer George Church as Chief Scientist; designs/optimizes mRNA, proteins, antibodies, cell therapies, small molecules via automated discovery loops. Co-investment with Dauntless Ventures."
       },
       "investment_context": {
-        "thesis_summary": "Backing the pursuit of 'scientific superintelligence' — fully autonomous AI labs that automate the scientific method at unprecedented scale and speed. Founded 2023 in Flagship Pioneering's labs by Geoffrey von Maltzahn (GP at Flagship, co-founded companies with $10B+ aggregate market cap). $550M total raised: $200M seed (Flagship, General Catalyst, March Capital, ARK Venture, ADIA) plus $350M Series A (Braidwell, Collective Global co-led). Unicorn at $1.3B+ valuation. George Church (CRISPR pioneer) as Chief Scientist. Platform designs/optimizes mRNA, proteins, antibodies, cell therapies, and small molecules. Business model: partner with Flagship portfolio companies and external biotechs to accelerate their discovery pipelines — Lila does not develop its own therapeutics. AI Science Factories run experiments nonstop with robotics, sensors, and specialized AI models. Co-invested alongside Dauntless Ventures.",
+        "thesis_summary": "Backing the pursuit of 'scientific superintelligence' â€” fully autonomous AI labs that automate the scientific method at unprecedented scale and speed. Founded 2023 in Flagship Pioneering's labs by Geoffrey von Maltzahn (GP at Flagship, co-founded companies with $10B+ aggregate market cap). $550M total raised: $200M seed (Flagship, General Catalyst, March Capital, ARK Venture, ADIA) plus $350M Series A (Braidwell, Collective Global co-led). Unicorn at $1.3B+ valuation. George Church (CRISPR pioneer) as Chief Scientist. Platform designs/optimizes mRNA, proteins, antibodies, cell therapies, and small molecules. Business model: partner with Flagship portfolio companies and external biotechs to accelerate their discovery pipelines â€” Lila does not develop its own therapeutics. AI Science Factories run experiments nonstop with robotics, sensors, and specialized AI models. Co-invested alongside Dauntless Ventures.",
         "why_we_own_it": "Direct investment in frontier AI-driven scientific discovery platform with world-class founding team (von Maltzahn, Church), Flagship Pioneering pedigree, unicorn valuation, and massive institutional backing including sovereign wealth. Co-invested with Dauntless Ventures.",
         "key_debate": "Can Lila's autonomous lab model generate commercially valuable discoveries fast enough to justify $1.3B+ valuation, and will external biotech partnerships scale beyond the Flagship ecosystem?",
         "risk_tags": [
@@ -6931,7 +6967,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "Co-investment with Dauntless Ventures. NOTE: Original entry was a placeholder describing generic early-stage biotech — substantially enriched. Lila Sciences is a Flagship Pioneering-incubated AI scientific superintelligence platform. $550M total raised at $1.3B+ unicorn valuation. George Church (CRISPR pioneer) is Chief Scientist. Business model is partnership-based — Lila does not develop its own therapeutics.",
+        "analyst_notes": "Co-investment with Dauntless Ventures. NOTE: Original entry was a placeholder describing generic early-stage biotech â€” substantially enriched. Lila Sciences is a Flagship Pioneering-incubated AI scientific superintelligence platform. $550M total raised at $1.3B+ unicorn valuation. George Church (CRISPR pioneer) is Chief Scientist. Business model is partnership-based â€” Lila does not develop its own therapeutics.",
         "known_false_positive_patterns": []
       },
       "last_updated": "2026-04-06"
@@ -6959,7 +6995,7 @@
         "one_line": "Lexington, KY-based veterinary diagnostics company; AI-powered All-in-One (AIO) analyzer for fecal, blood, and mucosal diagnostics across equine, companion animal, and livestock; 8 U.S. patents, 14 peer-reviewed studies, ~500 veterinary practice customers; FlowsightAI and HemasightAI platforms for heartworm, Lyme, giardia detection; formerly MEP Equine Solutions (renamed 2018). Investment via convertible note (past maturity)."
       },
       "investment_context": {
-        "thesis_summary": "Veterinary diagnostics company with AI-powered automated analyzer (AIO) serving ~500 veterinary practices. Technology provides 4-10x more accurate results than traditional methods via antigen-based fluorescence detection and AI. 8 U.S. patents, 14 peer-reviewed studies. Product line expanding from equine fecal egg counts to multi-species diagnostics (FlowsightAI for heartworm/Lyme/giardia, HemasightAI for blood analysis). ~$7M raised from Bluegrass Angels, Keyhorse Capital, Strike Ventures, Awesome Fund, and others. Founded 2014 in Lexington, KY (originally as MEP Equine Solutions). Investment is via convertible note past maturity — conversion vs. repayment path needs monitoring.",
+        "thesis_summary": "Veterinary diagnostics company with AI-powered automated analyzer (AIO) serving ~500 veterinary practices. Technology provides 4-10x more accurate results than traditional methods via antigen-based fluorescence detection and AI. 8 U.S. patents, 14 peer-reviewed studies. Product line expanding from equine fecal egg counts to multi-species diagnostics (FlowsightAI for heartworm/Lyme/giardia, HemasightAI for blood analysis). ~$7M raised from Bluegrass Angels, Keyhorse Capital, Strike Ventures, Awesome Fund, and others. Founded 2014 in Lexington, KY (originally as MEP Equine Solutions). Investment is via convertible note past maturity â€” conversion vs. repayment path needs monitoring.",
         "why_we_own_it": "Direct equity upside exposure via convertible note in veterinary diagnostics company with defensible IP (8 patents), proven clinical validation, and expanding multi-species product platform. Lexington, KY-based with equine industry ties.",
         "key_debate": "Can Parasight scale beyond equine niche into broader companion animal and livestock markets with FlowsightAI/HemasightAI, and what is the resolution path for the convertible note past maturity?",
         "risk_tags": [
@@ -7087,8 +7123,8 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Convertible notes — past maturity.",
-        "analyst_notes": "Lexington, KY-based veterinary diagnostics company (formerly MEP Equine Solutions). ~500 vet practice customers. 8 U.S. patents, 14 peer-reviewed studies. Expanding from equine to multi-species with FlowsightAI/HemasightAI. Convertible note past maturity — monitor for conversion/repayment resolution.",
+        "structure_note": "Convertible notes â€” past maturity.",
+        "analyst_notes": "Lexington, KY-based veterinary diagnostics company (formerly MEP Equine Solutions). ~500 vet practice customers. 8 U.S. patents, 14 peer-reviewed studies. Expanding from equine to multi-species with FlowsightAI/HemasightAI. Convertible note past maturity â€” monitor for conversion/repayment resolution.",
         "known_false_positive_patterns": []
       },
       "last_updated": "2026-04-06"
@@ -7115,7 +7151,7 @@
         "one_line": "AI-native EHR platform for behavioral health, intellectual/developmental disabilities (ID/D), and physical therapy; founded 2023 by Matthew Dorman (founder of Credible Behavioral Health, merged with Qualifacts in 2020) and Jessie Jameson; ProvenEHR features AI-powered scheduling, documentation automation, practice intelligence, and automated claims management; team has 20+ years of experience scaling behavioral health EHR to 500+ partners across 38 states."
       },
       "investment_context": {
-        "thesis_summary": "AI-native EHR platform targeting behavioral health, ID/D, and physical therapy — markets underserved by legacy EHR systems. Founded 2023 by Matthew Dorman, who previously built Credible Behavioral Health into the 2nd largest behavioral health EHR (500+ partners, 38 states, $4B+ in annual Medicaid/Medicare claims processed) before merging with Qualifacts (Warburg Pincus/Martis Capital, 2020). Co-founded with Jessie Jameson (ex-Credible sales operations). ProvenEHR is AI-native from the ground up — not a legacy system with AI bolted on — featuring automated scheduling, documentation reduction, practice intelligence (real-time analytics/forecasting), and claims scrubbing. Lower cost than legacy alternatives. Early stage with second-time founder advantage.",
+        "thesis_summary": "AI-native EHR platform targeting behavioral health, ID/D, and physical therapy â€” markets underserved by legacy EHR systems. Founded 2023 by Matthew Dorman, who previously built Credible Behavioral Health into the 2nd largest behavioral health EHR (500+ partners, 38 states, $4B+ in annual Medicaid/Medicare claims processed) before merging with Qualifacts (Warburg Pincus/Martis Capital, 2020). Co-founded with Jessie Jameson (ex-Credible sales operations). ProvenEHR is AI-native from the ground up â€” not a legacy system with AI bolted on â€” featuring automated scheduling, documentation reduction, practice intelligence (real-time analytics/forecasting), and claims scrubbing. Lower cost than legacy alternatives. Early stage with second-time founder advantage.",
         "why_we_own_it": "Direct investment in second-time founder building next-generation healthcare SaaS with proven domain expertise, deep industry relationships from Credible, and AI-native architecture targeting underserved behavioral health and therapy markets.",
         "key_debate": "Can Proven Software acquire customers fast enough against entrenched legacy EHR vendors (including Dorman's former Qualifacts/Credible) while scaling an AI-native platform, and when does the company reach revenue inflection?",
         "risk_tags": [
@@ -7232,7 +7268,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "Founded 2023 by Matthew Dorman (previously founded Credible Behavioral Health, 2nd largest behavioral health EHR, merged with Qualifacts/Warburg Pincus/Martis Capital in 2020). Co-founded with Jessie Jameson (ex-Credible sales ops). AI-native EHR targeting behavioral health, ID/D, and physical therapy. Early stage — second-time founder advantage with deep domain expertise.",
+        "analyst_notes": "Founded 2023 by Matthew Dorman (previously founded Credible Behavioral Health, 2nd largest behavioral health EHR, merged with Qualifacts/Warburg Pincus/Martis Capital in 2020). Co-founded with Jessie Jameson (ex-Credible sales ops). AI-native EHR targeting behavioral health, ID/D, and physical therapy. Early stage â€” second-time founder advantage with deep domain expertise.",
         "known_false_positive_patterns": []
       },
       "last_updated": "2026-04-06"
@@ -7367,9 +7403,9 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "NOTE: Original entry was entirely incorrect — described Raydiant (digital signage SaaS). Corrected to Raydiant Oximetry (clinical-stage fetal pulse oximetry medical device). FDA Breakthrough Device designation. GE HealthCare joint development partnership (May 2025). Series B underway with March of Dimes Innovation Fund anchor.",
+        "analyst_notes": "NOTE: Original entry was entirely incorrect â€” described Raydiant (digital signage SaaS). Corrected to Raydiant Oximetry (clinical-stage fetal pulse oximetry medical device). FDA Breakthrough Device designation. GE HealthCare joint development partnership (May 2025). Series B underway with March of Dimes Innovation Fund anchor.",
         "known_false_positive_patterns": [
-          "Raydiant (digital signage/retail SaaS company) — completely different company"
+          "Raydiant (digital signage/retail SaaS company) â€” completely different company"
         ]
       },
       "last_updated": "2026-04-06"
@@ -7396,7 +7432,7 @@
         "one_line": "Private aerospace and satellite internet company; $800B valuation (Dec 2025 tender) with 2026 IPO planned at potential $1.5T target; Starlink reached 10M subscribers (Feb 2026) with ~$10B revenue; Starship program achieved 11 test flights (6 successes) with FAA approval for 25 launches/year; merged with xAI (Feb 2026) creating world's most valuable private company at ~$1.25T combined. Co-investment via 137 Ventures."
       },
       "investment_context": {
-        "thesis_summary": "SpaceX dominates commercial spaceflight and is building a global satellite internet network. Valuation trajectory: $210B (Jun 2024) → $350B (May 2025) → $800B (Dec 2025 tender at $421/share). IPO planned for Q2 2026 at potential $1.5T valuation, aiming to raise $30B+. Starlink is the primary revenue engine: 10M subscribers (Feb 2026), ~$10B revenue in 2025, profitability achieved in 2024 with margins climbing to projected 25% by 2026. Starship: 11 test flights (6 successes), FAA approved 25 launches/year from Starbase, Block 3 version and Florida LC-39A launches planned for 2026. Merged with xAI (Feb 2026), creating ~$1.25T combined entity. Gwynne Shotwell (President/COO) running day-to-day operations across Falcon, Starlink, Starship, and xAI integration. Co-invested via 137 Ventures (spun out of Founders Fund, $5B+ AUM, provides structured liquidity via tender offer access).",
+        "thesis_summary": "SpaceX dominates commercial spaceflight and is building a global satellite internet network. Valuation trajectory: $210B (Jun 2024) â†’ $350B (May 2025) â†’ $800B (Dec 2025 tender at $421/share). IPO planned for Q2 2026 at potential $1.5T valuation, aiming to raise $30B+. Starlink is the primary revenue engine: 10M subscribers (Feb 2026), ~$10B revenue in 2025, profitability achieved in 2024 with margins climbing to projected 25% by 2026. Starship: 11 test flights (6 successes), FAA approved 25 launches/year from Starbase, Block 3 version and Florida LC-39A launches planned for 2026. Merged with xAI (Feb 2026), creating ~$1.25T combined entity. Gwynne Shotwell (President/COO) running day-to-day operations across Falcon, Starlink, Starship, and xAI integration. Co-invested via 137 Ventures (spun out of Founders Fund, $5B+ AUM, provides structured liquidity via tender offer access).",
         "why_we_own_it": "Exposure to secular growth in commercial space, satellite internet (10M+ subscribers), and defense spending; positioned for blockbuster 2026 IPO. Co-invested via 137 Ventures providing tender offer access.",
         "key_debate": "Can SpaceX justify $1.5T IPO valuation as it integrates xAI, scales Starship to operational cadence, and maintains Starlink margin expansion? What is the impact of Musk's political and business complexity on execution and public market reception?",
         "risk_tags": [
@@ -7571,7 +7607,7 @@
         "one_line": "Cloud-native core banking platform (Vault Core, Vault Payments) serving global Tier 1 banks including JPMorgan Chase, Lloyds, Intesa Sanpaolo, Standard Chartered; named Leader in 2025 Gartner Magic Quadrant for Retail Core Banking (highest Ability to Execute); $706M total raised at $2.7B valuation (Series D led by Temasek, Morgan Stanley, Intesa); 100% successful deployment record; Mastercard payments partnership. Co-investment with Backed VC."
       },
       "investment_context": {
-        "thesis_summary": "Thought Machine captures secular shift toward cloud-native banking infrastructure. Vault Core and Vault Payments serve the world's largest banks — JPMorgan Chase, Lloyds Banking Group, Intesa Sanpaolo, Standard Chartered, SEB, and more. Named Leader in 2025 Gartner Magic Quadrant for Retail Core Banking with highest Ability to Execute score. $706M total raised at $2.7B valuation (Series D led by Temasek with Morgan Stanley, Intesa; earlier rounds from Eurazeo, ING, JPMorgan, Lloyds, SEB). Record-breaking sales growth in 2025, now supporting more Tier 1 banks than any other next-gen provider. Vault Payments launched with Mastercard card issuing/processing and Bpifrance SEPA instant payments. Key partnerships with Unisys (end-to-end core + branch) and DXC Technology (core + payments). 100% successful deployment record. £47.8M revenue (2023). JPMorgan Chase is a critical client and investor — any changes to this relationship are high-priority signals. Co-invested alongside Backed VC (seed investor, European seed fund with 5 unicorns including Thought Machine).",
+        "thesis_summary": "Thought Machine captures secular shift toward cloud-native banking infrastructure. Vault Core and Vault Payments serve the world's largest banks â€” JPMorgan Chase, Lloyds Banking Group, Intesa Sanpaolo, Standard Chartered, SEB, and more. Named Leader in 2025 Gartner Magic Quadrant for Retail Core Banking with highest Ability to Execute score. $706M total raised at $2.7B valuation (Series D led by Temasek with Morgan Stanley, Intesa; earlier rounds from Eurazeo, ING, JPMorgan, Lloyds, SEB). Record-breaking sales growth in 2025, now supporting more Tier 1 banks than any other next-gen provider. Vault Payments launched with Mastercard card issuing/processing and Bpifrance SEPA instant payments. Key partnerships with Unisys (end-to-end core + branch) and DXC Technology (core + payments). 100% successful deployment record. Â£47.8M revenue (2023). JPMorgan Chase is a critical client and investor â€” any changes to this relationship are high-priority signals. Co-invested alongside Backed VC (seed investor, European seed fund with 5 unicorns including Thought Machine).",
         "why_we_own_it": "Exposure to fintech infrastructure consolidation and enterprise banking digital transformation at scale. Gartner Leader validation and Tier 1 bank roster (especially JPMorgan) de-risk the technology thesis. Co-invested with Backed VC.",
         "key_debate": "Can Thought Machine achieve profitability given long enterprise sales cycles, sticky incumbents (Temenos, FIS), and capital intensity of core banking implementations, and does the Vault Payments expansion create a second growth vector?",
         "risk_tags": [
@@ -7722,7 +7758,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "analyst_notes": "Co-investment with Backed VC (seed investor; Thought Machine is one of Backed's 5 unicorns). $706M total raised at $2.7B valuation. Series D led by Temasek, Morgan Stanley, Intesa. Named Leader in 2025 Gartner Magic Quadrant for Retail Core Banking. Tier 1 clients: JPMorgan, Lloyds, Intesa, Standard Chartered, SEB. 100% deployment success rate. IMPORTANT: JPMorgan Chase is a critical client AND investor — any news about the JPM/Thought Machine relationship should be flagged as high priority.",
+        "analyst_notes": "Co-investment with Backed VC (seed investor; Thought Machine is one of Backed's 5 unicorns). $706M total raised at $2.7B valuation. Series D led by Temasek, Morgan Stanley, Intesa. Named Leader in 2025 Gartner Magic Quadrant for Retail Core Banking. Tier 1 clients: JPMorgan, Lloyds, Intesa, Standard Chartered, SEB. 100% deployment success rate. IMPORTANT: JPMorgan Chase is a critical client AND investor â€” any news about the JPM/Thought Machine relationship should be flagged as high priority.",
         "known_false_positive_patterns": []
       },
       "last_updated": "2026-04-06"
@@ -7824,7 +7860,7 @@
           "name": "Jay Martin",
           "title": "President",
           "priority": "high",
-          "relevance": "Appointed President for commercialization, sales, and go-to-market. Previously President of Globus Medical, where he oversaw imaging, navigation, and robotic product development — drove fastest launch in medical robotics history, built 250-person org, and scaled company from $450M to $2B. Leads commercial execution across medical devices, defense, and consumer electronics verticals.",
+          "relevance": "Appointed President for commercialization, sales, and go-to-market. Previously President of Globus Medical, where he oversaw imaging, navigation, and robotic product development â€” drove fastest launch in medical robotics history, built 250-person org, and scaled company from $450M to $2B. Leads commercial execution across medical devices, defense, and consumer electronics verticals.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -7915,8 +7951,8 @@
     },
     {
       "holding_id": "cogito_senior_liquidation_preference",
-      "holding_name": "Cogito Corp. — Senior Liquidation Preference (Verint/Thoma Bravo)",
-      "display_name": "Cogito — Senior Liquidation Preference",
+      "holding_name": "Cogito Corp. â€” Senior Liquidation Preference (Verint/Thoma Bravo)",
+      "display_name": "Cogito â€” Senior Liquidation Preference",
       "asset_type": "special_situation",
       "subtype": "liquidation_preference",
       "status": "active",
@@ -7926,8 +7962,8 @@
         "domicile": "US"
       },
       "aliases": [
-        "Cogito Corp. — Senior Liquidation Preference (Verint/Thoma Bravo)",
-        "Cogito — Senior Liquidation Preference"
+        "Cogito Corp. â€” Senior Liquidation Preference (Verint/Thoma Bravo)",
+        "Cogito â€” Senior Liquidation Preference"
       ],
       "description": {
         "one_line": "Senior liquidation preference claim from Cogito Corp. equity interest; Cogito acquired by Verint (Oct 2024), Verint taken private by Thoma Bravo (Nov 2025) for ~$2B. Up to ~$23.2M contingent consideration at stake through October 2026."
@@ -7983,7 +8019,7 @@
           "name": "Mike Lipps",
           "title": "Chairman, Verint (Thoma Bravo Operating Partner)",
           "priority": "high",
-          "relevance": "Chairs the combined Verint/Calabrio board post-Thoma Bravo acquisition. Served as interim CEO (Nov 2025–Feb 2026) before handing off to Dave Rhodes. Retains board-level oversight of legacy obligations including Cogito-related payouts.",
+          "relevance": "Chairs the combined Verint/Calabrio board post-Thoma Bravo acquisition. Served as interim CEO (Nov 2025â€“Feb 2026) before handing off to Dave Rhodes. Retains board-level oversight of legacy obligations including Cogito-related payouts.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -8125,10 +8161,10 @@
         "Bourbon Barrels (Wilderness Trail / Campari)"
       ],
       "description": {
-        "one_line": "Physical bourbon barrel ownership stored at Wilderness Trail Distillery (Danville, KY). Inventory financing structure with open-market sellability — barrels can be sold to any willing buyer, not solely the producing distillery. Wilderness Trail 70% owned by Campari Group since Jan 2024."
+        "one_line": "Physical bourbon barrel ownership stored at Wilderness Trail Distillery (Danville, KY). Inventory financing structure with open-market sellability â€” barrels can be sold to any willing buyer, not solely the producing distillery. Wilderness Trail 70% owned by Campari Group since Jan 2024."
       },
       "investment_context": {
-        "thesis_summary": "Physical ownership of aging bourbon barrels stored at Wilderness Trail Distillery. Functions as an inventory financing play with open-market liquidity — barrels sellable to any willing buyer, not restricted to Wilderness Trail or Campari. Value driven by aging trajectory, bourbon market demand (particularly for aged expressions), and spirits pricing. Current market favors aged barrel holders as demand shifts toward craft/single-barrel releases despite broader surplus conditions. EU tariff uncertainty (potential 50% tariff deferred to Aug 2026) is a macro risk to export-driven pricing.",
+        "thesis_summary": "Physical ownership of aging bourbon barrels stored at Wilderness Trail Distillery. Functions as an inventory financing play with open-market liquidity â€” barrels sellable to any willing buyer, not restricted to Wilderness Trail or Campari. Value driven by aging trajectory, bourbon market demand (particularly for aged expressions), and spirits pricing. Current market favors aged barrel holders as demand shifts toward craft/single-barrel releases despite broader surplus conditions. EU tariff uncertainty (potential 50% tariff deferred to Aug 2026) is a macro risk to export-driven pricing.",
         "why_we_own_it": "Tangible alternative asset with bourbon market upside. Open-market sellability provides liquidity optionality beyond the producing distillery. Aged barrel pricing power increasing as market shifts toward premium aged expressions.",
         "key_debate": "Will aging bourbon barrel values continue to appreciate amid surplus production conditions and tariff uncertainty, or will softening secondary-market demand and export headwinds compress returns?",
         "risk_tags": [
@@ -8265,7 +8301,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Physical bourbon barrels stored at Wilderness Trail Distillery (Danville, KY). Inventory financing structure — barrels are owned outright with open-market sellability to any willing buyer. Wilderness Trail 70% acquired by Campari Group (Jan 2024, $420M) with option on remaining 30% by 2031 ($600M total valuation). Baker and Heist retain operational roles.",
+        "structure_note": "Physical bourbon barrels stored at Wilderness Trail Distillery (Danville, KY). Inventory financing structure â€” barrels are owned outright with open-market sellability to any willing buyer. Wilderness Trail 70% acquired by Campari Group (Jan 2024, $420M) with option on remaining 30% by 2031 ($600M total valuation). Baker and Heist retain operational roles.",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
@@ -8307,7 +8343,7 @@
         "Mercato Partners (Co-Investor Monitoring)"
       ],
       "description": {
-        "one_line": "Salt Lake City-based growth equity firm and co-investor in portfolio companies Kalderos (Series A lead, Series B) and Cylinder Health (Series B lead). Growth fund branded as Traverse. Not a direct LP commitment — monitored as co-investor partner."
+        "one_line": "Salt Lake City-based growth equity firm and co-investor in portfolio companies Kalderos (Series A lead, Series B) and Cylinder Health (Series B lead). Growth fund branded as Traverse. Not a direct LP commitment â€” monitored as co-investor partner."
       },
       "investment_context": {
         "thesis_summary": "Monitor Mercato's fund performance, board activity, and follow-on investment decisions in shared holdings to gauge co-investor conviction and signal portfolio company health shifts. CEO Joe Kaiser holds board seats at both Kalderos and Cylinder Health, making his activity the primary signal channel. Mercato led Kalderos Series A ($7M) and participated in Series B ($28M); led Cylinder Health Series B ($31M).",
@@ -8352,7 +8388,7 @@
           "name": "Joe Kaiser",
           "title": "CEO & Managing Director, Mercato Partners",
           "priority": "high",
-          "relevance": "Became CEO in Aug 2024, succeeding co-founder Greg Warnock. Previously Managing Director of growth fund Traverse. Sits on the boards of both Kalderos and Cylinder Health — the single most relevant person for co-investment monitoring and signal tracking.",
+          "relevance": "Became CEO in Aug 2024, succeeding co-founder Greg Warnock. Previously Managing Director of growth fund Traverse. Sits on the boards of both Kalderos and Cylinder Health â€” the single most relevant person for co-investment monitoring and signal tracking.",
           "monitor_for": [
             "departure",
             "appointment",
@@ -8427,7 +8463,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Co-investor partner — Mercato Partners is a co-investor in portfolio holdings Kalderos (Series A lead, Series B) and Cylinder Health (Series B lead). Not a direct LP commitment. CEO Joe Kaiser holds board seats at both companies. Growth fund branded as Traverse. Founded 2007 in Salt Lake City by Greg Warnock and Alan Hall. 47 portfolio companies; notable exits include Cradlepoint, Domo, Galileo.",
+        "structure_note": "Co-investor partner â€” Mercato Partners is a co-investor in portfolio holdings Kalderos (Series A lead, Series B) and Cylinder Health (Series B lead). Not a direct LP commitment. CEO Joe Kaiser holds board seats at both companies. Growth fund branded as Traverse. Founded 2007 in Salt Lake City by Greg Warnock and Alan Hall. 47 portfolio companies; notable exits include Cradlepoint, Domo, Galileo.",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
@@ -8449,7 +8485,7 @@
     },
     {
       "holding_id": "dauntless_ventures",
-      "holding_name": "Dauntless Ventures (SPV Sponsor — Lila Sciences)",
+      "holding_name": "Dauntless Ventures (SPV Sponsor â€” Lila Sciences)",
       "display_name": "Dauntless Ventures",
       "asset_type": "special_situation",
       "subtype": "spv_sponsor",
@@ -8461,13 +8497,13 @@
       },
       "aliases": [
         "Dauntless Ventures",
-        "Dauntless Ventures (SPV Sponsor — Lila Sciences)"
+        "Dauntless Ventures (SPV Sponsor â€” Lila Sciences)"
       ],
       "description": {
         "one_line": "Provo, UT-based early-stage VC firm focused on defense, industrial, and hard-tech. SPV sponsor for our Lila Sciences investment. Co-founder Scott Robertson is also a co-founder of Lila Sciences. Selected by DoD for its venture capital program."
       },
       "investment_context": {
-        "thesis_summary": "Dauntless Ventures sponsors our SPV investment in Lila Sciences. The connection is deeper than typical SPV sponsorship — co-founder Scott Robertson is also a co-founder of Lila Sciences. Dauntless invests in early-stage defense, industrial, nuclear, and biotech companies with a team of military veterans and former Goldman/In-Q-Tel professionals. Selected by DoD for its venture capital program. Monitor Lila-related developments, SPV structural changes, and follow-on opportunities.",
+        "thesis_summary": "Dauntless Ventures sponsors our SPV investment in Lila Sciences. The connection is deeper than typical SPV sponsorship â€” co-founder Scott Robertson is also a co-founder of Lila Sciences. Dauntless invests in early-stage defense, industrial, nuclear, and biotech companies with a team of military veterans and former Goldman/In-Q-Tel professionals. Selected by DoD for its venture capital program. Monitor Lila-related developments, SPV structural changes, and follow-on opportunities.",
         "why_we_own_it": "SPV sponsor enabling our Lila Sciences investment. Scott Robertson's dual role as Dauntless co-founder and Lila Sciences co-founder provides unusually deep alignment between sponsor and portfolio company.",
         "key_debate": "Will Lila Sciences achieve clinical and commercial milestones to justify the SPV valuation and structure?",
         "risk_tags": [
@@ -8598,7 +8634,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "SPV sponsor — Dauntless Ventures sponsored the SPV through which we invested in Lila Sciences. Co-founder Scott Robertson is also a co-founder of Lila Sciences, providing deeper-than-typical sponsor alignment. Dauntless is a Provo, UT-based VC firm (founded 2024) focused on defense, industrial, nuclear, and biotech investments. Team of military veterans (Navy, Marines) and former Goldman Sachs/In-Q-Tel professionals. Selected by DoD for its venture capital program. Portfolio includes Vatn Systems, Lila Sciences, Vector.",
+        "structure_note": "SPV sponsor â€” Dauntless Ventures sponsored the SPV through which we invested in Lila Sciences. Co-founder Scott Robertson is also a co-founder of Lila Sciences, providing deeper-than-typical sponsor alignment. Dauntless is a Provo, UT-based VC firm (founded 2024) focused on defense, industrial, nuclear, and biotech investments. Team of military veterans (Navy, Marines) and former Goldman Sachs/In-Q-Tel professionals. Selected by DoD for its venture capital program. Portfolio includes Vatn Systems, Lila Sciences, Vector.",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
@@ -8639,7 +8675,7 @@
         "one_line": "LP commitment in Joule Ventures Fund V, a seed-stage venture fund backing Israeli founders commercializing enterprise-grade solutions (cybersecurity, DevOps, fintech, AI, data) in U.S. markets. ~$200M AUM across 5 funds. Held in a separate entity outside the core portfolio."
       },
       "investment_context": {
-        "thesis_summary": "Joule Ventures is a partner-only seed fund investing in Israeli-founded enterprise software companies targeting U.S. markets, with core focus areas in cybersecurity, DevOps, fintech, AI, and data enablement. Typical first check $1–3M with follow-on capacity. Returns depend on portfolio company exits and follow-on funding success in a competitive Israeli enterprise VC market. Held in a separate entity outside the core portfolio.",
+        "thesis_summary": "Joule Ventures is a partner-only seed fund investing in Israeli-founded enterprise software companies targeting U.S. markets, with core focus areas in cybersecurity, DevOps, fintech, AI, and data enablement. Typical first check $1â€“3M with follow-on capacity. Returns depend on portfolio company exits and follow-on funding success in a competitive Israeli enterprise VC market. Held in a separate entity outside the core portfolio.",
         "why_we_own_it": "LP commitment provides exposure to Israeli enterprise tech ecosystem at seed stage through an experienced, partner-only team with deep Israel-U.S. commercialization networks.",
         "key_debate": "Can seed-stage Israeli enterprise investments generate strong exit multiples amid a competitive funding environment and geopolitical headwinds affecting Israeli founders?",
         "risk_tags": [
@@ -8797,10 +8833,10 @@
         "Partners Capital (Discretionary Mandate)"
       ],
       "description": {
-        "one_line": "Global outsourced chief investment office (OCIO) managing >$70B AUM across discretionary multi-asset portfolios for endowments, foundations, family offices, and private clients. Founded 2001 in London; 400+ employees across 8 global offices. Our discretionary mandate — monitoring firm health, leadership, and strategy, not underlying holdings."
+        "one_line": "Global outsourced chief investment office (OCIO) managing >$70B AUM across discretionary multi-asset portfolios for endowments, foundations, family offices, and private clients. Founded 2001 in London; 400+ employees across 8 global offices. Our discretionary mandate â€” monitoring firm health, leadership, and strategy, not underlying holdings."
       },
       "investment_context": {
-        "thesis_summary": "Partners Capital provides professional investment management and strategic asset allocation oversight via discretionary mandate. Firm manages >$70B AUM (as of Sep 2025) with 400+ employees across 8 offices globally. Monitor firm health, leadership, strategy shifts, and regulatory standing — not underlying holdings. Healthy organizational signals include steady partner/MD promotion cadence (Jan 2025, Jan 2026) and iCapital PE platform expansion (Feb 2026) broadening distribution reach.",
+        "thesis_summary": "Partners Capital provides professional investment management and strategic asset allocation oversight via discretionary mandate. Firm manages >$70B AUM (as of Sep 2025) with 400+ employees across 8 offices globally. Monitor firm health, leadership, strategy shifts, and regulatory standing â€” not underlying holdings. Healthy organizational signals include steady partner/MD promotion cadence (Jan 2025, Jan 2026) and iCapital PE platform expansion (Feb 2026) broadening distribution reach.",
         "why_we_own_it": "Outsourced discretionary mandate leverages their global investment expertise and portfolio construction capabilities.",
         "key_debate": "Ability to consistently deliver alpha and adapt strategy across market cycles while maintaining stable AUM and client retention.",
         "risk_tags": [
@@ -8925,7 +8961,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Separately managed account under discretionary mandate by Partners Capital. Not monitoring individual holdings — only firm-level news from a client perspective. Partners Capital is a global OCIO founded 2001 in London by Stan Miranda and Paul Dimitruk. >$70B AUM as of Sep 2025; 400+ employees across 8 offices (Boston, London, Dallas, Hong Kong, New York, Paris, San Francisco, Singapore). CEO Arjun Raghavan since June 2020. Feb 2026: expanded PE platform distribution via iCapital partnership. Steady leadership promotion cadence (Jan 2025, Jan 2026).",
+        "structure_note": "Separately managed account under discretionary mandate by Partners Capital. Not monitoring individual holdings â€” only firm-level news from a client perspective. Partners Capital is a global OCIO founded 2001 in London by Stan Miranda and Paul Dimitruk. >$70B AUM as of Sep 2025; 400+ employees across 8 offices (Boston, London, Dallas, Hong Kong, New York, Paris, San Francisco, Singapore). CEO Arjun Raghavan since June 2020. Feb 2026: expanded PE platform distribution via iCapital partnership. Steady leadership promotion cadence (Jan 2025, Jan 2026).",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
@@ -8964,12 +9000,12 @@
         "Kentucky Truffle Farm"
       ],
       "description": {
-        "one_line": "Early-stage Kentucky truffle cultivation operation with 5–8 year production timeline. Species-flexible approach focused on whatever strains are viable in Kentucky's naturally alkaline limestone soils (candidates include T. aestivum, T. melanosporum, T. cumberlandense). Part of a growing Appalachian truffle farming movement. US truffle market ~$190M (2025), growing at ~6.9% CAGR."
+        "one_line": "Early-stage Kentucky truffle cultivation operation with 5â€“8 year production timeline. Species-flexible approach focused on whatever strains are viable in Kentucky's naturally alkaline limestone soils (candidates include T. aestivum, T. melanosporum, T. cumberlandense). Part of a growing Appalachian truffle farming movement. US truffle market ~$190M (2025), growing at ~6.9% CAGR."
       },
       "investment_context": {
-        "thesis_summary": "Agricultural special situation betting on emerging US truffle cultivation. Kentucky's Appalachian limestone soils are naturally suited to truffle farming with minimal pH adjustment. Species-flexible approach — monitoring viability of T. aestivum (black summer), T. melanosporum (Périgord black), T. cumberlandense (Kentucky Winter White), and other strains suited to KY conditions. US truffle market ~$190M (2025), projected ~$325M by 2033 at 6.9% CAGR, driven by fine dining demand and reduced reliance on inconsistent European wild harvests. Production biology challenges remain (4–9 year gestation, variable yields, orchard contamination risk). NATGA (~200 members, 100+ orchards) and American Truffle Company are key ecosystem players. USDA specialty crop programs may provide funding pathways.",
+        "thesis_summary": "Agricultural special situation betting on emerging US truffle cultivation. Kentucky's Appalachian limestone soils are naturally suited to truffle farming with minimal pH adjustment. Species-flexible approach â€” monitoring viability of T. aestivum (black summer), T. melanosporum (PÃ©rigord black), T. cumberlandense (Kentucky Winter White), and other strains suited to KY conditions. US truffle market ~$190M (2025), projected ~$325M by 2033 at 6.9% CAGR, driven by fine dining demand and reduced reliance on inconsistent European wild harvests. Production biology challenges remain (4â€“9 year gestation, variable yields, orchard contamination risk). NATGA (~200 members, 100+ orchards) and American Truffle Company are key ecosystem players. USDA specialty crop programs may provide funding pathways.",
         "why_we_own_it": "Exposure to specialty agriculture with long-duration optionality. Kentucky's natural soil and climate advantages, growing domestic truffle ecosystem (NATGA, American Truffle Company), and bourbon industry cross-pollination (Maker's Mark truffle orchard) create unique regional positioning.",
-        "key_debate": "Can domestic truffle farming overcome production biology (4–9 year gestation, yield variability, fungal contamination), regional climate fit, and consumer/pricing dynamics versus established European suppliers and inconsistent wild harvests?",
+        "key_debate": "Can domestic truffle farming overcome production biology (4â€“9 year gestation, yield variability, fungal contamination), regional climate fit, and consumer/pricing dynamics versus established European suppliers and inconsistent wild harvests?",
         "risk_tags": [
           "agricultural_production_risk",
           "long_gestation_period",
@@ -9038,7 +9074,7 @@
           "name": "Robert Chang",
           "title": "Co-Founder, American Truffle Company",
           "priority": "medium",
-          "relevance": "Co-founded American Truffle Company (2007) with Dr. Paul Thomas. Proprietary inoculation technology; ships inoculated trees from Portland, OR lab. Key supplier of inoculated trees for US truffle orchards. Partnership model with growers ($17K–$25K/acre, profit share).",
+          "relevance": "Co-founded American Truffle Company (2007) with Dr. Paul Thomas. Proprietary inoculation technology; ships inoculated trees from Portland, OR lab. Key supplier of inoculated trees for US truffle orchards. Partnership model with growers ($17Kâ€“$25K/acre, profit share).",
           "monitor_for": [
             "public_comments"
           ]
@@ -9111,7 +9147,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Early-stage truffle cultivation operation in Kentucky. Species-flexible approach — focused on whatever strains are viable in KY's naturally alkaline limestone soils, including T. aestivum (black summer), T. melanosporum (Périgord black), and T. cumberlandense (Kentucky Winter White). Part of a broader Appalachian truffle farming movement (~12 growers in KY). NATGA (~200 members, 100+ orchards) is the key industry body; president Margaret Townsend operates Newtown Truffiere (25 acres, Allen County, KY). Maker's Mark has established its own truffle orchard at Star Hill Farm with Townsend's consultation. US truffle market ~$190M (2025), projected ~$325M by 2033. Périgord black truffles command min $60/oz. American Truffle Company is key inoculated tree supplier ($17K–$25K/acre setup). USDA $1B ASCF specialty crop program (Feb 2026) may provide funding pathways.",
+        "structure_note": "Early-stage truffle cultivation operation in Kentucky. Species-flexible approach â€” focused on whatever strains are viable in KY's naturally alkaline limestone soils, including T. aestivum (black summer), T. melanosporum (PÃ©rigord black), and T. cumberlandense (Kentucky Winter White). Part of a broader Appalachian truffle farming movement (~12 growers in KY). NATGA (~200 members, 100+ orchards) is the key industry body; president Margaret Townsend operates Newtown Truffiere (25 acres, Allen County, KY). Maker's Mark has established its own truffle orchard at Star Hill Farm with Townsend's consultation. US truffle market ~$190M (2025), projected ~$325M by 2033. PÃ©rigord black truffles command min $60/oz. American Truffle Company is key inoculated tree supplier ($17Kâ€“$25K/acre setup). USDA $1B ASCF specialty crop program (Feb 2026) may provide funding pathways.",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },

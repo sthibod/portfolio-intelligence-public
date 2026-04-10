@@ -1032,6 +1032,15 @@ def main():
                     agent_candidates.append(hr)
 
         if agent_candidates:
+            # Sort candidates so fund-family primaries are researched before siblings.
+            # This enables injecting the primary's findings into the sibling's prompt.
+            agent_candidates.sort(
+                key=lambda hr: (
+                    0 if hr.config.fund_family_primary else 1,
+                    hr.config.fund_family or "",
+                )
+            )
+
             log.info(
                 "Agent deep-dive: %d holdings with material findings eligible for deeper research.",
                 len(agent_candidates),
@@ -1043,6 +1052,16 @@ def main():
                 sum(h.duration_seconds for h in holding_logs) * 0.01  # rough proxy
             )
             remaining_budget = max_run_cost - current_cost_est
+
+            # Track completed results by fund_family for sibling injection.
+            # Seed with triage results so siblings get context even if primary
+            # wasn't an agent candidate.
+            family_results: dict[str, str] = {}  # fund_family -> markdown
+            for label, holding_results in results.items():
+                for _hr in holding_results:
+                    fam = _hr.config.fund_family
+                    if fam and _hr.config.fund_family_primary and _hr.markdown:
+                        family_results[fam] = _hr.markdown
 
             agent_count = 0
             for hr in agent_candidates:
@@ -1097,6 +1116,24 @@ def main():
                     event_context = get_event_context_for_agent(event_memory, config.holding_id)
                     if event_context:
                         user_prompt += "\n\n" + event_context
+
+                    # Inject sibling fund context to avoid repeating GP-level findings
+                    if config.fund_family and not config.fund_family_primary:
+                        sibling_md = family_results.get(config.fund_family)
+                        if sibling_md:
+                            user_prompt += (
+                                "\n\nSIBLING FUND CONTEXT — The following was already "
+                                "reported for another fund in the same GP/family. "
+                                "DO NOT repeat GP-level, firm-level, or shared personnel "
+                                "developments already covered below. Focus exclusively on "
+                                "developments specific to THIS fund vehicle: deployment "
+                                "status, capital calls, distributions, DPI, NAV, "
+                                "fund-specific personnel, and any divergence from the "
+                                "sibling fund.\n\n"
+                                "--- BEGIN SIBLING FUND FINDINGS ---\n"
+                                f"{sibling_md[:6000]}\n"
+                                "--- END SIBLING FUND FINDINGS ---"
+                            )
 
                     # Build agent system prompt (standard + agent instructions)
                     agent_sys_prompt = build_agent_system_prompt(config)
@@ -1178,6 +1215,10 @@ def main():
                                                 agent_result.duration_seconds,
                                             )
                                             break
+
+                                # Store results for sibling fund dedup
+                                if config.fund_family:
+                                    family_results[config.fund_family] = agent_markdown
 
                                 # Update memory with agent findings
                                 if use_memory:
