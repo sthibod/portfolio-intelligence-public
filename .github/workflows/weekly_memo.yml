@@ -90,6 +90,9 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_HOST: mail.smtp2go.com
+          SMTP_PORT: "2525"
           MEMO_RECIPIENTS: ${{ secrets.MEMO_RECIPIENTS }}
           MEMO_FROM_EMAIL: ${{ secrets.MEMO_FROM_EMAIL }}
         run: |

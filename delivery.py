@@ -1,5 +1,5 @@
 """
-Delivery module — PDF generation, email dispatch via Outlook SMTP, and local archival.
+Delivery module — PDF generation, email dispatch via SMTP, and local archival.
 
 Generates PDF attachments from markdown memos via weasyprint, sends a single
 email with both PDFs attached (minimal body), and archives outputs locally.
@@ -20,10 +20,10 @@ from memo_renderer import markdown_to_html
 log = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# SMTP config
+# SMTP config — defaults to SMTP2GO, overridable via environment
 # ---------------------------------------------------------------------------
-SMTP_HOST = "smtp.office365.com"
-SMTP_PORT = 587
+SMTP_HOST = os.environ.get("SMTP_HOST", "mail.smtp2go.com")
+SMTP_PORT = int(os.environ.get("SMTP_PORT", "2525"))
 
 
 # ---------------------------------------------------------------------------
@@ -99,7 +99,7 @@ def send_memos(
     recipients: list[str],
 ):
     """
-    Send a single email with both memos attached as PDFs via Outlook SMTP.
+    Send a single email with both memos attached as PDFs via SMTP.
     """
     today = datetime.now()
     date_display = today.strftime("%B %d, %Y")
@@ -139,11 +139,12 @@ def send_memos(
         attachment.add_header("Content-Disposition", "attachment", filename=name)
         msg.attach(attachment)
 
-    # Send via Outlook SMTP
-    log.info("Connecting to %s:%d...", SMTP_HOST, SMTP_PORT)
+    # Send via SMTP
+    smtp_username = os.environ.get("SMTP_USERNAME", from_email)
+    log.info("Connecting to %s:%d as %s...", SMTP_HOST, SMTP_PORT, smtp_username)
     with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
         server.starttls()
-        server.login(from_email, smtp_password)
+        server.login(smtp_username, smtp_password)
         server.sendmail(from_email, recipients, msg.as_string())
 
     log.info(
