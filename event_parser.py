@@ -389,6 +389,14 @@ def clean_markdown(text: str) -> str:
         text,
     )
 
+    # --- 4. Strip per-holding Watch Triggers section (consolidated elsewhere) ---
+    text = re.sub(
+        r"### Watch Triggers\n.*?(?=\n###|\n---|\Z)",
+        "",
+        text,
+        flags=re.DOTALL,
+    )
+
     # Collapse runs of 3+ blank lines into 2
     text = re.sub(r"\n{3,}", "\n\n", text)
 

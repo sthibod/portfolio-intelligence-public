@@ -405,6 +405,12 @@ def build_prompt(
     sections.append("")
     sections.append(f"## {config.holding_name} ({config.ticker_display})")
     sections.append("")
+    sections.append("### Bottom Line")
+    sections.append(
+        "[ONE sentence — the single most important takeaway for our position "
+        "this period. Net positive, negative, or neutral. Be direct.]"
+    )
+    sections.append("")
     sections.append("### Key Developments")
     sections.append(
         "[Numbered list. Each item: one sentence describing the development, "

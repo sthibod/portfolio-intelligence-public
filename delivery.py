@@ -44,16 +44,27 @@ def markdown_to_pdf(markdown_text: str) -> bytes:
   }}
   body {{
     font-family: 'Helvetica Neue', Arial, sans-serif;
-    font-size: 11pt;
-    line-height: 1.4;
+    font-size: 11.5pt;
+    line-height: 1.5;
     color: #1a1a1a;
   }}
-  h1 {{ margin-top: 18px; margin-bottom: 4px; }}
-  h2 {{ margin-top: 14px; margin-bottom: 4px; }}
-  h3 {{ margin-top: 10px; margin-bottom: 2px; }}
-  p {{ margin: 4px 0; }}
-  ul {{ margin: 2px 0; }}
-  li {{ margin-bottom: 1px; }}
+  h1 {{
+    margin-top: 24px; margin-bottom: 10px;
+    font-size: 16pt;
+  }}
+  h2 {{
+    margin-top: 20px; margin-bottom: 8px;
+    font-size: 13.5pt;
+  }}
+  h3 {{
+    margin-top: 14px; margin-bottom: 6px;
+    font-size: 12pt;
+  }}
+  p {{ margin: 6px 0; }}
+  ul {{ margin: 4px 0; }}
+  li {{ margin-bottom: 3px; }}
+  a {{ color: #2a5a8c; text-decoration: none; }}
+  a:hover {{ text-decoration: underline; }}
 </style>
 </head>
 <body>

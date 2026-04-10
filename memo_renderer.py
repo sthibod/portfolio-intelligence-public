@@ -84,7 +84,7 @@ def compile_team_memo(
         lines.append("## Consolidated Action Items")
         lines.append("")
         for item in all_action_items:
-            lines.append(f"- {item}")
+            lines.append(f"- {_truncate_action_item(item)}")
         lines.append("")
 
     lines.append("---")
@@ -98,7 +98,8 @@ def compile_team_memo(
             lines.append(f"# {label}")
             lines.append("")
             for hr in results[label]:
-                lines.append(hr.markdown)
+                md = inject_source_citations(hr.markdown, hr.selected_events)
+                lines.append(md)
                 lines.append("")
             lines.append("---")
             lines.append("")
@@ -110,25 +111,58 @@ def compile_team_memo(
             lines.append(f"# {label}")
             lines.append("")
             for hr in entries:
-                lines.append(hr.markdown)
+                md = inject_source_citations(hr.markdown, hr.selected_events)
+                lines.append(md)
                 lines.append("")
             lines.append("---")
             lines.append("")
 
-    # Watch triggers summary
+    # Consolidated watch triggers: merge per-holding event triggers with
+    # pending memory triggers into a single chronological section
+    all_triggers = []
+
+    # Collect from this run's selected events
+    for entries in results.values():
+        for hr in entries:
+            for ev in hr.selected_events:
+                for wt in ev.watch_triggers:
+                    all_triggers.append({
+                        "check_date": wt.check_date,
+                        "holding_name": hr.config.holding_name,
+                        "description": wt.description,
+                        "condition": wt.condition,
+                    })
+
+    # Merge with pending triggers from memory
     if pending_triggers:
-        lines.append("# Active Watch Triggers")
+        all_triggers.extend(pending_triggers)
+
+    if all_triggers:
+        lines.append("# Watch Triggers Calendar")
         lines.append("")
-        # Group by month
+        # Deduplicate by (date, holding, first 60 chars of description)
+        seen = set()
+        unique_triggers = []
+        for t in all_triggers:
+            key = (
+                t.get("check_date", ""),
+                t.get("holding_name", ""),
+                t.get("description", "")[:60],
+            )
+            if key not in seen:
+                seen.add(key)
+                unique_triggers.append(t)
+
+        # Group by month, sorted chronologically
         triggers_by_month: dict[str, list[dict]] = {}
-        for t in pending_triggers:
+        for t in unique_triggers:
             check_date = t.get("check_date", "")
             month_key = check_date[:7] if len(check_date) >= 7 else "Unknown"
             triggers_by_month.setdefault(month_key, []).append(t)
 
         for month in sorted(triggers_by_month.keys()):
             lines.append(f"### {month}")
-            for t in triggers_by_month[month]:
+            for t in sorted(triggers_by_month[month], key=lambda x: x.get("check_date", "")):
                 holding = t.get("holding_name", t.get("holding_id", "Unknown"))
                 lines.append(
                     f"- **[{t.get('check_date', '?')}] {holding}:** "
@@ -204,13 +238,7 @@ def compile_executive_summary(
             lines.append(f"## {label}")
             lines.append("")
             for hr in results[label]:
-                name = hr.config.holding_name
-                ticker = hr.config.ticker_display
-                lines.append(f"**{name} ({ticker})**")
-                bullets = _extract_development_bullets(hr.markdown)
-                for bullet in bullets:
-                    lines.append(f"- {bullet}")
-                lines.append("")
+                _append_exec_holding(lines, hr)
             lines.append("---")
             lines.append("")
             rendered_labels.add(label)
@@ -221,13 +249,7 @@ def compile_executive_summary(
             lines.append(f"## {label}")
             lines.append("")
             for hr in entries:
-                name = hr.config.holding_name
-                ticker = hr.config.ticker_display
-                lines.append(f"**{name} ({ticker})**")
-                bullets = _extract_development_bullets(hr.markdown)
-                for bullet in bullets:
-                    lines.append(f"- {bullet}")
-                lines.append("")
+                _append_exec_holding(lines, hr)
             lines.append("---")
             lines.append("")
 
@@ -239,6 +261,129 @@ def compile_executive_summary(
     )
 
     return "\n".join(lines)
+
+
+def _truncate_action_item(item: str) -> str:
+    """Truncate an action item to the first sentence after the holding name prefix."""
+    # Pattern: "**Holding Name:** Action text..."
+    prefix_match = re.match(r"(\*\*[^*]+\*\*:?\s*)", item)
+    if prefix_match:
+        prefix = prefix_match.group(1)
+        body = item[len(prefix):]
+    else:
+        prefix = ""
+        body = item
+
+    # Find first sentence boundary
+    dot_pos = body.find(". ")
+    if dot_pos != -1 and dot_pos < 200:
+        body = body[: dot_pos + 1]
+    elif len(body) > 200:
+        # Hard truncate at word boundary
+        body = body[:200].rsplit(" ", 1)[0] + "..."
+
+    return prefix + body
+
+
+# ---------------------------------------------------------------------------
+# Executive summary holding formatter
+# ---------------------------------------------------------------------------
+def _append_exec_holding(lines: list[str], hr: "HoldingResult") -> None:
+    """Format a single holding for the executive summary as clean prose."""
+    name = hr.config.holding_name
+    ticker = hr.config.ticker_display
+    lines.append(f"### {name} ({ticker})")
+    lines.append("")
+    bullets = _extract_development_bullets(hr.markdown)
+    for bullet in bullets:
+        # Strip any residual bold markers and clean up
+        clean = re.sub(r"\*\*(.+?)\*\*", r"\1", bullet)
+        # Remove trailing unclosed bold
+        clean = clean.replace("**", "")
+        lines.append(clean)
+        lines.append("")
+
+
+# ---------------------------------------------------------------------------
+# Source citation injection
+# ---------------------------------------------------------------------------
+def _normalize_for_match(text: str) -> str:
+    """Lowercase, strip markdown formatting and punctuation for fuzzy matching."""
+    text = text.lower()
+    text = re.sub(r"\*\*|__", "", text)  # strip bold
+    text = re.sub(r"[^a-z0-9\s]", " ", text)  # strip punctuation
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def _word_overlap(a: str, b: str) -> float:
+    """Jaccard similarity on word sets."""
+    words_a = set(a.split())
+    words_b = set(b.split())
+    if not words_a or not words_b:
+        return 0.0
+    return len(words_a & words_b) / len(words_a | words_b)
+
+
+def _format_source_citation(sources: list) -> str:
+    """Format source objects into an inline citation string."""
+    if not sources:
+        return ""
+    parts = []
+    for s in sources[:3]:  # Cap at 3 sources per citation
+        name = s.source_name if hasattr(s, "source_name") else s.get("source_name", "")
+        url = s.url if hasattr(s, "url") else s.get("url", "")
+        if name and url:
+            parts.append(f"[{name}]({url})")
+        elif name:
+            parts.append(name)
+        elif url:
+            parts.append(url)
+    if not parts:
+        return ""
+    return " *(Sources: " + "; ".join(parts) + ")*"
+
+
+def inject_source_citations(markdown: str, events: list) -> str:
+    """
+    Fuzzy-match numbered Key Development headlines to structured events
+    and append inline source citations.
+    """
+    if not events:
+        return markdown
+
+    # Build normalized event titles for matching
+    event_lookup = []
+    for ev in events:
+        norm = _normalize_for_match(ev.title)
+        event_lookup.append((norm, ev))
+
+    lines = markdown.split("\n")
+    result = []
+    for line in lines:
+        stripped = line.strip()
+        # Match numbered items: "1. **Title...**"
+        num_match = re.match(r"^(\d+\.\s*)", stripped)
+        if num_match:
+            # Extract the bold headline portion for matching
+            bold_match = re.search(r"\*\*(.+?)(?:\*\*|$)", stripped)
+            if bold_match:
+                headline = _normalize_for_match(bold_match.group(1))
+                # Find best matching event
+                best_score = 0.0
+                best_event = None
+                for norm_title, ev in event_lookup:
+                    score = _word_overlap(headline, norm_title)
+                    if score > best_score:
+                        best_score = score
+                        best_event = ev
+                if best_event and best_score >= 0.35:
+                    citation = _format_source_citation(best_event.sources)
+                    if citation:
+                        line = line.rstrip() + citation
+        result.append(line)
+
+    return "\n".join(result)
 
 
 # ---------------------------------------------------------------------------
@@ -353,9 +498,11 @@ def markdown_to_html(md: str) -> str:
                 html_lines.append("</ul>")
                 in_list = False
             text = _inline_format(stripped[2:])
+            # Asset type headers get a colored background bar
             html_lines.append(
-                f'<h1 style="color: #1a3a5c; border-bottom: 2px solid #1a3a5c; '
-                f'padding-bottom: 3px; margin-top: 20px; margin-bottom: 4px;">{text}</h1>'
+                f'<h1 style="color: #ffffff; background-color: #1a3a5c; '
+                f'padding: 6px 12px; margin-top: 28px; margin-bottom: 12px; '
+                f'font-size: 14pt; letter-spacing: 0.5px;">{text}</h1>'
             )
             continue
 
@@ -364,8 +511,10 @@ def markdown_to_html(md: str) -> str:
                 html_lines.append("</ul>")
                 in_list = False
             text = _inline_format(stripped[3:])
+            # Holding headers get a left accent border
             html_lines.append(
-                f'<h2 style="color: #2a5a8c; margin-top: 16px; margin-bottom: 4px;">{text}</h2>'
+                f'<h2 style="color: #1a3a5c; border-left: 3px solid #1a3a5c; '
+                f'padding-left: 10px; margin-top: 22px; margin-bottom: 8px;">{text}</h2>'
             )
             continue
 
@@ -374,24 +523,26 @@ def markdown_to_html(md: str) -> str:
                 html_lines.append("</ul>")
                 in_list = False
             text = _inline_format(stripped[4:])
+            # Section headers within a holding get a subtle top border
             html_lines.append(
-                f'<h3 style="color: #3a6a9c; margin-top: 10px; margin-bottom: 2px;">{text}</h3>'
+                f'<h3 style="color: #3a6a9c; margin-top: 16px; margin-bottom: 6px; '
+                f'padding-top: 8px; border-top: 1px solid #e5e7eb;">{text}</h3>'
             )
             continue
 
         if stripped.startswith(("- ", "* ")):
             if not in_list:
-                html_lines.append('<ul style="margin: 2px 0; padding-left: 20px;">')
+                html_lines.append('<ul style="margin: 4px 0; padding-left: 20px;">')
                 in_list = True
             text = _inline_format(stripped[2:])
-            html_lines.append(f'<li style="margin-bottom: 1px;">{text}</li>')
+            html_lines.append(f'<li style="margin-bottom: 3px;">{text}</li>')
             continue
 
         if re.match(r"^\d+\.\s", stripped):
             text = re.sub(r"^\d+\.\s*", "", stripped)
             text = _inline_format(text)
             html_lines.append(
-                f"<p style='margin: 2px 0 2px 20px;'>{text}</p>"
+                f"<p style='margin: 8px 0 8px 20px;'>{text}</p>"
             )
             continue
 
@@ -414,7 +565,13 @@ def markdown_to_html(md: str) -> str:
 
 
 def _inline_format(text: str) -> str:
-    """Apply bold and italic inline markdown formatting."""
+    """Apply bold, italic, and link inline markdown formatting."""
+    # Links: [text](url)
+    text = re.sub(
+        r"\[([^\]]+)\]\(([^)]+)\)",
+        r'<a href="\2" style="color: #2a5a8c; text-decoration: none;">\1</a>',
+        text,
+    )
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
     return text
