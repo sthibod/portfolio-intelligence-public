@@ -1074,8 +1074,8 @@ def main():
 
                 # Estimate cost for this holding and check budget
                 est_cost = {
-                    "high": 1.50, "medium": 0.80, "low": 0.40,
-                }.get(config.priority_tier, 0.80)
+                    "high": 0.80, "medium": 0.50, "low": 0.25,
+                }.get(config.priority_tier, 0.50)
 
                 if remaining_budget < est_cost:
                     log.warning(

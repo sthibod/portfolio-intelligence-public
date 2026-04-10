@@ -38,20 +38,21 @@ EDGAR_USER_AGENT = "MuirStationCapital research@muirstationcapital.com"
 class AgentBudget:
     """Per-holding budget for the agent research loop."""
 
-    max_turns: int = 10
-    max_input_tokens: int = 120_000
+    max_turns: int = 8
+    max_input_tokens: int = 80_000
     max_output_tokens: int = 32_000
+    max_searches: int = 8
     timeout_seconds: float = 180.0
 
     @classmethod
     def from_priority(cls, priority_tier: str) -> "AgentBudget":
         """Create a budget based on holding priority tier."""
         if priority_tier == "high":
-            return cls(max_turns=15, max_input_tokens=200_000, timeout_seconds=240.0)
+            return cls(max_turns=12, max_input_tokens=120_000, max_searches=12, timeout_seconds=240.0)
         elif priority_tier == "low":
-            return cls(max_turns=6, max_input_tokens=60_000, timeout_seconds=120.0)
+            return cls(max_turns=5, max_input_tokens=40_000, max_searches=5, timeout_seconds=120.0)
         else:  # medium (default)
-            return cls(max_turns=10, max_input_tokens=120_000, timeout_seconds=180.0)
+            return cls(max_turns=8, max_input_tokens=80_000, max_searches=8, timeout_seconds=180.0)
 
 
 @dataclass
@@ -298,9 +299,19 @@ def research_holding(
             result.terminated_by = "budget_tokens"
             break
 
+        # Check search budget
+        if result.searches_used >= budget.max_searches:
+            log.info(
+                "Agent search budget reached for %s (%d searches, %d turns)",
+                config.holding_name, result.searches_used, turn,
+            )
+            result.terminated_by = "budget_searches"
+            break
+
         # If near budget limit, signal the agent to wrap up
         turns_remaining = budget.max_turns - turn
-        force_output = turns_remaining <= 2
+        searches_remaining = budget.max_searches - result.searches_used
+        force_output = turns_remaining <= 2 or searches_remaining <= 1
 
         try:
             # Build the API call
