@@ -57,7 +57,7 @@ SCORE CALIBRATION:
 - 0.5–0.6: Worth noting — informs context but no action needed now
 - Below 0.5: Omit the event entirely (it fails the materiality test)
 
-Do not report the absence of events. If a monitored person has no material activity, or if a risk factor has no new developments, omit them from the JSON events entirely. Only report things that happened, not things that didn't.
+Do not report the absence of events. If a monitored person has no material activity, OMIT THEM ENTIRELY — do not include them with "no activity" or "no changes." If a risk factor has no new developments, omit it. Only report things that happened, not things that didn't. Never write "No departure or negative signals observed," "No material public activity," or similar absence statements.
 
 SOCIAL MEDIA & PROFESSIONAL PROFILES:
 Search LinkedIn and X (Twitter) profiles for the company and all key persons listed below. Executives, GPs, and founders frequently announce material developments — leadership changes, fundraises, product launches, strategic commentary — on these platforms before or instead of issuing press releases. Classify these sources as source_type "social_media" in your structured events.
@@ -304,7 +304,10 @@ You are operating in multi-turn research mode. You have multiple search turns av
 6. SEC FILINGS: Use the sec_edgar_search tool for regulatory filings (10-K, 10-Q, 8-K, proxy, 13F, Form 4, Form D). It's more reliable than web search for these.
 
 TERMINATION:
-When you are satisfied with your research coverage, produce your final output: the ```json structured event array followed by the markdown briefing. Do not narrate your search process — begin your final response directly with the fenced JSON block."""
+When you are satisfied with your research coverage, produce your final output. CRITICAL FORMATTING RULES:
+- Your final output must begin IMMEDIATELY with the ```json fenced block. No preamble, no reasoning, no "Key findings confirmed," no "Now compiling" — nothing before the opening ```json fence.
+- After the JSON block, produce the markdown briefing starting with the ## heading.
+- Do not include meta-commentary about your research process anywhere in the output."""
 
 
 def get_search_category_names(config: "HoldingConfig") -> list[str]:
@@ -410,7 +413,9 @@ def build_prompt(
     sections.append("")
     sections.append("### Key Person Updates")
     sections.append(
-        "[Numbered list per person. Only include persons with material activity.]"
+        "[Numbered list per person. ONLY include persons with material activity "
+        "during the coverage window. Completely omit any person with no new "
+        "developments — do not list them with 'no activity' or 'no changes.']"
     )
     sections.append("")
     sections.append("### Action Items")

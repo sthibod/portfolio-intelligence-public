@@ -303,6 +303,98 @@ def _repair_truncated_json(json_str: str) -> list[dict] | None:
     return None
 
 
+def clean_markdown(text: str) -> str:
+    """
+    Post-process markdown output to fix common agent output artifacts:
+    1. Strip preamble text (agent thinking) before the first heading
+    2. Collapse stray line breaks and leading whitespace within numbered items
+    3. Remove absence-of-news boilerplate ("No material public activity", etc.)
+    """
+    if not text:
+        return text
+
+    # --- 1. Strip preamble before the first heading or HR ---
+    # Agent sometimes emits reasoning text before the structured markdown.
+    # Find the first markdown heading (## or ###) or HR (---) and discard everything before it.
+    first_heading = re.search(r"^(#{1,3}\s|---)", text, re.MULTILINE)
+    if first_heading:
+        text = text[first_heading.start():]
+
+    # --- 2. Collapse stray whitespace within numbered items ---
+    lines = text.split("\n")
+    cleaned = []
+    i = 0
+    while i < len(lines):
+        line = lines[i].rstrip()  # Strip trailing whitespace (kills soft breaks)
+
+        # Detect a numbered item (e.g., "1. **Title...**")
+        if re.match(r"^\d+\.\s", line):
+            # Accumulate continuation lines: lines that are not a new heading,
+            # new numbered item, new list item, HR, or blank followed by non-continuation
+            parts = [line]
+            i += 1
+            while i < len(lines):
+                next_line = lines[i].rstrip()
+                stripped = next_line.strip()
+
+                # Stop conditions: new structure element
+                if re.match(r"^\d+\.\s", stripped):
+                    break
+                if stripped.startswith(("## ", "### ", "---")):
+                    break
+                if stripped.startswith(("- ", "* ")):
+                    break
+
+                # Skip blank lines within a numbered item
+                if not stripped:
+                    i += 1
+                    continue
+
+                # Continuation text — append with a space
+                parts.append(stripped)
+                i += 1
+
+            cleaned.append(" ".join(parts))
+            continue
+
+        cleaned.append(line)
+        i += 1
+
+    text = "\n".join(cleaned)
+
+    # --- 3. Remove absence-of-news boilerplate ---
+    # Patterns that report the absence of events rather than actual developments
+    absence_patterns = [
+        # "No departure or negative signals observed."
+        r"No departure (?:or negative )?signals? observed\.?",
+        # "No material public activity"
+        r"No material public activity\.?",
+        # "No departure risk or adverse commentary identified"
+        r"No departure risk (?:or adverse commentary )?identified[^.]*\.?",
+        # "No recent departure signals."
+        r"No recent departure signals?\.?",
+        # "No departure signals, compensation changes, or insider transactions noted..."
+        r"No departure signals?,? (?:compensation changes,? )?(?:or )?insider transactions? noted[^.]*\.?",
+        # "No material changes" / "No changes observed"
+        r"No (?:material )?changes? (?:observed|noted|identified|detected)\.?",
+    ]
+    for pattern in absence_patterns:
+        text = re.sub(r"\s*" + pattern, "", text)
+
+    # Remove key person entries that are now empty after stripping absence text
+    # Pattern: **Name, Title:**\n\n (followed by another ** or ### or ---)
+    text = re.sub(
+        r"\*\*[^*]+\*\*\s*\n\s*\n(?=\s*(?:\*\*|###|---|$))",
+        "",
+        text,
+    )
+
+    # Collapse runs of 3+ blank lines into 2
+    text = re.sub(r"\n{3,}", "\n\n", text)
+
+    return text.strip()
+
+
 def parse_response(raw_text: str, holding_id: str) -> ParsedResult:
     """
     Parse a raw Claude response into structured events and markdown.
@@ -380,6 +472,9 @@ def parse_response(raw_text: str, holding_id: str) -> ParsedResult:
     if result.parse_errors:
         for err in result.parse_errors:
             log.warning(err)
+
+    # Post-process markdown to strip agent artifacts
+    result.markdown = clean_markdown(result.markdown)
 
     log.debug(
         "Parsed %d events for %s (%d parse errors)",

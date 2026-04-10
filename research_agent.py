@@ -447,6 +447,20 @@ def research_holding(
                 if result.raw_text:
                     break
 
+    # Strip any preamble text before the ```json block or first heading.
+    # The agent sometimes emits reasoning before the structured output.
+    if result.raw_text:
+        import re
+        json_fence = re.search(r"```json", result.raw_text)
+        if json_fence and json_fence.start() > 0:
+            preamble = result.raw_text[:json_fence.start()].strip()
+            if preamble:
+                log.debug(
+                    "Stripped %d-char preamble from agent output for %s",
+                    len(preamble), config.holding_name,
+                )
+                result.raw_text = result.raw_text[json_fence.start():]
+
     result.duration_seconds = round(time.time() - start_time, 2)
 
     log.info(
