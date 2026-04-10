@@ -64,7 +64,7 @@ from memo_renderer import (
     compile_team_memo,
     compile_executive_summary,
 )
-from delivery import send_memos, archive_memos, save_pdfs
+from delivery import send_memos, archive_memos, save_pdfs, generate_run_report
 from action_feedback import (
     load_action_feedback,
     save_action_feedback,
@@ -124,6 +124,20 @@ class HoldingRunLog:
     omitted_reason: str | None = None
     error: str | None = None
     duration_seconds: float = 0.0
+    # Token usage — triage pass
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cache_creation_input_tokens: int = 0
+    cache_read_input_tokens: int = 0
+    search_count: int = 0
+    # Token usage — agent pass (0 if no agent ran for this holding)
+    agent_input_tokens: int = 0
+    agent_output_tokens: int = 0
+    agent_cache_creation_input_tokens: int = 0
+    agent_cache_read_input_tokens: int = 0
+    agent_turns: int = 0
+    agent_searches: int = 0
+    agent_terminated_by: str = ""
 
 
 # ---------------------------------------------------------------------------
@@ -156,14 +170,69 @@ def save_run_config(run_dir: str, args, total_holdings: int, thresholds: Selecti
         json.dump(config, f, indent=2)
 
 
-def save_run_summary(run_dir: str, holding_logs: list[HoldingRunLog], duration: float):
-    """Save structured run summary."""
+def save_run_summary(
+    run_dir: str,
+    holding_logs: list[HoldingRunLog],
+    duration: float,
+    max_run_cost: float = 80.0,
+    credit_exhausted: bool = False,
+    agent_candidates_skipped: int = 0,
+) -> dict:
+    """Save structured run summary. Returns the summary dict for report generation."""
     processed = [h for h in holding_logs if h.error is None]
     failed = [h for h in holding_logs if h.error is not None]
     with_updates = [h for h in processed if not h.no_material and h.selected_event_count > 0]
 
     total_events = sum(h.candidate_event_count for h in processed)
     selected_events = sum(h.selected_event_count for h in processed)
+
+    # Token aggregates
+    triage_input = sum(h.input_tokens for h in holding_logs)
+    triage_output = sum(h.output_tokens for h in holding_logs)
+    triage_cache_create = sum(h.cache_creation_input_tokens for h in holding_logs)
+    triage_cache_read = sum(h.cache_read_input_tokens for h in holding_logs)
+    triage_searches = sum(h.search_count for h in holding_logs)
+
+    agent_input = sum(h.agent_input_tokens for h in holding_logs)
+    agent_output = sum(h.agent_output_tokens for h in holding_logs)
+    agent_cache_create = sum(h.agent_cache_creation_input_tokens for h in holding_logs)
+    agent_cache_read = sum(h.agent_cache_read_input_tokens for h in holding_logs)
+    agent_searches = sum(h.agent_searches for h in holding_logs)
+
+    total_tokens = triage_input + triage_output + agent_input + agent_output
+    total_searches = triage_searches + agent_searches
+
+    # Cost estimate — Claude Sonnet 4.6 pricing:
+    #   Base input:   $3.00 / M tokens
+    #   Cache write:  $3.75 / M tokens (25% surcharge on base)
+    #   Cache read:   $0.30 / M tokens (90% discount on base)
+    #   Output:       $15.00 / M tokens
+    #   Web search:   $10.00 / 1,000 searches ($0.01 each)
+    #
+    # Note: input_tokens from the API is the total including cache hits/misses.
+    # Cache tokens are a *subset* of input_tokens, so we compute the cost
+    # adjustment rather than adding on top.
+    all_input = triage_input + agent_input
+    all_output = triage_output + agent_output
+    all_cache_create = triage_cache_create + agent_cache_create
+    all_cache_read = triage_cache_read + agent_cache_read
+    # Base cost for all tokens at standard rate
+    input_cost = all_input * 3.0 / 1_000_000
+    output_cost = all_output * 15.0 / 1_000_000
+    # Cache adjustment: cache_create tokens cost 25% more than base,
+    # cache_read tokens cost 90% less than base. Since we already charged
+    # them at base rate above, apply the delta.
+    cache_create_delta = all_cache_create * (3.75 - 3.0) / 1_000_000  # +$0.75/M
+    cache_read_delta = all_cache_read * (0.30 - 3.0) / 1_000_000      # -$2.70/M
+    search_cost = total_searches * 0.01
+    estimated_cost = input_cost + output_cost + cache_create_delta + cache_read_delta + search_cost
+    budget_used_pct = (estimated_cost / max_run_cost * 100) if max_run_cost > 0 else 0
+
+    # Dedup aggregates
+    dedup_totals = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
+    for h in holding_logs:
+        for k, v in h.memory_dedup_decisions.items():
+            dedup_totals[k] = dedup_totals.get(k, 0) + v
 
     summary = {
         "run_date": datetime.now().isoformat(),
@@ -177,6 +246,26 @@ def save_run_summary(run_dir: str, holding_logs: list[HoldingRunLog], duration: 
         "events_total": total_events,
         "events_selected": selected_events,
         "events_suppressed": total_events - selected_events,
+        "dedup_totals": dedup_totals,
+        # Token & cost tracking
+        "triage_input_tokens": triage_input,
+        "triage_output_tokens": triage_output,
+        "triage_cache_creation_tokens": triage_cache_create,
+        "triage_cache_read_tokens": triage_cache_read,
+        "triage_searches": triage_searches,
+        "agent_input_tokens": agent_input,
+        "agent_output_tokens": agent_output,
+        "agent_cache_creation_tokens": agent_cache_create,
+        "agent_cache_read_tokens": agent_cache_read,
+        "agent_searches": agent_searches,
+        "total_tokens": total_tokens,
+        "total_searches": total_searches,
+        "estimated_cost_usd": round(estimated_cost, 2),
+        "search_cost_usd": round(search_cost, 2),
+        "max_run_cost_usd": max_run_cost,
+        "budget_used_pct": round(budget_used_pct, 1),
+        "credit_exhausted": credit_exhausted,
+        "agent_candidates_skipped": agent_candidates_skipped,
         "holding_logs": [
             {
                 "holding_id": h.holding_id,
@@ -189,6 +278,18 @@ def save_run_summary(run_dir: str, holding_logs: list[HoldingRunLog], duration: 
                 "dedup_decisions": h.memory_dedup_decisions,
                 "error": h.error,
                 "duration_seconds": h.duration_seconds,
+                "input_tokens": h.input_tokens,
+                "output_tokens": h.output_tokens,
+                "cache_creation_input_tokens": h.cache_creation_input_tokens,
+                "cache_read_input_tokens": h.cache_read_input_tokens,
+                "search_count": h.search_count,
+                "agent_input_tokens": h.agent_input_tokens,
+                "agent_output_tokens": h.agent_output_tokens,
+                "agent_cache_creation_input_tokens": h.agent_cache_creation_input_tokens,
+                "agent_cache_read_input_tokens": h.agent_cache_read_input_tokens,
+                "agent_turns": h.agent_turns,
+                "agent_searches": h.agent_searches,
+                "agent_terminated_by": h.agent_terminated_by,
             }
             for h in holding_logs
         ],
@@ -208,9 +309,18 @@ def save_run_summary(run_dir: str, holding_logs: list[HoldingRunLog], duration: 
     log.info("  Events found:   %d", total_events)
     log.info("  Events selected:%d", selected_events)
     log.info("  Duration:       %.1fs", duration)
+    log.info("  Tokens (triage): %dK in / %dK out", triage_input // 1000, triage_output // 1000)
+    log.info("  Tokens (agent):  %dK in / %dK out", agent_input // 1000, agent_output // 1000)
+    log.info("  Web searches:    %d (triage: %d, agent: %d)", total_searches, triage_searches, agent_searches)
+    log.info("  Est. cost:       $%.2f (%.1f%% of $%.0f budget)", estimated_cost, budget_used_pct, max_run_cost)
+    log.info("    Token cost:    $%.2f  |  Search cost: $%.2f", input_cost + output_cost + cache_create_delta + cache_read_delta, search_cost)
     if failed:
         log.warning("  Failed holdings: %s", ", ".join(h.holding_id for h in failed))
+    if credit_exhausted:
+        log.warning("  CREDIT EXHAUSTION: Some holdings were skipped.")
     log.info("=" * 60)
+
+    return summary
 
 
 # ---------------------------------------------------------------------------
@@ -511,6 +621,11 @@ def main():
                     continue
 
                 run_log.raw_response_success = True
+                run_log.input_tokens = raw.input_tokens
+                run_log.output_tokens = raw.output_tokens
+                run_log.cache_creation_input_tokens = raw.cache_creation_input_tokens
+                run_log.cache_read_input_tokens = raw.cache_read_input_tokens
+                run_log.search_count = raw.search_count
 
                 # Save raw response
                 raw_path = os.path.join(
@@ -685,6 +800,11 @@ def main():
                     client, SYSTEM_PROMPT, user_prompt, config.holding_name
                 )
                 run_log.raw_response_success = True
+                run_log.input_tokens = raw_response.input_tokens
+                run_log.output_tokens = raw_response.output_tokens
+                run_log.cache_creation_input_tokens = raw_response.cache_creation_input_tokens
+                run_log.cache_read_input_tokens = raw_response.cache_read_input_tokens
+                run_log.search_count = raw_response.search_count
 
                 # Save raw response
                 raw_path = os.path.join(
@@ -918,6 +1038,11 @@ def main():
                     client, SYSTEM_PROMPT, user_prompt, config.holding_name
                 )
                 run_log.raw_response_success = True
+                run_log.input_tokens = raw_response.input_tokens
+                run_log.output_tokens = raw_response.output_tokens
+                run_log.cache_creation_input_tokens = raw_response.cache_creation_input_tokens
+                run_log.cache_read_input_tokens = raw_response.cache_read_input_tokens
+                run_log.search_count = raw_response.search_count
 
                 raw_path = os.path.join(
                     run_dir, "raw_responses", f"{config.holding_id}.txt"
@@ -1023,6 +1148,7 @@ def main():
     # -----------------------------------------------------------------------
     use_agent = not args.no_agent and not credit_exhausted
     max_run_cost = args.max_run_cost or float(os.environ.get("MAX_RUN_COST_USD", "80"))
+    agent_candidates_skipped = 0
 
     if use_agent:
         # Identify holdings with material findings that could benefit from deeper research
@@ -1065,6 +1191,7 @@ def main():
                         family_results[fam] = _hr.markdown
 
             agent_count = 0
+            agent_candidates_skipped = 0
             for hr in agent_candidates:
                 if credit_exhausted:
                     break
@@ -1078,11 +1205,12 @@ def main():
                 }.get(config.priority_tier, 0.50)
 
                 if remaining_budget < est_cost:
+                    agent_candidates_skipped = len(agent_candidates) - agent_count
                     log.warning(
                         "Agent budget exhausted (est remaining: $%.2f). "
                         "Skipping remaining %d agent candidates.",
                         remaining_budget,
-                        len(agent_candidates) - agent_count,
+                        agent_candidates_skipped,
                     )
                     break
 
@@ -1247,6 +1375,18 @@ def main():
                     with open(agent_raw_path, "w", encoding="utf-8") as f:
                         f.write(agent_result.raw_text)
 
+                    # Record agent token usage on the holding's run log
+                    for hl in holding_logs:
+                        if hl.holding_id == config.holding_id:
+                            hl.agent_input_tokens = agent_result.total_input_tokens
+                            hl.agent_output_tokens = agent_result.total_output_tokens
+                            hl.agent_cache_creation_input_tokens = agent_result.cache_creation_input_tokens
+                            hl.agent_cache_read_input_tokens = agent_result.cache_read_input_tokens
+                            hl.agent_turns = agent_result.turns_used
+                            hl.agent_searches = agent_result.searches_used
+                            hl.agent_terminated_by = agent_result.terminated_by
+                            break
+
                     remaining_budget -= est_cost
                     agent_count += 1
 
@@ -1397,17 +1537,28 @@ def main():
     with open(os.path.join(run_dir, "executive_summary.md"), "w", encoding="utf-8") as f:
         f.write(exec_summary)
 
+    # Run summary (must happen before PDF generation so report data is available)
+    run_duration = time.time() - run_start
+    run_summary = save_run_summary(
+        run_dir, holding_logs, run_duration,
+        max_run_cost=max_run_cost,
+        credit_exhausted=credit_exhausted,
+        agent_candidates_skipped=agent_candidates_skipped,
+    )
+
+    # Pipeline performance report
+    report_html, report_pdf = generate_run_report(run_summary)
+    with open(os.path.join(run_dir, "pipeline_report.html"), "w", encoding="utf-8") as f:
+        f.write(report_html)
+    log.info("Pipeline report generated (%d KB)", len(report_pdf) // 1024)
+
     # PDFs in run directory
-    save_pdfs(exec_summary, team_memo, run_dir)
+    save_pdfs(exec_summary, team_memo, run_dir, run_report_pdf=report_pdf)
 
     # Action items checklist
     if use_memory:
         generate_action_xlsx(action_feedback, os.path.join(run_dir, "action_items.xlsx"))
         generate_action_xlsx(action_feedback, ACTION_XLSX_FILE)
-
-    # Run summary
-    run_duration = time.time() - run_start
-    save_run_summary(run_dir, holding_logs, run_duration)
 
     # -----------------------------------------------------------------------
     # Phase 7: Save memory
@@ -1444,14 +1595,15 @@ def main():
         log.info("Sending memos to: %s", ", ".join(recipients))
         try:
             send_memos(
-                exec_summary, team_memo, smtp_password, from_email, recipients
+                exec_summary, team_memo, smtp_password, from_email, recipients,
+                run_report_pdf=report_pdf,
             )
         except Exception as e:
             log.error("Email delivery failed (non-fatal): %s", e)
             log.error("Memos were generated successfully — fix email config and resend manually.")
 
     # Archive
-    archive_memos(exec_summary, team_memo, ARCHIVE_DIR)
+    archive_memos(exec_summary, team_memo, ARCHIVE_DIR, run_report_pdf=report_pdf)
 
     log.info("Pipeline complete. Run artifacts: %s", run_dir)
 

@@ -124,9 +124,12 @@ def collect_batch_results(
         if result.result.type == "succeeded":
             message = result.result.message
             text_parts = []
+            search_count = 0
             for block in message.content:
                 if hasattr(block, "text"):
                     text_parts.append(block.text)
+                elif getattr(block, "type", None) == "web_search_tool_result":
+                    search_count += 1
             text = "\n".join(text_parts).strip()
 
             usage = message.usage
@@ -139,6 +142,9 @@ def collect_batch_results(
                 output_tokens=getattr(usage, "output_tokens", 0),
                 duration_seconds=0.0,  # not meaningful for batch
                 no_material=no_material,
+                search_count=search_count,
+                cache_creation_input_tokens=getattr(usage, "cache_creation_input_tokens", 0),
+                cache_read_input_tokens=getattr(usage, "cache_read_input_tokens", 0),
             )
 
         elif result.result.type == "errored":

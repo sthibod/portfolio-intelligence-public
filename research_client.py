@@ -44,6 +44,9 @@ class RawResponse:
     output_tokens: int
     duration_seconds: float
     no_material: bool  # True if response signals no material developments
+    search_count: int = 0  # Number of web searches executed
+    cache_creation_input_tokens: int = 0
+    cache_read_input_tokens: int = 0
 
 
 # ---------------------------------------------------------------------------
@@ -79,11 +82,14 @@ def query_holding(
                 messages=[{"role": "user", "content": user_prompt}],
             )
 
-            # Extract text blocks
+            # Extract text blocks and count web searches
             text_parts = []
+            search_count = 0
             for block in response.content:
                 if block.type == "text":
                     text_parts.append(block.text)
+                elif block.type == "web_search_tool_result":
+                    search_count += 1
             result = "\n".join(text_parts).strip()
 
             duration = time.time() - start_time
@@ -100,6 +106,9 @@ def query_holding(
                 output_tokens=getattr(usage, "output_tokens", 0),
                 duration_seconds=round(duration, 2),
                 no_material=no_material,
+                search_count=search_count,
+                cache_creation_input_tokens=getattr(usage, "cache_creation_input_tokens", 0),
+                cache_read_input_tokens=getattr(usage, "cache_read_input_tokens", 0),
             )
 
         except anthropic.RateLimitError as e:

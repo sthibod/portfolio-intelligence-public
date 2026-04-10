@@ -63,6 +63,8 @@ class AgentResult:
     model: str
     total_input_tokens: int = 0
     total_output_tokens: int = 0
+    cache_creation_input_tokens: int = 0
+    cache_read_input_tokens: int = 0
     turns_used: int = 0
     searches_used: int = 0
     tools_used: dict = field(default_factory=dict)
@@ -367,6 +369,8 @@ def research_holding(
         usage = response.usage
         result.total_input_tokens += getattr(usage, "input_tokens", 0)
         result.total_output_tokens += getattr(usage, "output_tokens", 0)
+        result.cache_creation_input_tokens += getattr(usage, "cache_creation_input_tokens", 0)
+        result.cache_read_input_tokens += getattr(usage, "cache_read_input_tokens", 0)
         result.turns_used = turn + 1
         result.model = response.model
 
