@@ -38,6 +38,9 @@ on:
         default: ""
         type: string
 
+permissions:
+  contents: write
+
 jobs:
   generate-memo:
     runs-on: ubuntu-latest
