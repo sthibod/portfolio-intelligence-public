@@ -389,7 +389,23 @@ def clean_markdown(text: str) -> str:
         text,
     )
 
-    # --- 4. Strip per-holding Watch Triggers section (consolidated elsewhere) ---
+    # --- 4. Strip lookback window / briefing date references ---
+    # "Intelligence Briefing — 45-Day Window (through April 8, 2026)"
+    text = re.sub(r"\*?\*?Intelligence Briefing[^\n]*\n*", "", text)
+    # "Briefing Period: ... | Briefing Date: ..."
+    text = re.sub(r"\*?\*?Briefing (?:Period|Date)[^\n]*\n*", "", text)
+    # "Period: Feb 23 – Apr 8, 2026 (45-day lookback)" as a standalone line
+    text = re.sub(r"\*[^*]*\d+-day lookback[^*]*\*\s*\n*", "", text)
+    # Italic disclaimer lines referencing the lookback window
+    text = re.sub(r"\*[^*]*(?:lookback window|fall within the)[^*]*\*\s*\n*", "", text)
+    # Inline references like "within the 45-day window" or "during the lookback period"
+    text = re.sub(r"\s*\(?\bwithin the \d+-day (?:window|lookback)\b\)?\s*", " ", text)
+    text = re.sub(r"\s*\bduring the (?:lookback|coverage) period\b\s*", " ", text)
+    # Clean up double spaces and space-before-period left by stripping
+    text = re.sub(r" {2,}", " ", text)
+    text = re.sub(r" \.", ".", text)
+
+    # --- 5. Strip per-holding Watch Triggers section (consolidated elsewhere) ---
     text = re.sub(
         r"### Watch Triggers\n.*?(?=\n###|\n---|\Z)",
         "",
