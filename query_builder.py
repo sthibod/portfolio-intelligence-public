@@ -45,6 +45,9 @@ STRUCTURED EVENT SCHEMA (return as a JSON array):
     "confidence_score": <0.0-1.0>,
     "reason": "<why this matters for our position>",
     "status": "<new|ongoing|escalated>",
+    "story_anchor": "<stable ID for dedup: ticker for earnings, person-name for exec changes, case-number for litigation, deal-name for M&A, issuer-name for financing>",
+    "period_key": "<temporal bucket: Q1-2026 for earnings, 2026-04 for monthly events, or empty string if not time-bound>",
+    "stage": "<lifecycle stage if applicable: guidance|prelim|reported|revised|restated for earnings; rumored|announced|effective|departed for exec changes; filed|hearing|ruling|settled for litigation; or empty string>",
     "recommended_action": "<optional action item or null>",
     "watch_triggers": [{"check_date": "<YYYY-MM-DD>", "description": "<what to check>", "condition": "<what outcome would be material>"}]
   }
@@ -56,6 +59,14 @@ SCORE CALIBRATION:
 - 0.7–0.8: Thesis-relevant — updates valuation model or risk assessment
 - 0.5–0.6: Worth noting — informs context but no action needed now
 - Below 0.5: Omit the event entirely (it fails the materiality test)
+
+DEDUP IDENTITY FIELDS:
+story_anchor + period_key must be IDENTICAL across runs for the same underlying story. Use deterministic, factual values — not prose. Examples:
+- Earnings: story_anchor="PLTR", period_key="Q1-2026"
+- Executive change: story_anchor="john-smith-cfo", period_key="2026-04"
+- Litigation: story_anchor="sec-v-acme-24-cv-1234", period_key=""
+- M&A: story_anchor="acme-acquires-widgetco", period_key="2026"
+If the EVENT BLOCKLIST below contains a story with the same anchor, do NOT report it again unless a stage change has occurred.
 
 Do not report the absence of events. If a monitored person has no material activity, OMIT THEM ENTIRELY — do not include them with "no activity" or "no changes." If a risk factor has no new developments, omit it. Only report things that happened, not things that didn't. Never write "No departure or negative signals observed," "No material public activity," or similar absence statements.
 
@@ -279,10 +290,11 @@ def _format_event_type_priorities(config: HoldingConfig) -> str:
 
 
 PREVIOUSLY_REPORTED_TEMPLATE = """\
-PREVIOUSLY REPORTED (do not repeat unless there is a material UPDATE or escalation):
+LEGACY BLOCKLIST — These items were covered in recent memos. Do NOT repeat them.
 {items}
 
-The above items were covered in recent memos. Only report these again if there is a genuinely new development, status change, or escalation. Focus your reporting on NEW information not listed above."""
+Only report a blocked item again if there is a genuinely new development or stage change.
+Focus your reporting on NEW information not listed above."""
 
 
 WATCH_TRIGGERS_DUE_TEMPLATE = """\

@@ -52,6 +52,9 @@ class StructuredEvent:
     confidence_score: float
     reason: str
     status: str  # "new", "ongoing", "escalated"
+    story_anchor: str = ""  # stable identifier (ticker, person name, case number)
+    period_key: str = ""  # temporal bucket (Q1-2026, 2026-04, etc.)
+    stage: str = ""  # lifecycle stage (reported, announced, effective, etc.)
     recommended_action: str | None = None
     watch_triggers: list[WatchTrigger] = field(default_factory=list)
 
@@ -91,6 +94,9 @@ class StructuredEvent:
             confidence_score=float(d.get("confidence_score", 0)),
             reason=d.get("reason", ""),
             status=d.get("status", "new"),
+            story_anchor=d.get("story_anchor", ""),
+            period_key=d.get("period_key", ""),
+            stage=d.get("stage", ""),
             recommended_action=d.get("recommended_action"),
             watch_triggers=triggers,
         )
@@ -117,6 +123,9 @@ class StructuredEvent:
             "confidence_score": self.confidence_score,
             "reason": self.reason,
             "status": self.status,
+            "story_anchor": self.story_anchor,
+            "period_key": self.period_key,
+            "stage": self.stage,
             "recommended_action": self.recommended_action,
             "watch_triggers": [
                 {
@@ -223,6 +232,9 @@ def _parse_event_dict(raw: dict, holding_id: str) -> StructuredEvent:
         confidence_score=_clamp(raw.get("confidence_score", 0.5)),
         reason=raw.get("reason", ""),
         status=raw.get("status", "new"),
+        story_anchor=raw.get("story_anchor", ""),
+        period_key=raw.get("period_key", ""),
+        stage=raw.get("stage", ""),
         recommended_action=raw.get("recommended_action"),
         watch_triggers=triggers,
     )

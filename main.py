@@ -45,6 +45,8 @@ from memory_manager import (
     load_event_memory,
     save_event_memory,
     classify_event,
+    compute_story_key,
+    compute_fingerprint,
     update_event_memory,
     load_legacy_memory,
     get_prior_items,
@@ -76,6 +78,17 @@ from action_feedback import (
     read_action_xlsx,
     compute_action_key,
 )
+
+def _event_cls_key(event: StructuredEvent) -> str:
+    """Compute the classification/lookup key for an event — story_key if anchor
+    fields are present, otherwise fall back to title for legacy compat."""
+    if event.story_anchor:
+        return compute_story_key(
+            event.holding_id, event.event_type,
+            event.story_anchor, event.period_key,
+        )
+    return event.title
+
 
 # ---------------------------------------------------------------------------
 # Logging
@@ -663,7 +676,7 @@ def main():
                 dedup_counts = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
                 for event in parsed.events:
                     cls = classify_event(event, event_memory) if use_memory else "new"
-                    classifications[event.title] = cls
+                    classifications[_event_cls_key(event)] = cls
                     dedup_counts[cls] = dedup_counts.get(cls, 0) + 1
                 run_log.memory_dedup_decisions = dedup_counts
 
@@ -688,8 +701,10 @@ def main():
                         all_selected_events.append(ev.to_dict())
 
                     if use_memory and selected:
+                        _incl = {_event_cls_key(ev) for ev in selected}
                         update_event_memory(
-                            event_memory, config.holding_id, selected, classifications
+                            event_memory, config.holding_id, selected, classifications,
+                            included_keys=_incl,
                         )
                     if use_memory:
                         new_wt = []
@@ -848,7 +863,7 @@ def main():
                 dedup_counts = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
                 for event in parsed.events:
                     cls = classify_event(event, event_memory) if use_memory else "new"
-                    classifications[event.title] = cls
+                    classifications[_event_cls_key(event)] = cls
                     dedup_counts[cls] = dedup_counts.get(cls, 0) + 1
                 run_log.memory_dedup_decisions = dedup_counts
 
@@ -880,8 +895,10 @@ def main():
 
                     # Step G: Update event memory
                     if use_memory and selected:
+                        _incl = {_event_cls_key(ev) for ev in selected}
                         update_event_memory(
-                            event_memory, config.holding_id, selected, classifications
+                            event_memory, config.holding_id, selected, classifications,
+                            included_keys=_incl,
                         )
 
                     # Step G2: Collect watch triggers from events
@@ -1070,7 +1087,7 @@ def main():
                     dedup_counts = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
                     for event in parsed.events:
                         cls = classify_event(event, event_memory) if use_memory else "new"
-                        classifications[event.title] = cls
+                        classifications[_event_cls_key(event)] = cls
                         dedup_counts[cls] = dedup_counts.get(cls, 0) + 1
                     run_log.memory_dedup_decisions = dedup_counts
 
@@ -1094,8 +1111,10 @@ def main():
                             all_selected_events.append(ev.to_dict())
 
                         if use_memory and selected:
+                            _incl = {_event_cls_key(ev) for ev in selected}
                             update_event_memory(
-                                event_memory, config.holding_id, selected, classifications
+                                event_memory, config.holding_id, selected, classifications,
+                                included_keys=_incl,
                             )
                         if use_memory:
                             new_wt = []
@@ -1351,9 +1370,11 @@ def main():
 
                                 # Update memory with agent findings
                                 if use_memory:
+                                    _incl = {_event_cls_key(ev) for ev in agent_selected}
                                     update_event_memory(
                                         event_memory, config.holding_id,
                                         agent_selected, agent_classifications,
+                                        included_keys=_incl,
                                     )
                                     new_wt = []
                                     for ev in agent_selected:

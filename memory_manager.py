@@ -20,19 +20,78 @@ log = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------------------
-# Event fingerprinting
+# Stage ladders — lifecycle progressions for high-repetition event types
 # ---------------------------------------------------------------------------
+STAGE_LADDERS: dict[str, list[str]] = {
+    "earnings": ["guidance", "prelim", "reported", "revised", "restated"],
+    "executive_change": ["rumored", "announced", "effective", "departed"],
+    "litigation": ["filed", "hearing", "ruling", "appeal", "settled", "closed"],
+    "financing": ["rumored", "announced", "priced", "closed"],
+    "m_and_a": ["rumored", "announced", "regulatory_review", "closed", "terminated"],
+    "regulatory_action": ["investigation", "proposed", "filed", "ruling", "settled"],
+}
+
+
+# ---------------------------------------------------------------------------
+# Event fingerprinting — story-key based (primary) + legacy title hash (fallback)
+# ---------------------------------------------------------------------------
+def compute_story_key(
+    holding_id: str, event_type: str, story_anchor: str, period_key: str
+) -> str:
+    """
+    Compute a stable story key for dedup using structured anchor fields.
+    Returns a 16-char hex digest. The key is deterministic for the same
+    underlying story regardless of how the LLM phrases the title.
+    """
+    anchor = story_anchor.lower().strip() if story_anchor else ""
+    period = period_key.lower().strip() if period_key else "undated"
+    raw = f"{holding_id}|{event_type}|{anchor}|{period}"
+    return hashlib.md5(raw.encode()).hexdigest()[:16]
+
+
 def compute_fingerprint(
     holding_id: str, event_type: str, title: str, event_date: str | None
 ) -> str:
     """
-    Compute a simple fingerprint for event deduplication.
+    Legacy fingerprint for backward compatibility with old event_memory entries.
     Uses holding_id + event_type + normalized title + date bucket (YYYY-MM).
     """
     normalized_title = title.lower().strip()[:80]
     date_bucket = event_date[:7] if event_date else "undated"
     raw = f"{holding_id}|{event_type}|{normalized_title}|{date_bucket}"
     return hashlib.md5(raw.encode()).hexdigest()[:16]
+
+
+def _compare_stages(event_type: str, new_stage: str, stored_stage: str) -> str:
+    """
+    Compare two stages within a ladder.
+    Returns: "duplicate" (same or lower), "escalation" (higher), "update" (off-ladder change).
+    If event_type has no ladder or stages are empty, returns "unknown" to signal
+    the caller should fall back to status-based comparison.
+    """
+    ladder = STAGE_LADDERS.get(event_type)
+    if not ladder or not new_stage or not stored_stage:
+        return "unknown"
+
+    new_lower = new_stage.lower().strip()
+    stored_lower = stored_stage.lower().strip()
+
+    if new_lower == stored_lower:
+        return "duplicate"
+
+    new_idx = None
+    stored_idx = None
+    for i, s in enumerate(ladder):
+        if s == new_lower:
+            new_idx = i
+        if s == stored_lower:
+            stored_idx = i
+
+    if new_idx is not None and stored_idx is not None:
+        return "escalation" if new_idx > stored_idx else "duplicate"
+
+    # One or both stages not in ladder — treat as update
+    return "update"
 
 
 # ---------------------------------------------------------------------------
@@ -79,29 +138,56 @@ def classify_event(
     """
     Classify an event against existing memory.
     Returns: "new", "duplicate", "update", or "escalation".
-    """
-    fingerprint = compute_fingerprint(
-        event.holding_id, event.event_type, event.title, event.event_date
-    )
 
+    Primary lookup uses story_key (stable across LLM runs).
+    Falls back to legacy fingerprint for old memory entries without story_key.
+    """
     holding_events = (
         event_memory.get("holdings", {})
         .get(event.holding_id, {})
         .get("events", [])
     )
 
+    if not holding_events:
+        return "new"
+
+    # Primary: match by story_key (if event has anchor fields)
+    has_anchor = bool(event.story_anchor)
+    if has_anchor:
+        story_key = compute_story_key(
+            event.holding_id, event.event_type, event.story_anchor, event.period_key
+        )
+        for stored in holding_events:
+            if stored.get("story_key") == story_key:
+                return _classify_against_stored(event, stored)
+
+    # Fallback: match by legacy fingerprint
+    fingerprint = compute_fingerprint(
+        event.holding_id, event.event_type, event.title, event.event_date
+    )
     for stored in holding_events:
         if stored.get("fingerprint") == fingerprint:
-            stored_status = stored.get("status", "new")
-            # Check for escalation
-            if event.status == "escalated" and stored_status != "escalated":
-                return "escalation"
-            # Check for meaningful update (status changed)
-            if event.status != stored_status:
-                return "update"
-            return "duplicate"
+            return _classify_against_stored(event, stored)
 
     return "new"
+
+
+def _classify_against_stored(event: StructuredEvent, stored: dict) -> str:
+    """Compare an incoming event against a stored memory entry."""
+    # Try stage-ladder comparison first
+    stage_result = _compare_stages(
+        event.event_type, event.stage, stored.get("stage", "")
+    )
+    if stage_result != "unknown":
+        return stage_result
+
+    # Fall back to status-based comparison
+    stored_status = stored.get("status", "new")
+    if event.status == "escalated" and stored_status != "escalated":
+        return "escalation"
+    if event.status != stored_status:
+        return "update"
+    return "duplicate"
 
 
 def update_event_memory(
@@ -109,10 +195,12 @@ def update_event_memory(
     holding_id: str,
     events: list[StructuredEvent],
     classifications: dict[str, str],
+    included_keys: set[str] | None = None,
 ):
     """
     Update event memory with new/updated events from this run.
-    classifications: {event_title: classification_string}
+    classifications: {story_key_or_title: classification_string}
+    included_keys: set of story keys that were actually rendered into the memo
     """
     today = datetime.now().strftime("%Y-%m-%d")
 
@@ -121,43 +209,87 @@ def update_event_memory(
     )
     stored_events = holding_entry["events"]
 
-    # Build fingerprint index for fast lookup
-    fp_index = {e.get("fingerprint"): i for i, e in enumerate(stored_events)}
+    # Build lookup indices for fast matching
+    sk_index = {}  # story_key → index
+    fp_index = {}  # fingerprint → index
+    for i, e in enumerate(stored_events):
+        if e.get("story_key"):
+            sk_index[e["story_key"]] = i
+        if e.get("fingerprint"):
+            fp_index[e["fingerprint"]] = i
 
     for event in events:
+        # Compute both keys
+        has_anchor = bool(event.story_anchor)
+        story_key = (
+            compute_story_key(
+                event.holding_id, event.event_type,
+                event.story_anchor, event.period_key,
+            )
+            if has_anchor else None
+        )
         fingerprint = compute_fingerprint(
             event.holding_id, event.event_type, event.title, event.event_date
         )
-        classification = classifications.get(event.title, "new")
 
-        if fingerprint in fp_index:
+        # Determine classification key (story_key if available, else title for legacy)
+        cls_key = story_key if story_key else event.title
+        classification = classifications.get(cls_key, "new")
+
+        # Find existing entry: story_key match first, then fingerprint fallback
+        existing_idx = None
+        if story_key and story_key in sk_index:
+            existing_idx = sk_index[story_key]
+        elif fingerprint in fp_index:
+            existing_idx = fp_index[fingerprint]
+
+        is_included = included_keys and cls_key in included_keys
+
+        if existing_idx is not None:
             # Update existing entry
-            idx = fp_index[fingerprint]
-            stored_events[idx]["last_seen_at"] = today
-            stored_events[idx]["status"] = event.status
-            stored_events[idx]["memo_appearances"] = (
-                stored_events[idx].get("memo_appearances", 0) + 1
-            )
+            stored = stored_events[existing_idx]
+            stored["last_seen_at"] = today
+            stored["status"] = event.status
+            stored["memo_appearances"] = stored.get("memo_appearances", 0) + 1
+            # Backfill story_key and stage on old entries
+            if story_key and not stored.get("story_key"):
+                stored["story_key"] = story_key
+            if event.stage:
+                stored["stage"] = event.stage
+            if is_included:
+                stored["last_included_at"] = today
             if event.sources:
-                existing_urls = set(stored_events[idx].get("source_urls", []))
+                existing_urls = set(stored.get("source_urls", []))
                 for s in event.sources:
                     if s.url:
                         existing_urls.add(s.url)
-                stored_events[idx]["source_urls"] = list(existing_urls)
+                stored["source_urls"] = list(existing_urls)
         else:
             # Add new entry
-            stored_events.append(
-                {
-                    "fingerprint": fingerprint,
-                    "title": event.title,
-                    "event_type": event.event_type,
-                    "first_seen_at": today,
-                    "last_seen_at": today,
-                    "status": event.status,
-                    "source_urls": [s.url for s in event.sources if s.url],
-                    "memo_appearances": 1 if classification != "duplicate" else 0,
-                }
-            )
+            new_entry = {
+                "fingerprint": fingerprint,
+                "title": event.title,
+                "event_type": event.event_type,
+                "first_seen_at": today,
+                "last_seen_at": today,
+                "status": event.status,
+                "source_urls": [s.url for s in event.sources if s.url],
+                "memo_appearances": 1 if classification != "duplicate" else 0,
+            }
+            if story_key:
+                new_entry["story_key"] = story_key
+                new_entry["story_anchor"] = event.story_anchor
+                new_entry["period_key"] = event.period_key
+            if event.stage:
+                new_entry["stage"] = event.stage
+            if is_included:
+                new_entry["last_included_at"] = today
+            stored_events.append(new_entry)
+            # Update indices
+            new_idx = len(stored_events) - 1
+            if story_key:
+                sk_index[story_key] = new_idx
+            fp_index[fingerprint] = new_idx
 
     event_memory["last_run"] = today
 
@@ -311,11 +443,11 @@ def resolve_triggers(triggers: dict, holding_id: str, trigger_descriptions: list
 # ---------------------------------------------------------------------------
 def get_event_context_for_agent(event_memory: dict, holding_id: str) -> str:
     """
-    Format prior events from event memory for injection into the agent's prompt.
+    Format prior events from event memory as a structured blocklist for the agent.
 
-    Returns a formatted string listing previously reported events with their
-    fingerprints, types, dates, and statuses. This enables the agent to self-dedup
-    during research rather than relying solely on post-hoc classification.
+    Uses story_key anchors when available so the agent can reuse them for
+    same-story updates. The blocklist format is a hard gate — the agent must
+    not re-report blocked stories unless a stage change has occurred.
     """
     holding_data = event_memory.get("holdings", {}).get(holding_id, {})
     events = holding_data.get("events", [])
@@ -324,23 +456,31 @@ def get_event_context_for_agent(event_memory: dict, holding_id: str) -> str:
         return ""
 
     lines = [
-        "PREVIOUSLY REPORTED EVENTS (from structured event memory):",
-        "Do not repeat these unless there is a material UPDATE, status change, or escalation.",
+        "EVENT BLOCKLIST — These stories are already in memory. Do NOT report them again",
+        "unless you find evidence of a STAGE CHANGE (e.g., guidance→reported, announced→effective).",
         "",
+        "BLOCKED:",
     ]
     for e in events:
-        date_str = e.get("first_seen_at", "?")
+        event_type = e.get("event_type", "?")
+        anchor = e.get("story_anchor", "")
+        period = e.get("period_key", "")
+        title = e.get("title", "Unknown")
+        stage = e.get("stage", "")
         last_seen = e.get("last_seen_at", "?")
-        appearances = e.get("memo_appearances", 0)
+
+        # Format: - [type] anchor|period "title" (stage: X, last: YYYY-MM-DD)
+        anchor_display = f"{anchor}|{period}" if anchor else title
+        stage_display = f"stage: {stage}, " if stage else ""
         lines.append(
-            f"- [{e.get('event_type', '?')}] {e.get('title', 'Unknown')} "
-            f"(first: {date_str}, last: {last_seen}, appearances: {appearances}, "
-            f"status: {e.get('status', 'new')})"
+            f"- [{event_type}] {anchor_display} \"{title}\" "
+            f"({stage_display}last: {last_seen})"
         )
 
     lines.append("")
     lines.append(
-        "Focus on NEW developments not listed above. Only report a listed event "
-        "again if there is a genuinely new development, status change, or escalation."
+        "If you find a development that advances a blocked story to a new stage, "
+        "report it with the SAME story_anchor and an updated stage field. "
+        "Otherwise, omit it entirely."
     )
     return "\n".join(lines)

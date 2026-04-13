@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 from config_loader import HoldingConfig
 from event_parser import StructuredEvent
+from memory_manager import compute_story_key
 
 log = logging.getLogger(__name__)
 
@@ -85,7 +86,14 @@ def select_events(
     decisions = []
 
     for event in events:
-        classification = classifications.get(event.title, "new")
+        # Look up classification by story_key first, then title for legacy compat
+        cls_key = event.title
+        if event.story_anchor:
+            cls_key = compute_story_key(
+                event.holding_id, event.event_type,
+                event.story_anchor, event.period_key,
+            )
+        classification = classifications.get(cls_key, "new")
 
         # Rule 1: Suppress duplicates
         if classification == "duplicate" and thresholds.suppress_duplicates:
