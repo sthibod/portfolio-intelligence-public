@@ -72,7 +72,18 @@
       "Bash(ls \"/c/Users/sean.thibodeaux/OneDrive - Gainesway Farm/weekly_memo/\"*.md \"/c/Users/sean.thibodeaux/OneDrive - Gainesway Farm/weekly_memo/\"*.pdf)",
       "Bash(python -c \"import event_parser, query_builder, main; print\\('OK'\\)\")",
       "Bash(python -c \"import main; print\\('OK'\\)\")",
-      "Bash(python -c \"import research_agent, query_builder, main; print\\('OK'\\)\")"
+      "Bash(python -c \"import research_agent, query_builder, main; print\\('OK'\\)\")",
+      "Bash(python -c \"import event_parser; import memory_manager; import query_builder; import event_selector; print\\('All imports OK'\\)\")",
+      "Bash(python -c \"import main; print\\('main.py imports OK'\\)\")",
+      "Bash(python main.py --holding spacex --dry-run)",
+      "Bash(python -c \"from research_agent import AgentBudget; b = AgentBudget.from_priority\\('medium'\\); print\\(f'medium: {b.max_searches} searches, {b.max_input_tokens:,} token cap'\\); b2 = AgentBudget.from_priority\\('high'\\); print\\(f'high: {b2.max_searches} searches, {b2.max_input_tokens:,} token cap'\\)\")",
+      "Bash(mkdir -p tests/fixtures)",
+      "Bash(pip show:*)",
+      "Bash(python -m py_compile query_builder.py)",
+      "Bash(python -m pytest tests/ -v)",
+      "Bash(python -m py_compile main.py)",
+      "Bash(python -m py_compile research_client.py)",
+      "Bash(python -m py_compile memo_renderer.py)"
     ]
   }
 }

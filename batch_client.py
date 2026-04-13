@@ -26,6 +26,9 @@ def submit_research_batch(
     client: anthropic.Anthropic,
     system_prompt: str,
     requests: list[dict],
+    model: str = MODEL,
+    max_tokens: int = MAX_TOKENS,
+    max_searches: int = MAX_SEARCH_USES,
 ) -> str:
     """
     Submit a batch of holdings research requests.
@@ -41,14 +44,14 @@ def submit_research_batch(
         batch_requests.append({
             "custom_id": req["custom_id"],
             "params": {
-                "model": MODEL,
-                "max_tokens": MAX_TOKENS,
+                "model": model,
+                "max_tokens": max_tokens,
                 "system": system_prompt,
                 "tools": [
                     {
                         "type": "web_search_20250305",
                         "name": "web_search",
-                        "max_uses": MAX_SEARCH_USES,
+                        "max_uses": max_searches,
                     }
                 ],
                 "messages": [{"role": "user", "content": req["user_prompt"]}],
@@ -174,12 +177,18 @@ def run_research_batch(
     requests: list[dict],
     poll_interval: int = BATCH_POLL_INTERVAL,
     max_wait: int = BATCH_MAX_WAIT,
+    model: str = MODEL,
+    max_tokens: int = MAX_TOKENS,
+    max_searches: int = MAX_SEARCH_USES,
 ) -> dict[str, RawResponse | str]:
     """
     End-to-end: submit batch, poll to completion, return results.
 
     Convenience wrapper combining submit + poll + collect.
     """
-    batch_id = submit_research_batch(client, system_prompt, requests)
+    batch_id = submit_research_batch(
+        client, system_prompt, requests,
+        model=model, max_tokens=max_tokens, max_searches=max_searches,
+    )
     poll_batch(client, batch_id, poll_interval, max_wait)
     return collect_batch_results(client, batch_id)

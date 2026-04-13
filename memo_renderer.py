@@ -207,7 +207,9 @@ def compile_team_memo(
 # Executive summary compilation
 # ---------------------------------------------------------------------------
 def compile_executive_summary(
-    results: dict[str, list[HoldingResult]], total_holdings: int
+    results: dict[str, list[HoldingResult]],
+    total_holdings: int,
+    synthesis: str | None = None,
 ) -> str:
     """
     Compile a concise executive summary for the Principal.
@@ -230,6 +232,15 @@ def compile_executive_summary(
     lines.append("")
     lines.append("---")
     lines.append("")
+
+    # Portfolio-level synthesis (cross-holding connections)
+    if synthesis and synthesis.strip():
+        lines.append("## Portfolio Connections")
+        lines.append("")
+        lines.append(synthesis.strip())
+        lines.append("")
+        lines.append("---")
+        lines.append("")
 
     rendered_labels = set()
     for asset_type in ASSET_TYPE_ORDER:

@@ -348,6 +348,7 @@ def build_prompt(
     prior_items: list[str] | None = None,
     active_triggers: list[dict] | None = None,
     analyst_notes: list[str] | None = None,
+    screening_context: str | None = None,
 ) -> str:
     """
     Build the full user prompt for a holding using its config and strategy profile.
@@ -493,12 +494,21 @@ def build_prompt(
             f"{notes_text}"
         )
 
+    # Screening context from Haiku fast-pass (if available)
+    if screening_context:
+        sections.append("")
+        sections.append(
+            "SCREENING CONTEXT — A preliminary scan found the following developments. "
+            "Use this as a starting point; verify and expand with your own research:\n"
+            f"{screening_context}"
+        )
+
     prompt = "\n".join(sections)
 
     # Log summary
     log.debug(
         "Built prompt for %s: strategy=%s, recency=%dd, %d search terms, "
-        "%d key people, %d prior items, %d active triggers",
+        "%d key people, %d prior items, %d active triggers, screening=%s",
         config.holding_id,
         config.search_strategy,
         recency,
@@ -506,6 +516,103 @@ def build_prompt(
         len(config.key_people),
         len(prior_items) if prior_items else 0,
         len(active_triggers) if active_triggers else 0,
+        "yes" if screening_context else "no",
     )
 
     return prompt
+
+
+# ---------------------------------------------------------------------------
+# Screening prompt (Haiku fast-pass)
+# ---------------------------------------------------------------------------
+def build_screening_prompt(config) -> str:
+    """Build a minimal prompt for Haiku to screen whether a holding has material developments.
+
+    No structured JSON required — just YES/NO with brief summaries.
+    """
+    recency = getattr(config, "recency_days", 14)
+    sections = []
+
+    sections.append(f"Has **{config.holding_name}**")
+    if config.ticker:
+        sections[-1] += f" ({config.ticker})"
+    sections[-1] += f" had any material developments in the past {recency} days?"
+
+    sections.append("")
+    sections.append("Search terms to use:")
+    for term in config.search_terms_include:
+        sections.append(f'  - "{term}"')
+    if config.thesis_keywords:
+        sections.append(f"  - Thesis keywords: {', '.join(config.thesis_keywords)}")
+
+    if config.key_people:
+        high_priority = [p["name"] for p in config.key_people if p.get("priority") == "high"]
+        if high_priority:
+            sections.append(f"  - Key people: {', '.join(high_priority)}")
+
+    if config.search_terms_exclude:
+        sections.append(f"  - Exclude: {', '.join(config.search_terms_exclude)}")
+
+    sections.append("")
+    sections.append("Material means: earnings/financial results, executive changes, "
+                     "litigation/regulatory actions, M&A activity, material operational "
+                     "developments, or significant insider transactions.")
+    sections.append("")
+    sections.append("Reply on the FIRST LINE with exactly YES or NO.")
+    sections.append("If YES, follow with one brief line per finding (max 3 lines).")
+    sections.append("If NO, follow with a single line explaining why (e.g., 'No news in period').")
+
+    return "\n".join(sections)
+
+
+# ---------------------------------------------------------------------------
+# Portfolio synthesis prompt
+# ---------------------------------------------------------------------------
+def build_synthesis_prompt(
+    all_events: list[dict],
+    holding_names: dict[str, str] | None = None,
+) -> str:
+    """Build a prompt for cross-portfolio synthesis.
+
+    Takes the flat list of selected events (as dicts) across all holdings.
+    Returns a prompt asking Claude to identify portfolio-level connections.
+    """
+    sections = []
+    sections.append(
+        "You are analyzing a portfolio's selected events for cross-holding connections. "
+        "Below are the material events identified this period across all holdings."
+    )
+    sections.append("")
+
+    # Group events by holding for readability
+    by_holding: dict[str, list[dict]] = {}
+    for ev in all_events:
+        hid = ev.get("holding_id", "unknown")
+        by_holding.setdefault(hid, []).append(ev)
+
+    for hid, events in by_holding.items():
+        name = holding_names.get(hid, hid) if holding_names else hid
+        sections.append(f"### {name}")
+        for ev in events:
+            title = ev.get("title", "Untitled")
+            etype = ev.get("event_type", "unknown")
+            mat = ev.get("materiality_score", 0)
+            sections.append(f"- [{etype}, materiality={mat:.1f}] {title}")
+        sections.append("")
+
+    sections.append("---")
+    sections.append("")
+    sections.append(
+        "Identify ONLY cross-holding connections. Do NOT restate individual holding "
+        "developments. Produce 3-5 concise bullet points covering:"
+    )
+    sections.append("1. Events that affect multiple holdings (shared exposure)")
+    sections.append("2. Contradictory signals across the portfolio")
+    sections.append("3. Portfolio-level risk concentrations revealed this period")
+    sections.append("")
+    sections.append(
+        "If there are no meaningful cross-holding connections, say so in one sentence. "
+        "Be specific — name the holdings involved in each connection."
+    )
+
+    return "\n".join(sections)

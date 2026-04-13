@@ -261,6 +261,7 @@ def research_holding(
     user_prompt: str,
     search_categories: list[str],
     budget: AgentBudget | None = None,
+    model: str = MODEL,
 ) -> AgentResult:
     """
     Run a multi-turn agentic research loop for a single holding.
@@ -275,7 +276,7 @@ def research_holding(
     if budget is None:
         budget = AgentBudget.from_priority(getattr(config, "priority_tier", "medium"))
 
-    result = AgentResult(raw_text="", model=MODEL)
+    result = AgentResult(raw_text="", model=model)
     start_time = time.time()
 
     # Tools: web_search (server-side, capped by max_uses) + our custom tools
@@ -324,7 +325,7 @@ def research_holding(
         try:
             # Build the API call
             create_kwargs = {
-                "model": MODEL,
+                "model": model,
                 "max_tokens": MAX_TOKENS_PER_TURN,
                 "system": system_prompt,
                 "tools": tools,

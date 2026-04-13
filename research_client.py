@@ -25,10 +25,13 @@ class CreditExhaustedError(Exception):
 # Constants
 # ---------------------------------------------------------------------------
 MODEL = "claude-sonnet-4-6"
+SCREENING_MODEL = "claude-haiku-4-5-20251001"
 MAX_TOKENS = 8192  # Sonnet 4.6 max; prevents truncated JSON on busy holdings
+SCREENING_MAX_TOKENS = 1024
 MAX_RETRIES = 5
 RETRY_DELAY = 30  # seconds (initial backoff)
 MAX_SEARCH_USES = 5
+SCREENING_MAX_SEARCHES = 3
 
 
 # ---------------------------------------------------------------------------
@@ -57,6 +60,9 @@ def query_holding(
     system_prompt: str,
     user_prompt: str,
     holding_name: str,
+    model: str = MODEL,
+    max_tokens: int = MAX_TOKENS,
+    max_searches: int = MAX_SEARCH_USES,
 ) -> RawResponse:
     """
     Call Claude API with web search for a single holding.
@@ -69,14 +75,14 @@ def query_holding(
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             response = client.messages.create(
-                model=MODEL,
-                max_tokens=MAX_TOKENS,
+                model=model,
+                max_tokens=max_tokens,
                 system=system_prompt,
                 tools=[
                     {
                         "type": "web_search_20250305",
                         "name": "web_search",
-                        "max_uses": MAX_SEARCH_USES,
+                        "max_uses": max_searches,
                     }
                 ],
                 messages=[{"role": "user", "content": user_prompt}],
@@ -175,7 +181,8 @@ def query_holding(
 
 
 def summarize_for_memory(
-    client: anthropic.Anthropic, holding_name: str, response_text: str
+    client: anthropic.Anthropic, holding_name: str, response_text: str,
+    model: str = MODEL,
 ) -> list[str]:
     """
     Use Claude to distill a holding's report into short one-line memory items.
@@ -183,7 +190,7 @@ def summarize_for_memory(
     """
     try:
         response = client.messages.create(
-            model=MODEL,
+            model=model,
             max_tokens=1024,
             messages=[
                 {
@@ -207,3 +214,143 @@ def summarize_for_memory(
     except Exception as e:
         log.warning("Memory summarization failed for %s: %s", holding_name, e)
         return []
+
+
+# ---------------------------------------------------------------------------
+# Screening (Haiku fast-pass)
+# ---------------------------------------------------------------------------
+@dataclass
+class ScreeningResult:
+    """Result of a Haiku screening pass for a single holding."""
+
+    holding_name: str
+    has_material: bool
+    summary: str  # one-line summary of findings (or reason for no-material)
+    input_tokens: int = 0
+    output_tokens: int = 0
+    search_count: int = 0
+    cache_creation_input_tokens: int = 0
+    cache_read_input_tokens: int = 0
+
+
+def screen_holding(
+    client: anthropic.Anthropic,
+    screening_prompt: str,
+    holding_name: str,
+    model: str = SCREENING_MODEL,
+) -> ScreeningResult:
+    """Fast screening pass using Haiku to check if a holding has material developments.
+
+    Returns a ScreeningResult with has_material=True/False and a brief summary.
+    """
+    start_time = time.time()
+
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            response = client.messages.create(
+                model=model,
+                max_tokens=SCREENING_MAX_TOKENS,
+                messages=[{"role": "user", "content": screening_prompt}],
+                tools=[
+                    {
+                        "type": "web_search_20250305",
+                        "name": "web_search",
+                        "max_uses": SCREENING_MAX_SEARCHES,
+                    }
+                ],
+            )
+
+            text_parts = []
+            search_count = 0
+            for block in response.content:
+                if block.type == "text":
+                    text_parts.append(block.text)
+                elif block.type == "web_search_tool_result":
+                    search_count += 1
+            text = "\n".join(text_parts).strip()
+            usage = response.usage
+
+            # Parse YES/NO from first line
+            first_line = text.split("\n")[0].strip().upper() if text else ""
+            has_material = first_line.startswith("YES")
+
+            # Summary is everything after the first line, or the first line itself
+            lines = text.strip().split("\n")
+            summary = "\n".join(lines[1:]).strip() if len(lines) > 1 else text
+
+            return ScreeningResult(
+                holding_name=holding_name,
+                has_material=has_material,
+                summary=summary,
+                input_tokens=getattr(usage, "input_tokens", 0),
+                output_tokens=getattr(usage, "output_tokens", 0),
+                search_count=search_count,
+                cache_creation_input_tokens=getattr(usage, "cache_creation_input_tokens", 0),
+                cache_read_input_tokens=getattr(usage, "cache_read_input_tokens", 0),
+            )
+
+        except anthropic.RateLimitError:
+            if attempt < MAX_RETRIES:
+                wait = max(RETRY_DELAY * attempt, 60)
+                log.warning("Rate limited screening %s (attempt %d). Waiting %ds...", holding_name, attempt, wait)
+                time.sleep(wait)
+            else:
+                raise
+
+        except anthropic.APIError as e:
+            if "credit balance is too low" in str(e):
+                raise CreditExhaustedError(f"Credit balance too low. Last attempted: {holding_name}") from e
+            if attempt < MAX_RETRIES:
+                wait = RETRY_DELAY * attempt
+                log.warning("API error screening %s (attempt %d): %s. Retrying...", holding_name, attempt, e)
+                time.sleep(wait)
+            else:
+                raise
+
+    raise RuntimeError(f"Exhausted retries screening {holding_name}")
+
+
+# ---------------------------------------------------------------------------
+# Portfolio synthesis (single Sonnet call, no web search)
+# ---------------------------------------------------------------------------
+@dataclass
+class SynthesisResult:
+    """Result of a cross-portfolio synthesis call."""
+
+    text: str
+    input_tokens: int = 0
+    output_tokens: int = 0
+
+
+def generate_synthesis(
+    client: anthropic.Anthropic,
+    synthesis_prompt: str,
+    model: str = MODEL,
+) -> SynthesisResult:
+    """Generate cross-portfolio synthesis from selected events.
+
+    Single Sonnet call with no web search — purely analytical.
+    Returns markdown text identifying portfolio-level connections.
+    """
+    try:
+        response = client.messages.create(
+            model=model,
+            max_tokens=2048,
+            messages=[{"role": "user", "content": synthesis_prompt}],
+        )
+
+        text = ""
+        for block in response.content:
+            if block.type == "text":
+                text += block.text
+
+        usage = response.usage
+        return SynthesisResult(
+            text=text.strip(),
+            input_tokens=getattr(usage, "input_tokens", 0),
+            output_tokens=getattr(usage, "output_tokens", 0),
+        )
+
+    except Exception as e:
+        log.warning("Portfolio synthesis failed: %s", e)
+        return SynthesisResult(text="", input_tokens=0, output_tokens=0)

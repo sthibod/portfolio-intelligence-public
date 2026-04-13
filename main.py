@@ -31,12 +31,17 @@ from config_loader import (
     find_holdings,
     ASSET_TYPE_LABELS,
 )
-from query_builder import build_prompt, build_agent_system_prompt, get_search_category_names, SYSTEM_PROMPT
+from query_builder import build_prompt, build_agent_system_prompt, build_screening_prompt, build_synthesis_prompt, get_search_category_names, SYSTEM_PROMPT
 from research_client import (
     query_holding,
+    screen_holding,
+    generate_synthesis,
     summarize_for_memory,
     RawResponse,
+    ScreeningResult,
+    SynthesisResult,
     CreditExhaustedError,
+    SCREENING_MODEL,
 )
 from research_agent import research_holding, AgentBudget, AgentResult
 from batch_client import run_research_batch
@@ -152,6 +157,11 @@ class HoldingRunLog:
     agent_turns: int = 0
     agent_searches: int = 0
     agent_terminated_by: str = ""
+    # Token usage — screening pass (0 if screening skipped)
+    screening_input_tokens: int = 0
+    screening_output_tokens: int = 0
+    screening_searches: int = 0
+    screened_material: bool | None = None  # None if screening was skipped
 
 
 # ---------------------------------------------------------------------------
@@ -227,7 +237,14 @@ def save_run_summary(
     total_events = sum(h.candidate_event_count for h in processed)
     selected_events = sum(h.selected_event_count for h in processed)
 
-    # Token aggregates
+    # Token aggregates — screening (Haiku fast-pass)
+    screening_input = sum(h.screening_input_tokens for h in holding_logs)
+    screening_output = sum(h.screening_output_tokens for h in holding_logs)
+    screening_searches = sum(h.screening_searches for h in holding_logs)
+    screened_material = sum(1 for h in holding_logs if h.screened_material is True)
+    screened_skip = sum(1 for h in holding_logs if h.screened_material is False)
+
+    # Token aggregates — triage (Sonnet research)
     triage_input = sum(h.input_tokens for h in holding_logs)
     triage_output = sum(h.output_tokens for h in holding_logs)
     triage_cache_create = sum(h.cache_creation_input_tokens for h in holding_logs)
@@ -240,17 +257,27 @@ def save_run_summary(
     agent_cache_read = sum(h.agent_cache_read_input_tokens for h in holding_logs)
     agent_searches = sum(h.agent_searches for h in holding_logs)
 
-    total_tokens = triage_input + triage_output + agent_input + agent_output
-    total_searches = triage_searches + agent_searches
+    total_tokens = triage_input + triage_output + agent_input + agent_output + screening_input + screening_output
+    total_searches = triage_searches + agent_searches + screening_searches
 
-    # Cost estimate using shared helper
-    all_input = triage_input + agent_input
-    all_output = triage_output + agent_output
-    all_cache_create = triage_cache_create + agent_cache_create
-    all_cache_read = triage_cache_read + agent_cache_read
-    estimated_cost = estimate_token_cost(
-        all_input, all_output, all_cache_create, all_cache_read, total_searches
+    # Cost estimate — Sonnet (triage + agent) via shared helper
+    sonnet_input = triage_input + agent_input
+    sonnet_output = triage_output + agent_output
+    sonnet_cache_create = triage_cache_create + agent_cache_create
+    sonnet_cache_read = triage_cache_read + agent_cache_read
+    sonnet_searches = triage_searches + agent_searches
+    sonnet_cost = estimate_token_cost(
+        sonnet_input, sonnet_output, sonnet_cache_create, sonnet_cache_read, sonnet_searches
     )
+
+    # Cost estimate — Haiku screening (different pricing: $0.80/$4.00 per 1M)
+    screening_cost = (
+        screening_input * 0.80 / 1_000_000
+        + screening_output * 4.0 / 1_000_000
+        + screening_searches * 0.01
+    )
+
+    estimated_cost = sonnet_cost + screening_cost
     budget_used_pct = (estimated_cost / max_run_cost * 100) if max_run_cost > 0 else 0
 
     # Dedup aggregates
@@ -272,6 +299,13 @@ def save_run_summary(
         "events_selected": selected_events,
         "events_suppressed": total_events - selected_events,
         "dedup_totals": dedup_totals,
+        # Screening stats
+        "screening_input_tokens": screening_input,
+        "screening_output_tokens": screening_output,
+        "screening_searches": screening_searches,
+        "screening_cost_usd": round(screening_cost, 4),
+        "screened_material": screened_material,
+        "screened_skipped": screened_skip,
         # Token & cost tracking
         "triage_input_tokens": triage_input,
         "triage_output_tokens": triage_output,
@@ -303,6 +337,10 @@ def save_run_summary(
                 "dedup_decisions": h.memory_dedup_decisions,
                 "error": h.error,
                 "duration_seconds": h.duration_seconds,
+                "screened_material": h.screened_material,
+                "screening_input_tokens": h.screening_input_tokens,
+                "screening_output_tokens": h.screening_output_tokens,
+                "screening_searches": h.screening_searches,
                 "input_tokens": h.input_tokens,
                 "output_tokens": h.output_tokens,
                 "cache_creation_input_tokens": h.cache_creation_input_tokens,
@@ -331,14 +369,18 @@ def save_run_summary(
     log.info("  With updates:   %d", len(with_updates))
     log.info("  No material:    %d", len([h for h in processed if h.no_material]))
     log.info("  Failed:         %d", len(failed))
+    if screened_material or screened_skip:
+        log.info("  Screening:      %d material, %d skipped", screened_material, screened_skip)
     log.info("  Events found:   %d", total_events)
     log.info("  Events selected:%d", selected_events)
     log.info("  Duration:       %.1fs", duration)
+    if screening_input or screening_output:
+        log.info("  Tokens (screen): %dK in / %dK out ($%.4f)", screening_input // 1000, screening_output // 1000, screening_cost)
     log.info("  Tokens (triage): %dK in / %dK out", triage_input // 1000, triage_output // 1000)
     log.info("  Tokens (agent):  %dK in / %dK out", agent_input // 1000, agent_output // 1000)
-    log.info("  Web searches:    %d (triage: %d, agent: %d)", total_searches, triage_searches, agent_searches)
+    log.info("  Web searches:    %d (screen: %d, triage: %d, agent: %d)", total_searches, screening_searches, triage_searches, agent_searches)
     log.info("  Est. cost:       $%.2f (%.1f%% of $%.0f budget)", estimated_cost, budget_used_pct, max_run_cost)
-    log.info("    Token cost:    $%.2f  |  Search cost: $%.2f", input_cost + output_cost + cache_create_delta + cache_read_delta, search_cost)
+    log.info("    Sonnet:        $%.2f  |  Screening: $%.4f", sonnet_cost, screening_cost)
     if failed:
         log.warning("  Failed holdings: %s", ", ".join(h.holding_id for h in failed))
     if credit_exhausted:
@@ -427,6 +469,16 @@ def main():
         type=float,
         default=None,
         help="Max run cost in USD (overrides MAX_RUN_COST_USD env var, default: 80)",
+    )
+    parser.add_argument(
+        "--no-screening",
+        action="store_true",
+        help="Skip Haiku screening phase — use Sonnet for all holdings directly",
+    )
+    parser.add_argument(
+        "--no-synthesis",
+        action="store_true",
+        help="Skip cross-portfolio synthesis in executive summary",
     )
     args = parser.parse_args()
 
@@ -575,6 +627,78 @@ def main():
 
     credit_exhausted = False
 
+    # -----------------------------------------------------------------------
+    # Phase 4a: Haiku screening (skip holdings with no material developments)
+    # -----------------------------------------------------------------------
+    screening_summaries: dict[str, str] = {}  # holding_id -> screening summary
+    screening_logs: list[HoldingRunLog] = []
+
+    if not args.no_screening and not args.resume:
+        log.info("SCREENING PHASE: Running Haiku fast-pass on %d holdings...", len(configs))
+        screened_configs = []
+        skipped_count = 0
+
+        for i, config in enumerate(configs, 1):
+            if config.holding_id in completed_holdings:
+                screened_configs.append(config)
+                continue
+
+            try:
+                screening_prompt = build_screening_prompt(config)
+                result = screen_holding(client, screening_prompt, config.holding_name)
+
+                # Record screening stats on a per-holding log
+                screen_log = HoldingRunLog(
+                    holding_id=config.holding_id,
+                    holding_name=config.holding_name,
+                    search_strategy=config.search_strategy,
+                )
+                screen_log.screening_input_tokens = result.input_tokens
+                screen_log.screening_output_tokens = result.output_tokens
+                screen_log.screening_searches = result.search_count
+                screen_log.screened_material = result.has_material
+                screening_logs.append(screen_log)
+
+                if result.has_material:
+                    log.info(
+                        "  [%d/%d] %s — YES (material found)",
+                        i, len(configs), config.holding_name,
+                    )
+                    screened_configs.append(config)
+                    screening_summaries[config.holding_id] = result.summary
+                else:
+                    log.info(
+                        "  [%d/%d] %s — NO (%s)",
+                        i, len(configs), config.holding_name,
+                        result.summary[:80] if result.summary else "no developments",
+                    )
+                    skipped_count += 1
+
+            except CreditExhaustedError:
+                log.error("Credits exhausted during screening. Proceeding with remaining holdings unscreened.")
+                credit_exhausted = True
+                # Add all remaining unscreened holdings
+                screened_configs.extend(configs[i:])
+                break
+
+            except Exception as e:
+                log.warning(
+                    "  [%d/%d] %s — screening failed (%s), including for safety",
+                    i, len(configs), config.holding_name, e,
+                )
+                screened_configs.append(config)
+
+            if i < len(configs):
+                time.sleep(INTER_CALL_DELAY)
+
+        log.info(
+            "Screening complete: %d material, %d skipped, %d total",
+            len(screened_configs), skipped_count, len(configs),
+        )
+        configs = screened_configs
+    elif args.no_screening:
+        log.info("Screening disabled (--no-screening). Processing all %d holdings.", len(configs))
+
     if args.batch and not args.resume:
         # ===================================================================
         # Phase 4 (BATCH MODE): Submit all holdings as one batch, then
@@ -603,6 +727,7 @@ def main():
             user_prompt = build_prompt(
                 config, prior_items=prior_items, active_triggers=active_trigs,
                 analyst_notes=holding_notes,
+                screening_context=screening_summaries.get(config.holding_id),
             )
             batch_requests.append({
                 "custom_id": config.holding_id,
@@ -835,6 +960,7 @@ def main():
                 user_prompt = build_prompt(
                     config, prior_items=prior_items, active_triggers=active_trigs,
                     analyst_notes=holding_notes,
+                    screening_context=screening_summaries.get(config.holding_id),
                 )
 
                 # Step C: Call Claude
@@ -1652,7 +1778,25 @@ def main():
         results, total_holdings, all_pending, skipped_followups,
         suppressed_actions=suppressed_actions,
     )
-    exec_summary = compile_executive_summary(results, total_holdings)
+    # Cross-portfolio synthesis
+    synthesis_text = None
+    if not args.no_synthesis and all_selected_events and len(results) > 1:
+        log.info("Generating cross-portfolio synthesis...")
+        holding_names = {c.holding_id: c.holding_name for c in configs}
+        synth_prompt = build_synthesis_prompt(all_selected_events, holding_names)
+        synth_result = generate_synthesis(client, synth_prompt)
+        if synth_result.text:
+            synthesis_text = synth_result.text
+            log.info(
+                "Synthesis complete (%d tokens in, %d out)",
+                synth_result.input_tokens, synth_result.output_tokens,
+            )
+        else:
+            log.info("Synthesis returned empty — skipping Portfolio Connections section.")
+    elif args.no_synthesis:
+        log.info("Synthesis disabled (--no-synthesis).")
+
+    exec_summary = compile_executive_summary(results, total_holdings, synthesis=synthesis_text)
 
     # -----------------------------------------------------------------------
     # Phase 6: Save run artifacts
@@ -1666,6 +1810,25 @@ def main():
         f.write(team_memo)
     with open(os.path.join(run_dir, "executive_summary.md"), "w", encoding="utf-8") as f:
         f.write(exec_summary)
+
+    # Merge screening stats into holding logs
+    if screening_logs:
+        screening_by_id = {sl.holding_id: sl for sl in screening_logs}
+        processed_ids = {hl.holding_id for hl in holding_logs}
+        # Merge screening fields into existing holding logs
+        for hl in holding_logs:
+            sl = screening_by_id.get(hl.holding_id)
+            if sl:
+                hl.screening_input_tokens = sl.screening_input_tokens
+                hl.screening_output_tokens = sl.screening_output_tokens
+                hl.screening_searches = sl.screening_searches
+                hl.screened_material = sl.screened_material
+        # Add screening-only logs for holdings that were screened out (no main processing)
+        for sl in screening_logs:
+            if sl.holding_id not in processed_ids:
+                sl.no_material = True
+                sl.start_time = sl.end_time = datetime.now().isoformat()
+                holding_logs.append(sl)
 
     # Run summary (must happen before PDF generation so report data is available)
     run_duration = time.time() - run_start
