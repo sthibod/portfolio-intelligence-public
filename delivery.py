@@ -184,8 +184,8 @@ def generate_run_report(summary: dict) -> tuple[str, bytes]:
         <h3 {h3s}>Timing</h3>
         <table {ts}>
           <tr><td {th}>Avg per Holding</td><td {td_r}>{avg_time:.0f}s</td></tr>
-          <tr><td {th}>Slowest</td><td {td_r}>{slowest["holding_name"] if slowest else "N/A"} ({slowest["duration_seconds"]:.0f}s)</td></tr>
-          <tr><td {th}>Fastest</td><td {td_r}>{fastest["holding_name"] if fastest else "N/A"} ({fastest["duration_seconds"]:.0f}s)</td></tr>
+          <tr><td {th}>Slowest</td><td {td_r}>{f'{slowest["holding_name"]} ({slowest["duration_seconds"]:.0f}s)' if slowest else "N/A"}</td></tr>
+          <tr><td {th}>Fastest</td><td {td_r}>{f'{fastest["holding_name"]} ({fastest["duration_seconds"]:.0f}s)' if fastest else "N/A"}</td></tr>
         </table>
       </div>
 
@@ -203,8 +203,6 @@ def generate_run_report(summary: dict) -> tuple[str, bytes]:
           <tr><td {th}>Token Cost</td><td {td_r}>${token_cost:.2f}</td></tr>
           <tr><td {th}>Search Cost</td><td {td_r}>${search_cost:.2f}</td></tr>
           <tr style="font-weight:600;"><td {th}>Total Cost</td><td {td_r}>${est_cost:.2f}</td></tr>
-          <tr><td {th}>Budget Used</td><td {td_r}>{budget_pct:.1f}% of ${max_budget:.0f}</td></tr>
-          <tr><td {th}>Budget Remaining</td><td {td_r}>${max_budget - est_cost:.2f}</td></tr>
         </table>
       </div>
     </div>

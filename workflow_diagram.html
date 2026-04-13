@@ -164,6 +164,9 @@
   .phase-memory .step-number { background: #7c3aed; }
   .phase-memory h3 .icon { background: #f5f3ff; color: #7c3aed; }
 
+  .phase-screening .step-number { background: #e11d48; }
+  .phase-screening h3 .icon { background: #fff1f2; color: #e11d48; }
+
   .phase-research .step-number { background: #059669; }
   .phase-research h3 .icon { background: #ecfdf5; color: #059669; }
 
@@ -172,6 +175,12 @@
 
   .phase-output .step-number { background: #d97706; }
   .phase-output h3 .icon { background: #fffbeb; color: #d97706; }
+
+  .phase-synthesis .step-number { background: #8b5cf6; }
+  .phase-synthesis h3 .icon { background: #f5f3ff; color: #8b5cf6; }
+
+  .phase-report .step-number { background: #6366f1; }
+  .phase-report h3 .icon { background: #eef2ff; color: #6366f1; }
 
   .phase-deliver .step-number { background: #dc2626; }
   .phase-deliver h3 .icon { background: #fef2f2; color: #dc2626; }
@@ -224,6 +233,21 @@
     margin: 4px 0;
   }
 
+  /* Screening badge */
+  .screening-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff1f2;
+    border: 1px dashed #fda4af;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #be123c;
+    font-weight: 600;
+    margin: 4px 0;
+  }
+
   /* Budget table */
   .budget-table {
     margin: 8px 0;
@@ -259,7 +283,7 @@
 
   <div class="header">
     <h1>Weekly Portfolio Intelligence Memo</h1>
-    <p>Hybrid triage + agent architecture &mdash; from portfolio data to delivered intelligence, with multi-turn deep research and analyst feedback loops</p>
+    <p>Screening + triage + agent architecture &mdash; from portfolio data to delivered intelligence, with Haiku pre-screening, multi-turn deep research, cross-portfolio synthesis, and analyst feedback loops</p>
   </div>
 
   <div class="flow">
@@ -301,14 +325,40 @@
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 3: Triage Research -->
-    <div class="step phase-research">
+    <!-- Step 3: Haiku Screening -->
+    <div class="step phase-screening">
       <div class="step-number">STEP 3</div>
-      <h3><span class="icon">&#128270;</span> Triage Pass &mdash; Single-Shot Research</h3>
+      <h3><span class="icon">&#9889;</span> Haiku Screening &mdash; Fast Materiality Filter</h3>
+      <div class="details">
+        <ul>
+          <li><strong>Model:</strong> <span class="tech">Claude Haiku 4.5</span> &mdash; rapid, low-cost pre-screen of all holdings</li>
+          <li>Each holding gets a lightweight screening prompt: company name, search terms, and a YES/NO materiality question</li>
+          <li>Haiku uses <span class="tech">web_search</span> (up to 3 searches per holding) to check for recent material developments</li>
+          <li>Response parsed for YES (material &mdash; advance to triage) or NO (skip &mdash; no material developments found)</li>
+          <li>Holdings that pass screening also receive a brief summary, injected as context into the triage prompt</li>
+          <li>Typical result: ~60% of holdings screened out, saving ~60% of Sonnet triage costs</li>
+          <li>Skippable via <code>--no-screening</code> flag</li>
+          <li><strong>Modules:</strong> <span class="tech">query_builder.py</span> <span class="tech">research_client.py</span></li>
+        </ul>
+        <div class="screening-badge">
+          &#9889; Gate: only holdings with YES verdicts proceed to Sonnet triage &mdash; ~$3.50 screening cost replaces ~$10+ in unnecessary triage
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div>
+      <div class="label">material holdings only</div>
+    </div>
+
+    <!-- Step 4: Triage Research -->
+    <div class="step phase-research">
+      <div class="step-number">STEP 4</div>
+      <h3><span class="icon">&#128270;</span> Research Pass &mdash; Single-Shot Analysis</h3>
       <div class="details">
         <ul>
           <li><strong>Strategy routing:</strong> each holding's <code>search_strategy</code> selects a prompt profile (public_equity, fund, private_company, special_situation, etf)</li>
           <li>Prompt assembled from HoldingConfig: search terms, exclude terms, key people, event priorities, source domains</li>
+          <li>Screening summary (from Step 3) injected as additional context when available</li>
           <li>Prior analyst notes from action feedback injected into prompt context</li>
           <li>Active watch triggers injected for holdings with due monitoring items</li>
           <li><strong>Batch mode:</strong> submit all holdings as a <span class="tech">Claude Batch API</span> request (50% cheaper, avoids rate limits)</li>
@@ -327,9 +377,9 @@
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 3.5: Agent Deep-Dive -->
+    <!-- Step 5: Agent Deep-Dive -->
     <div class="step phase-agent">
-      <div class="step-number">STEP 3.5</div>
+      <div class="step-number">STEP 5</div>
       <h3><span class="icon">&#129302;</span> Agent Deep-Dive &mdash; Multi-Turn Research</h3>
       <div class="details">
         <ul>
@@ -358,7 +408,6 @@
         <ul style="margin-top: 6px;">
           <li><strong>Run-level cost cap:</strong> <code>MAX_RUN_COST_USD</code> env var (default $80) &mdash; stops agent phase when budget exhausted</li>
           <li>Agent results replace triage results (deeper research takes precedence)</li>
-          <li><strong>Compare mode</strong> (<code>--compare-mode</code>): saves both triage and agent output side-by-side in <span class="tech">agent_comparison/</span></li>
           <li><strong>Rollback:</strong> <code>--no-agent</code> flag skips this phase entirely, runs classic pipeline</li>
         </ul>
         <div class="agent-badge">
@@ -372,13 +421,13 @@
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 4: Event Selection -->
+    <!-- Step 6: Event Selection -->
     <div class="step phase-research">
-      <div class="step-number">STEP 4</div>
+      <div class="step-number">STEP 6</div>
       <h3><span class="icon">&#9878;</span> Event Selection &amp; Dedup</h3>
       <div class="details">
         <ul>
-          <li>Classify each structured event against event memory (fingerprint match: MD5 of holding + type + title + date bucket)</li>
+          <li>Classify each structured event against event memory (story_key match: holding + type + story_anchor + period_key)</li>
           <li>Classification: <strong>new</strong> (include), <strong>duplicate</strong> (suppress), <strong>update</strong> (include), <strong>escalation</strong> (always include)</li>
           <li>Apply deterministic inclusion rules: materiality &ge; 0.4, confidence &ge; 0.3</li>
           <li>Always include priority event types (litigation, regulatory, exec changes)</li>
@@ -391,10 +440,10 @@
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 4d: Follow-up Resolution -->
+    <!-- Step 6d: Follow-up Resolution -->
     <div class="step phase-research">
-      <div class="step-number">STEP 4d</div>
-      <h3><span class="icon">&#128269;</span> Follow-Up Resolution (Legacy Second Pass)</h3>
+      <div class="step-number">STEP 6d</div>
+      <h3><span class="icon">&#128269;</span> Follow-Up Resolution (Second Pass)</h3>
       <div class="details">
         <ul>
           <li>Scan selected events for machine-resolvable action items (exclude human-only: "contact GP", "schedule call", etc.)</li>
@@ -402,7 +451,7 @@
           <li>Cap at <code>--max-followups</code> (default 15); unresolved overflow listed in memo</li>
           <li>For each queued item: targeted web search via <span class="tech">Claude Sonnet</span> to resolve the question</li>
           <li>Append resolution as <code>### Follow-Up</code> section in holding's markdown</li>
-          <li><em>Note: most follow-ups are now resolved inline by the agent in Step 3.5; this phase catches any remaining items</em></li>
+          <li><em>Note: most follow-ups are now resolved inline by the agent in Step 5; this phase catches any remaining items</em></li>
           <li><strong>Module:</strong> <span class="tech">main.py</span> (Phase 4d)</li>
         </ul>
       </div>
@@ -410,10 +459,10 @@
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 5: Compile (split) -->
+    <!-- Step 7: Compile (split) -->
     <div class="split-row">
       <div class="step phase-output">
-        <div class="step-number">STEP 5a</div>
+        <div class="step-number">STEP 7a</div>
         <h3><span class="icon">&#128203;</span> Executive Summary</h3>
         <div class="details">
           <ul>
@@ -425,7 +474,7 @@
         </div>
       </div>
       <div class="step phase-output">
-        <div class="step-number">STEP 5b</div>
+        <div class="step-number">STEP 7b</div>
         <h3><span class="icon">&#128209;</span> Investment Team Memo</h3>
         <div class="details">
           <ul>
@@ -445,9 +494,27 @@
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 6: Action Feedback -->
+    <!-- Step 7c: Cross-Portfolio Synthesis -->
+    <div class="step phase-synthesis">
+      <div class="step-number">STEP 7c</div>
+      <h3><span class="icon">&#128279;</span> Cross-Portfolio Synthesis</h3>
+      <div class="details">
+        <ul>
+          <li><strong>Model:</strong> <span class="tech">Claude Sonnet 4.6</span> &mdash; analyzes all selected events across the full portfolio</li>
+          <li>Identifies shared exposures, contradictory signals, and portfolio-level risk concentrations</li>
+          <li>Does NOT restate individual holding developments &mdash; only cross-cutting connections</li>
+          <li>Output injected as <strong>Portfolio Connections</strong> section in the executive summary</li>
+          <li>Skippable via <code>--no-synthesis</code> flag</li>
+          <li><strong>Modules:</strong> <span class="tech">query_builder.py</span> <span class="tech">research_client.py</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div></div>
+
+    <!-- Step 8: Action Feedback -->
     <div class="step phase-feedback">
-      <div class="step-number">STEP 6</div>
+      <div class="step-number">STEP 8</div>
       <h3><span class="icon">&#128221;</span> Generate Action Items Checklist</h3>
       <div class="details">
         <ul>
@@ -468,9 +535,9 @@
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 7: Memory update -->
+    <!-- Step 9: Memory update -->
     <div class="step phase-memory">
-      <div class="step-number">STEP 7</div>
+      <div class="step-number">STEP 9</div>
       <h3><span class="icon">&#128190;</span> Update &amp; Persist Memory</h3>
       <div class="details">
         <ul>
@@ -488,19 +555,40 @@
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 8: Deliver -->
+    <!-- Step 10: Pipeline Report -->
+    <div class="step phase-report">
+      <div class="step-number">STEP 10</div>
+      <h3><span class="icon">&#128202;</span> Pipeline Performance Report</h3>
+      <div class="details">
+        <ul>
+          <li>Generates a compact HTML/PDF performance report from the run summary</li>
+          <li><strong>Run overview:</strong> holdings processed, with updates, no material, failed</li>
+          <li><strong>Event intelligence:</strong> events found/selected, suppressed (dedup), new/dup/update/escalation breakdown</li>
+          <li><strong>Timing:</strong> average per holding, slowest, fastest</li>
+          <li><strong>Cost breakdown:</strong> token cost (Sonnet + Haiku), search cost, total cost</li>
+          <li><strong>Warning banners:</strong> credit exhaustion, agent budget caps, high budget usage</li>
+          <li><strong>Failures table:</strong> per-holding errors with error messages</li>
+          <li>Report PDF attached to delivery email alongside memos</li>
+          <li>Run data persisted in <span class="tech">runs/{timestamp}/run_log.json</span> for historical analysis</li>
+          <li><strong>Module:</strong> <span class="tech">delivery.py</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="line"></div><div class="head"></div></div>
+
+    <!-- Step 11: Deliver -->
     <div class="step phase-deliver">
-      <div class="step-number">STEP 8</div>
+      <div class="step-number">STEP 11</div>
       <h3><span class="icon">&#128232;</span> Deliver, Archive &amp; Log</h3>
       <div class="details">
         <ul>
           <li>Generate PDFs from both memos via <span class="tech">WeasyPrint</span></li>
-          <li>Email PDFs to recipients via <span class="tech">SMTP (Office 365)</span></li>
+          <li>Email PDFs + pipeline report to recipients via <span class="tech">SMTP (SMTP2GO)</span></li>
           <li>Write run artifacts to <span class="tech">runs/{timestamp}/</span>: raw responses (triage + agent), parsed events, selected events, PDFs, xlsx, run log</li>
-          <li>Agent comparison files saved to <span class="tech">agent_comparison/</span> when <code>--compare-mode</code> is active</li>
           <li>Structured run summary: success/failure counts, event stats, agent metrics (turns, searches, termination reason), per-holding logs</li>
           <li>Supports <code>--resume {run_dir}</code> to continue interrupted runs</li>
-          <li>Automated via <span class="tech">GitHub Actions</span> &mdash; every Friday at 6:00 AM ET</li>
+          <li>Automated via <span class="tech">GitHub Actions</span> &mdash; manual dispatch or scheduled</li>
           <li><strong>Module:</strong> <span class="tech">delivery.py</span></li>
         </ul>
       </div>
@@ -512,7 +600,8 @@
   <div style="margin-top: 48px; text-align: center;">
     <div style="display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Python (12 modules)</span>
-      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Claude Sonnet 4.6</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Claude Haiku 4.5 (screening)</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Claude Sonnet 4.6 (triage + agent)</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Batch API (triage)</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Agent Loop (deep-dive)</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Web Search</span>
@@ -520,7 +609,7 @@
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Structured Events</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">WeasyPrint (PDF)</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">openpyxl (Excel)</span>
-      <span class="tech" style="padding: 6px 14px; font-size: 13px;">SMTP / Office 365</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">SMTP2GO</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">GitHub Actions</span>
     </div>
   </div>

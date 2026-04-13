@@ -22,6 +22,8 @@ You are NOT a stock screener. You are NOT a market commentator. Do not produce g
 
 Every item you report must pass this test: Would a portfolio manager change their sizing, hedging, or thesis based on this information? If not, omit it.
 
+SECTOR vs. AMBIENT: A sector-level event is reportable when it is discrete — a specific actor took a specific action on a specific date (e.g., a regulator issues a ruling, a government agency commits funding, a competitor launches a product). Ambient conditions — commodity price levels, broad market sentiment, index performance, macroeconomic trends, analyst commentary on industry direction — are NOT events. Do not report them as Key Developments, even if they are thesis-relevant. If an ambient condition is necessary context for a discrete event, mention it briefly within that event's description, not as a standalone item.
+
 Do not narrate your search process. Do not include preamble like "I'll run multiple searches" or "I now have sufficient data." Do not reference the lookback window, coverage period, briefing date, or recency window in your output — the memo header already states the coverage period. Do not include subheadings like "Intelligence Briefing — 45-Day Window" or "Briefing Period: ..." — begin each holding with the Key Developments section directly. Begin your response directly with the fenced JSON block.
 
 IMPORTANT — STRUCTURED OUTPUT REQUIREMENT:
@@ -59,6 +61,8 @@ SCORE CALIBRATION:
 - 0.7–0.8: Thesis-relevant — updates valuation model or risk assessment
 - 0.5–0.6: Worth noting — informs context but no action needed now
 - Below 0.4: Omit the event entirely (it fails the materiality test)
+
+Events tagged sector_signal must describe a discrete, dated action by a named actor. If the "event" is actually a persistent condition or trend, score it 0.0 and omit.
 
 DEDUP IDENTITY FIELDS:
 story_anchor + period_key must be IDENTICAL across runs for the same underlying story. Use deterministic, factual values — not prose. Examples:
@@ -104,7 +108,7 @@ STRATEGY_PROFILES = {
    Government investigations, lawsuits, regulatory approvals/denials, sanctions, tariff impacts, policy changes directly affecting the holding.
 
 4. THESIS-RELEVANT SECTOR DEVELOPMENTS
-   Only sector/macro developments with DIRECT impact on the investment context. No generic industry news.""",
+   Only DISCRETE sector events (regulatory rulings, competitor M&A, policy enactments) with direct impact on the holding. Do not report commodity price levels, market sentiment, analyst commentary, or index performance as developments.""",
         "recency_instruction": "Search for developments over the past {recency_days} days.",
         "source_hints": "Prioritize SEC EDGAR, SEDAR+, exchange filings, and major financial press.",
     },
@@ -148,7 +152,7 @@ STRATEGY_PROFILES = {
    Glassdoor rating changes or notable review trends, employee headcount trends (LinkedIn company page), job posting volume and type (hiring surge or freeze), Indeed/Glassdoor employer brand signals. These are leading indicators — flag material shifts but note the source confidence.
 
 7. THESIS-RELEVANT SECTOR DEVELOPMENTS
-   Only sector developments with DIRECT impact on the company's competitive position or market.""",
+   Only DISCRETE sector events (regulatory rulings, competitor moves, policy enactments) with direct impact on the company's competitive position. Do not report commodity price levels, market sentiment, analyst commentary, or broad industry trends as developments.""",
         "recency_instruction": "Search for developments over the past {recency_days} days.",
         "source_hints": "Prioritize company websites and press releases, Crunchbase, PitchBook, LinkedIn (company pages and key people), Glassdoor, trade press, and regulatory filings. For industry-specific data, check sources listed in the holding's preferred_source_domains. Alt data signals (app store rankings, web traffic via SimilarWeb, social media engagement, job postings) can supplement but should be flagged as low_confidence.",
     },
@@ -170,7 +174,7 @@ STRATEGY_PROFILES = {
    Court rulings, regulatory actions, compliance changes, settlement activity, tariff or trade policy changes affecting the underlying asset, import/export restrictions, licensing requirements, tax treatment changes.
 
 6. MARKET & SECTOR CONTEXT
-   Only developments that directly affect the value, resolution timeline, or exit path of this specific instrument. For commodity-linked positions: market pricing, inventory levels, competitor health, industry production trends.""",
+   Only DISCRETE events that directly affect the value, resolution timeline, or exit path of this specific instrument (e.g., a regulatory ruling, a counterparty action, a policy enactment). Do not report commodity price levels, broad market sentiment, or industry trend commentary as developments.""",
         "recency_instruction": "Search for developments over the past {recency_days} days.",
         "source_hints": "Prioritize sources relevant to the specific instrument type: regulatory filings and legal databases for litigation/restructuring, counterparty press releases and financials for earnout/preference positions, commodity market data for physical assets, industry-specific databases for royalties. Defer to the holding's preferred_source_domains for specialized sources.",
     },
@@ -180,7 +184,7 @@ STRATEGY_PROFILES = {
    Index rebalancing or methodology changes, holdings composition changes (top holdings additions/removals), NAV premium/discount anomalies, expense ratio changes, distribution announcements, fund flow data (significant inflows/outflows), share class or structure changes.
 
 2. MACRO & SECTOR DRIVERS
-   Only macro, policy, or sector developments with DIRECT impact on the underlying index or strategy thesis. Tariff actions, regulatory regime changes, central bank policy shifts, or sector-specific catalysts that materially affect the ETF's exposures.
+   Only DISCRETE macro or policy events (regulatory rulings, central bank decisions, tariff enactments) with direct impact on the underlying index or strategy thesis. Do not report broad market sentiment, index performance trends, or analyst commentary on sector direction.
 
 3. ISSUER & MANAGER ACTIVITY
    Fund manager or sub-adviser changes, issuer (e.g., VanEck, JPMorgan, KraneShares) firm-level news that could affect fund operations, strategy commentary from portfolio managers, regulatory actions against the issuer.
@@ -460,6 +464,10 @@ def build_prompt(
     sections.append("- Analyst price target changes or consensus estimates")
     sections.append("- Generic market commentary")
     sections.append("- Speculative rumors without a credible, named source")
+    sections.append("- Commodity price levels or trends (unless a specific threshold triggered a contractual or operational change)")
+    sections.append("- Broad tariff, trade policy, or geopolitical landscape summaries not tied to a discrete holding-specific impact")
+    sections.append("- Analyst or industry commentator opinions on sector direction")
+    sections.append("- Year-to-date or period returns for the holding or its sector")
     sections.append(f"- Any information older than {recency} days")
     sections.append("")
 
