@@ -115,7 +115,7 @@
           "litigation",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -280,7 +280,7 @@
           "litigation",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -429,7 +429,7 @@
           "regulatory_action",
           "m_and_a"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -560,7 +560,7 @@
           "litigation",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -732,7 +732,7 @@
         "secondary_event_types": [
           "regulatory_action"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -892,7 +892,7 @@
         "secondary_event_types": [
           "operational_update"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -1019,7 +1019,7 @@
           "litigation",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -1178,7 +1178,7 @@
           "litigation",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -1351,7 +1351,7 @@
           "litigation",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -1537,7 +1537,7 @@
           "sector_signal",
           "regulatory_action"
         ],
-        "recency_days": 21,
+        "recency_days": 10,
         "memory_days": 45
       },
       "key_people": [
@@ -1699,7 +1699,7 @@
           "sector_signal",
           "regulatory_action"
         ],
-        "recency_days": 21,
+        "recency_days": 10,
         "memory_days": 45
       },
       "key_people": [
@@ -1876,7 +1876,7 @@
           "sector_signal",
           "regulatory_action"
         ],
-        "recency_days": 21,
+        "recency_days": 10,
         "memory_days": 45
       },
       "key_people": [
@@ -2043,7 +2043,7 @@
           "sector_signal",
           "regulatory_action"
         ],
-        "recency_days": 21,
+        "recency_days": 10,
         "memory_days": 45
       },
       "key_people": [
@@ -2171,7 +2171,7 @@
           "sector_signal",
           "regulatory_action"
         ],
-        "recency_days": 21,
+        "recency_days": 10,
         "memory_days": 45
       },
       "key_people": [
@@ -2313,7 +2313,7 @@
           "sector_signal",
           "regulatory_action"
         ],
-        "recency_days": 21,
+        "recency_days": 10,
         "memory_days": 45
       },
       "key_people": [
@@ -2484,7 +2484,7 @@
           "sector_signal",
           "regulatory_action"
         ],
-        "recency_days": 21,
+        "recency_days": 10,
         "memory_days": 45
       },
       "key_people": [
@@ -2652,7 +2652,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -2795,7 +2795,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -2943,7 +2943,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -3093,7 +3093,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -3248,7 +3248,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -3422,7 +3422,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -3567,7 +3567,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -3707,7 +3707,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -3850,7 +3850,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -4001,7 +4001,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -4150,7 +4150,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -4300,7 +4300,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -4455,7 +4455,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -4602,7 +4602,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -4767,7 +4767,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -4914,7 +4914,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -5066,7 +5066,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -5220,7 +5220,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -5390,7 +5390,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -5546,7 +5546,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -5710,7 +5710,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -5857,7 +5857,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -6005,7 +6005,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -6141,7 +6141,7 @@
           "executive_change",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30,
         "community_monitoring": {
           "platforms": [
@@ -6366,7 +6366,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -6534,7 +6534,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -6706,7 +6706,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -6877,7 +6877,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -7037,7 +7037,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -7192,7 +7192,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -7337,7 +7337,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -7486,7 +7486,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -7662,7 +7662,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -7838,7 +7838,7 @@
           "sector_signal",
           "strategy_shift"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -8010,7 +8010,7 @@
           "executive_change",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -8209,7 +8209,7 @@
           "executive_change",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -8379,7 +8379,7 @@
           "executive_change",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -8540,7 +8540,7 @@
           "executive_change",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -8719,7 +8719,7 @@
           "valuation_mark",
           "sector_signal"
         ],
-        "recency_days": 30,
+        "recency_days": 10,
         "memory_days": 60
       },
       "key_people": [
@@ -8877,7 +8877,7 @@
           "executive_change",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [
@@ -9054,7 +9054,7 @@
           "executive_change",
           "sector_signal"
         ],
-        "recency_days": 14,
+        "recency_days": 10,
         "memory_days": 30
       },
       "key_people": [

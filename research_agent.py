@@ -46,13 +46,19 @@ class AgentBudget:
 
     @classmethod
     def from_priority(cls, priority_tier: str) -> "AgentBudget":
-        """Create a budget based on holding priority tier."""
+        """Create a budget based on holding priority tier.
+
+        Token budgets sized for server-side web_search: each search injects
+        ~25-30K tokens of page content, so max_input_tokens ≈ prompt overhead
+        + (max_searches * 30K).  max_uses on web_search tool enforces the
+        search cap at the API level.
+        """
         if priority_tier == "high":
-            return cls(max_turns=12, max_input_tokens=120_000, max_searches=12, timeout_seconds=240.0)
+            return cls(max_turns=12, max_input_tokens=400_000, max_searches=12, timeout_seconds=240.0)
         elif priority_tier == "low":
-            return cls(max_turns=5, max_input_tokens=40_000, max_searches=5, timeout_seconds=120.0)
+            return cls(max_turns=5, max_input_tokens=175_000, max_searches=5, timeout_seconds=120.0)
         else:  # medium (default)
-            return cls(max_turns=8, max_input_tokens=80_000, max_searches=8, timeout_seconds=180.0)
+            return cls(max_turns=8, max_input_tokens=275_000, max_searches=8, timeout_seconds=180.0)
 
 
 @dataclass
@@ -272,9 +278,9 @@ def research_holding(
     result = AgentResult(raw_text="", model=MODEL)
     start_time = time.time()
 
-    # Tools: web_search (server-side) + our custom tools
+    # Tools: web_search (server-side, capped by max_uses) + our custom tools
     tools = [
-        {"type": "web_search_20250305", "name": "web_search"},
+        {"type": "web_search_20250305", "name": "web_search", "max_uses": budget.max_searches},
         SEC_EDGAR_TOOL,
         COMPLETENESS_TOOL,
     ]
