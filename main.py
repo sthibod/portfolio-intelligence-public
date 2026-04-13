@@ -320,7 +320,7 @@ def save_run_summary(
         "total_tokens": total_tokens,
         "total_searches": total_searches,
         "estimated_cost_usd": round(estimated_cost, 2),
-        "search_cost_usd": round(search_cost, 2),
+        "search_cost_usd": round(total_searches * 0.01, 2),
         "max_run_cost_usd": max_run_cost,
         "budget_used_pct": round(budget_used_pct, 1),
         "credit_exhausted": credit_exhausted,
@@ -670,7 +670,7 @@ def main():
                     log.info(
                         "  [%d/%d] %s — NO (%s)",
                         i, len(configs), config.holding_name,
-                        result.summary[:80] if result.summary else "no developments",
+                        result.summary.replace("\n", " ")[:80] if result.summary else "no developments",
                     )
                     skipped_count += 1
 

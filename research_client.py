@@ -270,13 +270,24 @@ def screen_holding(
             text = "\n".join(text_parts).strip()
             usage = response.usage
 
-            # Parse YES/NO from first line
-            first_line = text.split("\n")[0].strip().upper() if text else ""
-            has_material = first_line.startswith("YES")
-
-            # Summary is everything after the first line, or the first line itself
+            # Parse YES/NO — scan lines for the first that starts with YES or NO
+            # (web search responses may have preamble text before the verdict)
             lines = text.strip().split("\n")
-            summary = "\n".join(lines[1:]).strip() if len(lines) > 1 else text
+            has_material = False
+            verdict_idx = 0
+            for idx, line in enumerate(lines):
+                stripped = line.strip().upper()
+                if stripped.startswith("YES"):
+                    has_material = True
+                    verdict_idx = idx
+                    break
+                elif stripped.startswith("NO"):
+                    has_material = False
+                    verdict_idx = idx
+                    break
+
+            # Summary is everything after the verdict line
+            summary = "\n".join(lines[verdict_idx + 1:]).strip() if verdict_idx < len(lines) - 1 else text
 
             return ScreeningResult(
                 holding_name=holding_name,
