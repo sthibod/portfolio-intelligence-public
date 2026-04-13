@@ -31,6 +31,12 @@ STAGE_LADDERS: dict[str, list[str]] = {
     "regulatory_action": ["investigation", "proposed", "filed", "ruling", "settled"],
 }
 
+# Event types that recur on a calendar cadence — period_key is required for
+# accurate dedup. Without it, Q1 and Q2 of the same story hash identically.
+PERIODIC_EVENT_TYPES: set[str] = {
+    "earnings", "dividend", "distribution", "quarterly_update", "annual_report",
+}
+
 
 # ---------------------------------------------------------------------------
 # Event fingerprinting — story-key based (primary) + legacy title hash (fallback)
@@ -154,12 +160,20 @@ def classify_event(
     # Primary: match by story_key (if event has anchor fields)
     has_anchor = bool(event.story_anchor)
     if has_anchor:
-        story_key = compute_story_key(
-            event.holding_id, event.event_type, event.story_anchor, event.period_key
-        )
-        for stored in holding_events:
-            if stored.get("story_key") == story_key:
-                return _classify_against_stored(event, stored)
+        # Periodic event types require period_key for accurate dedup —
+        # without it, distinct periods (Q1 vs Q2) hash identically.
+        if event.event_type in PERIODIC_EVENT_TYPES and not (event.period_key or "").strip():
+            log.warning(
+                "[%s] Periodic event type '%s' missing period_key — treating as new",
+                event.holding_id, event.event_type,
+            )
+        else:
+            story_key = compute_story_key(
+                event.holding_id, event.event_type, event.story_anchor, event.period_key
+            )
+            for stored in holding_events:
+                if stored.get("story_key") == story_key:
+                    return _classify_against_stored(event, stored)
 
     # Fallback: match by legacy fingerprint
     fingerprint = compute_fingerprint(
@@ -426,6 +440,33 @@ def add_watch_triggers(
             "status": "pending",
         })
         existing_descs.add(wt.description.lower())
+
+
+def match_triggers_to_events(
+    active_triggers: list[dict],
+    selected_events: list[StructuredEvent],
+) -> list[str]:
+    """Return trigger descriptions that are addressed by at least one selected event.
+
+    Uses fuzzy substring matching: a trigger is considered addressed if any
+    selected event's story_anchor or title contains a significant portion of
+    the trigger description (or vice versa).
+    """
+    addressed = []
+    for trig in active_triggers:
+        desc = trig.get("description", "").lower().strip()
+        if not desc:
+            continue
+        for ev in selected_events:
+            anchor = (ev.story_anchor or "").lower()
+            title = (ev.title or "").lower()
+            if (
+                (anchor and (anchor in desc or desc in anchor))
+                or (title and (desc in title or any(w in desc for w in title.split() if len(w) > 4)))
+            ):
+                addressed.append(trig["description"])
+                break
+    return addressed
 
 
 def resolve_triggers(triggers: dict, holding_id: str, trigger_descriptions: list[str]):

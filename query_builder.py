@@ -58,7 +58,7 @@ SCORE CALIBRATION:
 - 0.9–1.0: Position-altering — triggers immediate sizing, hedging, or thesis change
 - 0.7–0.8: Thesis-relevant — updates valuation model or risk assessment
 - 0.5–0.6: Worth noting — informs context but no action needed now
-- Below 0.5: Omit the event entirely (it fails the materiality test)
+- Below 0.4: Omit the event entirely (it fails the materiality test)
 
 DEDUP IDENTITY FIELDS:
 story_anchor + period_key must be IDENTICAL across runs for the same underlying story. Use deterministic, factual values — not prose. Examples:

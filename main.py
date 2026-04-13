@@ -58,6 +58,7 @@ from memory_manager import (
     get_all_pending_triggers,
     add_watch_triggers,
     resolve_triggers,
+    match_triggers_to_events,
     get_event_context_for_agent,
 )
 from event_selector import select_events, SelectionThresholds
@@ -183,6 +184,33 @@ def save_run_config(run_dir: str, args, total_holdings: int, thresholds: Selecti
         json.dump(config, f, indent=2)
 
 
+def estimate_token_cost(
+    input_tokens: int,
+    output_tokens: int,
+    cache_create_tokens: int = 0,
+    cache_read_tokens: int = 0,
+    search_count: int = 0,
+) -> float:
+    """Estimate USD cost from token counts using Claude Sonnet 4.6 pricing.
+
+    Pricing:
+        Base input:   $3.00 / M tokens
+        Cache write:  $3.75 / M tokens (25% surcharge on base)
+        Cache read:   $0.30 / M tokens (90% discount on base)
+        Output:       $15.00 / M tokens
+        Web search:   $10.00 / 1,000 searches ($0.01 each)
+
+    input_tokens is the total including cache hits/misses. Cache tokens are
+    a subset, so we compute the cost adjustment rather than adding on top.
+    """
+    input_cost = input_tokens * 3.0 / 1_000_000
+    output_cost = output_tokens * 15.0 / 1_000_000
+    cache_create_delta = cache_create_tokens * (3.75 - 3.0) / 1_000_000
+    cache_read_delta = cache_read_tokens * (0.30 - 3.0) / 1_000_000
+    search_cost = search_count * 0.01
+    return input_cost + output_cost + cache_create_delta + cache_read_delta + search_cost
+
+
 def save_run_summary(
     run_dir: str,
     holding_logs: list[HoldingRunLog],
@@ -215,30 +243,14 @@ def save_run_summary(
     total_tokens = triage_input + triage_output + agent_input + agent_output
     total_searches = triage_searches + agent_searches
 
-    # Cost estimate — Claude Sonnet 4.6 pricing:
-    #   Base input:   $3.00 / M tokens
-    #   Cache write:  $3.75 / M tokens (25% surcharge on base)
-    #   Cache read:   $0.30 / M tokens (90% discount on base)
-    #   Output:       $15.00 / M tokens
-    #   Web search:   $10.00 / 1,000 searches ($0.01 each)
-    #
-    # Note: input_tokens from the API is the total including cache hits/misses.
-    # Cache tokens are a *subset* of input_tokens, so we compute the cost
-    # adjustment rather than adding on top.
+    # Cost estimate using shared helper
     all_input = triage_input + agent_input
     all_output = triage_output + agent_output
     all_cache_create = triage_cache_create + agent_cache_create
     all_cache_read = triage_cache_read + agent_cache_read
-    # Base cost for all tokens at standard rate
-    input_cost = all_input * 3.0 / 1_000_000
-    output_cost = all_output * 15.0 / 1_000_000
-    # Cache adjustment: cache_create tokens cost 25% more than base,
-    # cache_read tokens cost 90% less than base. Since we already charged
-    # them at base rate above, apply the delta.
-    cache_create_delta = all_cache_create * (3.75 - 3.0) / 1_000_000  # +$0.75/M
-    cache_read_delta = all_cache_read * (0.30 - 3.0) / 1_000_000      # -$2.70/M
-    search_cost = total_searches * 0.01
-    estimated_cost = input_cost + output_cost + cache_create_delta + cache_read_delta + search_cost
+    estimated_cost = estimate_token_cost(
+        all_input, all_output, all_cache_create, all_cache_read, total_searches
+    )
     budget_used_pct = (estimated_cost / max_run_cost * 100) if max_run_cost > 0 else 0
 
     # Dedup aggregates
@@ -491,7 +503,9 @@ def main():
     # -----------------------------------------------------------------------
     # Phase 2: Load memory systems
     # -----------------------------------------------------------------------
-    use_memory = not args.no_memory and not args.dry_run
+    read_memory = not args.no_memory
+    write_memory = not args.no_memory and not args.dry_run
+    use_memory = read_memory  # back-compat alias for read paths
 
     if args.reset_memory:
         for path in [LEGACY_MEMORY_FILE, EVENT_MEMORY_FILE, WATCH_TRIGGERS_FILE]:
@@ -505,7 +519,7 @@ def main():
     action_feedback = load_action_feedback(ACTION_FEEDBACK_FILE) if use_memory else {"last_updated": None, "items": {}}
 
     # If user has edited the xlsx, merge their feedback back
-    if use_memory and os.path.exists(ACTION_XLSX_FILE):
+    if write_memory and os.path.exists(ACTION_XLSX_FILE):
         user_edits = read_action_xlsx(ACTION_XLSX_FILE)
         if user_edits:
             for key, edits in user_edits.items():
@@ -688,7 +702,7 @@ def main():
 
                 markdown = parsed.markdown if parsed.markdown else raw.text
 
-                if selected or markdown:
+                if selected:
                     log.info(
                         "[BATCH] %s: %d/%d events selected",
                         config.holding_name, len(selected), len(parsed.events),
@@ -697,16 +711,28 @@ def main():
                     if label not in results:
                         results[label] = []
                     results[label].append(HoldingResult(config, selected, markdown))
+
+                    # Save selected events for resume
+                    sel_path = os.path.join(
+                        run_dir, "selected_events", f"{config.holding_id}.json"
+                    )
+                    os.makedirs(os.path.dirname(sel_path), exist_ok=True)
+                    with open(sel_path, "w", encoding="utf-8") as f:
+                        json.dump(
+                            [e.to_dict() for e in selected],
+                            f, indent=2, ensure_ascii=False,
+                        )
+
                     for ev in selected:
                         all_selected_events.append(ev.to_dict())
 
-                    if use_memory and selected:
+                    if write_memory and parsed.events:
                         _incl = {_event_cls_key(ev) for ev in selected}
                         update_event_memory(
-                            event_memory, config.holding_id, selected, classifications,
+                            event_memory, config.holding_id, parsed.events, classifications,
                             included_keys=_incl,
                         )
-                    if use_memory:
+                    if write_memory:
                         new_wt = []
                         for ev in selected:
                             new_wt.extend(ev.watch_triggers)
@@ -716,14 +742,15 @@ def main():
                                 config.holding_name, new_wt
                             )
                         active_trigs = prompt_map[holding_id]["active_trigs"]
-                        if active_trigs:
-                            resolve_triggers(
-                                watch_triggers, config.holding_id,
-                                [t["description"] for t in active_trigs]
-                            )
+                        if active_trigs and selected:
+                            addressed = match_triggers_to_events(active_trigs, selected)
+                            if addressed:
+                                resolve_triggers(
+                                    watch_triggers, config.holding_id, addressed
+                                )
 
                     # Memory summarization (synchronous — depends on result)
-                    if use_memory:
+                    if write_memory:
                         new_items = summarize_for_memory(
                             client, config.holding_name, markdown
                         )
@@ -858,6 +885,38 @@ def main():
                     for err in parsed.parse_errors:
                         log.warning("  Parse: %s", err)
 
+                # Retry once on JSON parse failure — ask model to fix its output
+                if parsed.needs_retry and not parsed.no_material:
+                    log.info("  JSON parse failed — retrying with format reminder")
+                    retry_prompt = (
+                        user_prompt
+                        + "\n\nIMPORTANT: Your previous response did not contain a valid ```json block. "
+                        "You MUST respond with a fenced ```json array of events followed by markdown."
+                    )
+                    try:
+                        retry_response = query_holding(
+                            client, SYSTEM_PROMPT, retry_prompt, config.holding_name
+                        )
+                        retry_parsed = parse_response(retry_response.text, config.holding_id)
+                        if retry_parsed.events:
+                            parsed = retry_parsed
+                            run_log.candidate_event_count = len(parsed.events)
+                            run_log.input_tokens += retry_response.input_tokens
+                            run_log.output_tokens += retry_response.output_tokens
+                            # Overwrite saved artifacts
+                            with open(raw_path, "w", encoding="utf-8") as f:
+                                f.write(retry_response.text)
+                            with open(events_path, "w", encoding="utf-8") as f:
+                                json.dump(
+                                    [e.to_dict() for e in parsed.events],
+                                    f, indent=2, ensure_ascii=False,
+                                )
+                            log.info("  Retry produced %d events", len(parsed.events))
+                        else:
+                            log.warning("  Retry also failed to produce structured events")
+                    except Exception as retry_err:
+                        log.warning("  Retry failed: %s", retry_err)
+
                 # Step E: Classify events against memory
                 classifications = {}
                 dedup_counts = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
@@ -876,7 +935,7 @@ def main():
                 # Use markdown from parsed response (or fallback to raw text)
                 markdown = parsed.markdown if parsed.markdown else raw_response.text
 
-                if selected or markdown:
+                if selected:
                     log.info(
                         "  %d/%d events selected, dedup: %s",
                         len(selected), len(parsed.events), dedup_counts,
@@ -889,20 +948,32 @@ def main():
                         HoldingResult(config, selected, markdown)
                     )
 
+                    # Save selected events for resume
+                    sel_path = os.path.join(
+                        run_dir, "selected_events", f"{config.holding_id}.json"
+                    )
+                    os.makedirs(os.path.dirname(sel_path), exist_ok=True)
+                    with open(sel_path, "w", encoding="utf-8") as f:
+                        json.dump(
+                            [e.to_dict() for e in selected],
+                            f, indent=2, ensure_ascii=False,
+                        )
+
                     # Collect for run artifact
                     for ev in selected:
                         all_selected_events.append(ev.to_dict())
 
-                    # Step G: Update event memory
-                    if use_memory and selected:
+                    # Step G: Update event memory (all parsed events to refresh
+                    # last_seen_at; included_keys tracks which were rendered)
+                    if write_memory and parsed.events:
                         _incl = {_event_cls_key(ev) for ev in selected}
                         update_event_memory(
-                            event_memory, config.holding_id, selected, classifications,
+                            event_memory, config.holding_id, parsed.events, classifications,
                             included_keys=_incl,
                         )
 
                     # Step G2: Collect watch triggers from events
-                    if use_memory:
+                    if write_memory:
                         new_wt = []
                         for ev in selected:
                             new_wt.extend(ev.watch_triggers)
@@ -913,15 +984,17 @@ def main():
                             )
                             log.info("  %d new watch triggers stored", len(new_wt))
 
-                        # Mark active triggers as resolved (they were investigated this run)
-                        if active_trigs:
-                            resolve_triggers(
-                                watch_triggers, config.holding_id,
-                                [t["description"] for t in active_trigs]
-                            )
+                        # Only resolve triggers that a selected event actually addresses
+                        if active_trigs and selected:
+                            addressed = match_triggers_to_events(active_trigs, selected)
+                            if addressed:
+                                resolve_triggers(
+                                    watch_triggers, config.holding_id, addressed
+                                )
+                                log.info("  %d/%d triggers resolved by selected events", len(addressed), len(active_trigs))
 
                     # Step G3: Update legacy memory
-                    if use_memory:
+                    if write_memory:
                         new_items = summarize_for_memory(
                             client, config.holding_name, markdown
                         )
@@ -931,7 +1004,10 @@ def main():
                         time.sleep(INTER_CALL_DELAY)
                 else:
                     run_log.no_material = True
-                    log.info("  No material events after selection.")
+                    if markdown and not selected:
+                        log.info("  Markdown present but no structured events passed selection — excluded.")
+                    else:
+                        log.info("  No material events after selection.")
 
             except CreditExhaustedError as e:
                 run_log.error = f"CreditExhaustedError: {e}"
@@ -969,6 +1045,7 @@ def main():
     if completed_holdings:
         log.info("Reloading %d previously-completed holdings for memo compilation.", len(completed_holdings))
         raw_dir = os.path.join(run_dir, "raw_responses")
+        selected_dir = os.path.join(run_dir, "selected_events")
         events_dir = os.path.join(run_dir, "parsed_events")
         for config in configs:
             if config.holding_id not in completed_holdings:
@@ -984,19 +1061,36 @@ def main():
             # Re-parse events and markdown
             parsed = parse_response(raw_text, config.holding_id)
 
-            # Reload saved parsed events if available (preserves original selection)
+            # Reload selected events (preferred), fall back to parsed with re-selection
+            sel_path = os.path.join(selected_dir, f"{config.holding_id}.json")
             events_path = os.path.join(events_dir, f"{config.holding_id}.json")
-            selected = parsed.events  # fallback to all parsed events
-            if os.path.exists(events_path):
+            selected = None
+            if os.path.exists(sel_path):
+                try:
+                    with open(sel_path, "r", encoding="utf-8") as f:
+                        saved = json.load(f)
+                    selected = [StructuredEvent.from_dict(e) for e in saved]
+                except Exception:
+                    pass
+            if selected is None and os.path.exists(events_path):
+                # Legacy: only parsed events available — re-run selection
+                log.warning("  %s: no selected_events artifact, re-selecting from parsed", config.holding_name)
                 try:
                     with open(events_path, "r", encoding="utf-8") as f:
-                        saved_events_data = json.load(f)
-                    selected = [StructuredEvent.from_dict(e) for e in saved_events_data]
+                        saved = json.load(f)
+                    candidates = [StructuredEvent.from_dict(e) for e in saved]
+                    classifications = {}
+                    for event in candidates:
+                        cls = classify_event(event, event_memory) if use_memory else "new"
+                        classifications[_event_cls_key(event)] = cls
+                    selected, _ = select_events(candidates, config, classifications, thresholds)
                 except Exception:
-                    pass  # fall back to re-parsed events
+                    selected = parsed.events
+            if selected is None:
+                selected = parsed.events
 
             markdown = parsed.markdown if parsed.markdown else raw_text
-            if selected or markdown:
+            if selected:
                 label = config.asset_type_label
                 if label not in results:
                     results[label] = []
@@ -1098,7 +1192,7 @@ def main():
 
                     markdown = parsed.markdown if parsed.markdown else raw_response.text
 
-                    if selected or markdown:
+                    if selected:
                         log.info(
                             "  [RETRY] %d/%d events selected, dedup: %s",
                             len(selected), len(parsed.events), dedup_counts,
@@ -1110,13 +1204,13 @@ def main():
                         for ev in selected:
                             all_selected_events.append(ev.to_dict())
 
-                        if use_memory and selected:
+                        if write_memory and parsed.events:
                             _incl = {_event_cls_key(ev) for ev in selected}
                             update_event_memory(
-                                event_memory, config.holding_id, selected, classifications,
+                                event_memory, config.holding_id, parsed.events, classifications,
                                 included_keys=_incl,
                             )
-                        if use_memory:
+                        if write_memory:
                             new_wt = []
                             for ev in selected:
                                 new_wt.extend(ev.watch_triggers)
@@ -1125,12 +1219,13 @@ def main():
                                     watch_triggers, config.holding_id,
                                     config.holding_name, new_wt
                                 )
-                            if active_trigs:
-                                resolve_triggers(
-                                    watch_triggers, config.holding_id,
-                                    [t["description"] for t in active_trigs]
-                                )
-                        if use_memory:
+                            if active_trigs and selected:
+                                addressed = match_triggers_to_events(active_trigs, selected)
+                                if addressed:
+                                    resolve_triggers(
+                                        watch_triggers, config.holding_id, addressed
+                                    )
+                        if write_memory:
                             new_items = summarize_for_memory(
                                 client, config.holding_name, markdown
                             )
@@ -1192,10 +1287,16 @@ def main():
                 len(agent_candidates),
             )
 
-            # Estimate current cost and remaining budget
-            # Rough estimate: input tokens cost ~$3/M, output tokens ~$15/M for Sonnet
-            current_cost_est = (
-                sum(h.duration_seconds for h in holding_logs) * 0.01  # rough proxy
+            # Estimate current cost from actual token usage
+            current_cost_est = sum(
+                estimate_token_cost(
+                    h.input_tokens + h.agent_input_tokens,
+                    h.output_tokens + h.agent_output_tokens,
+                    h.cache_creation_input_tokens + h.agent_cache_creation_input_tokens,
+                    h.cache_read_input_tokens + h.agent_cache_read_input_tokens,
+                    h.search_count + h.agent_searches,
+                )
+                for h in holding_logs
             )
             remaining_budget = max_run_cost - current_cost_est
 
@@ -1309,7 +1410,7 @@ def main():
                             agent_dedup = {"new": 0, "duplicate": 0, "update": 0, "escalation": 0}
                             for event in agent_parsed.events:
                                 cls = classify_event(event, event_memory) if use_memory else "new"
-                                agent_classifications[event.title] = cls
+                                agent_classifications[_event_cls_key(event)] = cls
                                 agent_dedup[cls] = agent_dedup.get(cls, 0) + 1
 
                             agent_selected, _ = select_events(
@@ -1369,11 +1470,11 @@ def main():
                                     family_results[config.fund_family] = agent_markdown
 
                                 # Update memory with agent findings
-                                if use_memory:
+                                if write_memory:
                                     _incl = {_event_cls_key(ev) for ev in agent_selected}
                                     update_event_memory(
                                         event_memory, config.holding_id,
-                                        agent_selected, agent_classifications,
+                                        agent_parsed.events, agent_classifications,
                                         included_keys=_incl,
                                     )
                                     new_wt = []
@@ -1408,7 +1509,15 @@ def main():
                             hl.agent_terminated_by = agent_result.terminated_by
                             break
 
-                    remaining_budget -= est_cost
+                    # Deduct actual agent cost from budget
+                    actual_agent_cost = estimate_token_cost(
+                        agent_result.total_input_tokens,
+                        agent_result.total_output_tokens,
+                        agent_result.cache_creation_input_tokens,
+                        agent_result.cache_read_input_tokens,
+                        agent_result.searches_used,
+                    )
+                    remaining_budget -= actual_agent_cost
                     agent_count += 1
 
                 except CreditExhaustedError as e:
@@ -1532,7 +1641,7 @@ def main():
     log.info("Compiling memos: %d holdings with updates.", update_count)
 
     # Collect action items and merge into feedback before rendering
-    if use_memory:
+    if write_memory:
         collected = collect_action_items(results)
         action_feedback = merge_feedback(action_feedback, collected)
         log.info("Action feedback: %d total items tracked.", len(action_feedback.get("items", {})))
@@ -1577,14 +1686,14 @@ def main():
     save_pdfs(exec_summary, team_memo, run_dir, run_report_pdf=report_pdf)
 
     # Action items checklist
-    if use_memory:
+    if write_memory:
         generate_action_xlsx(action_feedback, os.path.join(run_dir, "action_items.xlsx"))
         generate_action_xlsx(action_feedback, ACTION_XLSX_FILE)
 
     # -----------------------------------------------------------------------
     # Phase 7: Save memory
     # -----------------------------------------------------------------------
-    if use_memory:
+    if write_memory:
         save_event_memory(EVENT_MEMORY_FILE, event_memory)
         save_legacy_memory(LEGACY_MEMORY_FILE, legacy_memory)
         save_watch_triggers(WATCH_TRIGGERS_FILE, watch_triggers)

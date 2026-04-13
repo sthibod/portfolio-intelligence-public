@@ -146,6 +146,7 @@ class ParsedResult:
     markdown: str = ""
     parse_errors: list[str] = field(default_factory=list)
     no_material: bool = False
+    needs_retry: bool = False  # True when JSON was missing or unrepairable
 
 
 # ---------------------------------------------------------------------------
@@ -460,6 +461,7 @@ def parse_response(raw_text: str, holding_id: str) -> ParsedResult:
             f"[{holding_id}] No ```json block found in response. "
             f"Using markdown-only output."
         )
+        result.needs_retry = True
         # Use the full text as markdown
         result.markdown = raw_text
         return result
@@ -481,6 +483,7 @@ def parse_response(raw_text: str, holding_id: str) -> ParsedResult:
                 f"[{holding_id}] Malformed JSON in response: {e}. "
                 f"Using markdown-only output."
             )
+            result.needs_retry = True
             return result
 
     if not isinstance(events_raw, list):

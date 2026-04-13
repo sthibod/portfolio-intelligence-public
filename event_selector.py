@@ -37,6 +37,7 @@ class SelectionThresholds:
     )
     elevate_high_priority_people: bool = True
     elevated_materiality_threshold: float = 0.25  # lower bar for high-priority people
+    min_materiality_for_priority: float = 0.25  # floor for always-include event types
 
 
 DEFAULT_THRESHOLDS = SelectionThresholds()
@@ -160,7 +161,7 @@ def select_events(
         )
 
         if event.materiality_score < effective_materiality_threshold:
-            if is_always_include_type and event.materiality_score >= thresholds.min_confidence:
+            if is_always_include_type and event.materiality_score >= thresholds.min_materiality_for_priority:
                 # Still include high-priority event types above confidence floor
                 selected.append(event)
                 decisions.append(
