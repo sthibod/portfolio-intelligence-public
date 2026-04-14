@@ -446,7 +446,13 @@ def build_prompt(
     sections.append(
         "[Numbered list per person. ONLY include persons with material activity "
         "during the coverage window. Completely omit any person with no new "
-        "developments — do not list them with 'no activity' or 'no changes.']"
+        "developments — do not list them with 'no activity' or 'no changes.' "
+        "For board seats and directorships: only report NEW appointments or "
+        "departures that occurred during the coverage window. Do NOT report "
+        "long-standing board positions that already existed before the coverage "
+        "period — these are background context, not developments. If a person's "
+        "relevance note already lists known external board seats, those are "
+        "established and should not be flagged as new activity.]"
     )
     sections.append("")
     sections.append("### Action Items")
