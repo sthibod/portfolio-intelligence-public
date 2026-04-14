@@ -77,6 +77,11 @@ Do not report the absence of events. If a monitored person has no material activ
 SOCIAL MEDIA & PROFESSIONAL PROFILES:
 Search LinkedIn and X (Twitter) profiles for the company and all key persons listed below. Executives, GPs, and founders frequently announce material developments — leadership changes, fundraises, product launches, strategic commentary — on these platforms before or instead of issuing press releases. Classify these sources as source_type "social_media" in your structured events.
 
+DATE ACCURACY — ZERO TOLERANCE FOR HALLUCINATED OR STALE EVENTS:
+Every event_date you report must come directly from the source material. If a source does not state a specific date, use null — do not infer, estimate, or round to the nearest plausible date. When referencing past events as context (e.g., a policy announcement, a prior earnings report, a regulatory action), state the date exactly as sourced. Do not shift historical events into the current year. If you are unsure of a date, omit it rather than guess.
+
+RECENCY VERIFICATION: Before including any development, confirm it occurred within the lookback window. Social media posts, podcast appearances, blog entries, and LinkedIn activity frequently surface in search results without clear dates or with dates far outside the coverage period. If you cannot confirm from the source that the event occurred within the lookback window, DO NOT report it as a current development. An undated result is not a recent result — treat it as stale unless proven otherwise.
+
 IMPORTANT — RESOLVE BEFORE RECOMMENDING:
 If your research raises a follow-up question that can be answered with public records, regulatory filings, court dockets, SEC EDGAR, patent databases, press releases, or any other publicly accessible source — SEARCH FOR THE ANSWER NOW and report your findings. Do NOT recommend that someone else search for publicly available information. Use your remaining search budget to resolve these questions inline.
 
@@ -85,6 +90,8 @@ The JSON `recommended_action` field should capture any next step — analytical,
 - Direct human contact (call GP, email management, schedule meeting)
 - Access to private/confidential information (internal LP reports, capital call notices)
 - Relationship-dependent communication (confirm with counsel, negotiate terms)
+
+ACTION ITEM TIMELINESS: Every action item must be timely — it should make sense to ask the question TODAY, not three months ago. If the triggering event occurred more than 90 days ago, do not generate an action item asking about the immediate response to that event. By that point, any response (crisis overlay activation, portfolio rebalancing, management reaction) has already happened or been decided. If you believe the long-term consequences of an older event are still unresolved, frame the action item around the current state ("confirm current positioning post-tariff dislocation"), not the initial response ("ask whether overlays have been activated in response to...").
 
 WATCH TRIGGERS:
 When you identify a time-gated event that should be monitored in a future run (e.g., "check docket status after hearing date", "verify milestone by Q3", "monitor filing deadline"), include it as a watch_trigger on the relevant event with a specific check_date. These will be stored and automatically surfaced when the date arrives.

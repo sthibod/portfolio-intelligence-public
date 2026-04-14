@@ -96,6 +96,38 @@ def select_events(
             )
         classification = classifications.get(cls_key, "new")
 
+        # Rule 0: Penalize undated events from social/low-confidence sources.
+        # An event with no date and only social_media or low_confidence sources
+        # is likely stale content surfaced by search without recency evidence.
+        if event.event_date is None:
+            source_types = {s.source_type for s in event.sources}
+            weak_sources = {"social_media", "low_confidence", "company_blog"}
+            if source_types and source_types.issubset(weak_sources):
+                penalized_confidence = event.confidence_score * 0.5
+                if penalized_confidence < thresholds.min_confidence:
+                    decisions.append(
+                        SelectionDecision(
+                            event_title=event.title,
+                            included=False,
+                            reason=(
+                                f"Undated event from weak sources "
+                                f"({', '.join(sorted(source_types))}); "
+                                f"confidence penalized "
+                                f"{event.confidence_score:.2f} -> "
+                                f"{penalized_confidence:.2f}, "
+                                f"below threshold {thresholds.min_confidence}"
+                            ),
+                        )
+                    )
+                    log.info(
+                        "[%s] Suppressed undated weak-source event: %s",
+                        event.holding_id,
+                        event.title,
+                    )
+                    continue
+                # If still above threshold after penalty, apply it and continue
+                event.confidence_score = penalized_confidence
+
         # Rule 1: Suppress duplicates
         if classification == "duplicate" and thresholds.suppress_duplicates:
             decisions.append(

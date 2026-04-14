@@ -11,6 +11,7 @@ import json
 import logging
 import re
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta
 
 log = logging.getLogger(__name__)
 
@@ -220,11 +221,17 @@ def _parse_event_dict(raw: dict, holding_id: str) -> StructuredEvent:
                 )
             )
 
+    title = raw.get("title", "Untitled event")[:120]
+    raw_date = raw.get("event_date")
+    validated_date, date_warning = _validate_event_date(raw_date, holding_id, title)
+    if date_warning:
+        log.warning(date_warning)
+
     return StructuredEvent(
         holding_id=holding_id,
         event_type=raw.get("event_type", "operational_update"),
-        title=raw.get("title", "Untitled event")[:120],
-        event_date=raw.get("event_date"),
+        title=title,
+        event_date=validated_date,
         summary=raw.get("summary", ""),
         people=raw.get("people", []),
         sources=sources,
@@ -239,6 +246,48 @@ def _parse_event_dict(raw: dict, holding_id: str) -> StructuredEvent:
         recommended_action=raw.get("recommended_action"),
         watch_triggers=triggers,
     )
+
+
+def _validate_event_date(
+    date_str: str | None, holding_id: str, title: str
+) -> tuple[str | None, str | None]:
+    """
+    Validate an event_date string for plausibility.
+
+    Returns (validated_date, warning_or_None).
+    - Nullifies dates more than 7 days in the future (likely hallucinated).
+    - Warns on dates more than 2 years old (possible year confusion).
+    - Returns the date as-is if it passes validation.
+    """
+    if not date_str:
+        return None, None
+
+    try:
+        event_dt = datetime.strptime(date_str, "%Y-%m-%d")
+    except ValueError:
+        return None, (
+            f"[{holding_id}] Invalid date format '{date_str}' on "
+            f"'{title}' — nullified"
+        )
+
+    now = datetime.now()
+
+    # Future dates beyond 7 days are almost certainly hallucinated
+    if event_dt > now + timedelta(days=7):
+        return None, (
+            f"[{holding_id}] Future date {date_str} on '{title}' "
+            f"is >7 days ahead — nullified (likely hallucinated)"
+        )
+
+    # Dates more than 2 years old may indicate year confusion
+    # (e.g., reporting a 2025 event as 2026). Keep the date but warn.
+    if event_dt < now - timedelta(days=730):
+        return date_str, (
+            f"[{holding_id}] Old date {date_str} on '{title}' "
+            f"is >2 years ago — verify accuracy"
+        )
+
+    return date_str, None
 
 
 def _clamp(value, low=0.0, high=1.0) -> float:
@@ -425,6 +474,43 @@ def clean_markdown(text: str) -> str:
         text,
         flags=re.DOTALL,
     )
+
+    # --- 6. Flag future-dated references in prose ---
+    # Catch hallucinated dates where the LLM places a past event in the
+    # current or future year (e.g., "Liberation Day in April 2026" when
+    # the event actually occurred in April 2025).
+    now = datetime.now()
+    future_cutoff_year = now.year
+    future_cutoff_month = now.month + 1  # allow referencing ~1 month ahead
+    if future_cutoff_month > 12:
+        future_cutoff_year += 1
+        future_cutoff_month -= 12
+
+    # Match patterns like "in April 2027", "on March 15, 2027", "April 2027"
+    # where the date is clearly in the future beyond the near-term window.
+    _month_names = (
+        "January|February|March|April|May|June|July|August|"
+        "September|October|November|December"
+    )
+    future_date_pattern = re.compile(
+        rf"(?:in |on |of )?({_month_names})\s+(?:\d{{1,2}},?\s+)?(\d{{4}})",
+        re.IGNORECASE,
+    )
+    for match in future_date_pattern.finditer(text):
+        month_str = match.group(1)
+        year = int(match.group(2))
+        month_num = {
+            "january": 1, "february": 2, "march": 3, "april": 4,
+            "may": 5, "june": 6, "july": 7, "august": 8,
+            "september": 9, "october": 10, "november": 11, "december": 12,
+        }.get(month_str.lower(), 0)
+        if year > future_cutoff_year or (
+            year == future_cutoff_year and month_num > future_cutoff_month
+        ):
+            log.warning(
+                "Possible hallucinated future date in markdown: '%s'",
+                match.group(0),
+            )
 
     # Collapse runs of 3+ blank lines into 2
     text = re.sub(r"\n{3,}", "\n\n", text)
