@@ -8,6 +8,7 @@ pipeline operates on HoldingConfig objects, not raw dicts.
 
 import json
 import logging
+import os
 import sys
 from dataclasses import dataclass, field
 
@@ -17,6 +18,10 @@ from schema_validation import (
 )
 
 log = logging.getLogger(__name__)
+
+# Organization name — used in memo headers, footers, and email templates.
+# Set via ORG_NAME environment variable or defaults to "Your Organization".
+ORG_NAME = os.environ.get("ORG_NAME", "Your Organization")
 
 # Display order for asset types
 ASSET_TYPE_ORDER = [

@@ -1,8 +1,20 @@
-# Weekly Portfolio Intelligence Memo
+# Portfolio Intelligence Pipeline
 
-Automated weekly intelligence system for Muir Station Capital. Searches for material developments on each portfolio holding using Claude with web search, compiles a formatted memo, and emails it via SendGrid.
+Automated weekly intelligence system that monitors portfolio holdings for material developments using Claude with web search, compiles formatted memos, and delivers them via email.
 
-## Setup
+## What it does
+
+For each holding in your portfolio, the pipeline:
+
+1. **Screens** holdings for material developments using Claude Haiku (fast, cheap pre-filter)
+2. **Researches** material holdings via Claude Sonnet with multi-turn agentic search (SEC EDGAR, web, social media)
+3. **Extracts** structured events with materiality scores, dedup fingerprints, and source attribution
+4. **Deduplicates** against prior runs so you only see new developments
+5. **Synthesizes** cross-portfolio connections (shared exposures, contradictory signals)
+6. **Renders** two memos: an executive summary and a full investment team memo (PDF)
+7. **Delivers** via email and archives locally
+
+## Getting started
 
 ### 1. Install dependencies
 
@@ -10,9 +22,9 @@ Automated weekly intelligence system for Muir Station Capital. Searches for mate
 pip install -r requirements.txt
 ```
 
-### 2. Configure environment variables
+### 2. Configure environment
 
-Copy `.env.example` to `.env` and fill in your keys:
+Copy `.env.example` to `.env` and fill in your values:
 
 ```bash
 cp .env.example .env
@@ -20,76 +32,102 @@ cp .env.example .env
 
 | Variable | Description |
 |---|---|
-| `ANTHROPIC_API_KEY` | Anthropic API key (Claude Sonnet 4.6 with web search) |
+| `ORG_NAME` | Your organization name (appears in memo headers and footers) |
+| `ANTHROPIC_API_KEY` | Anthropic API key (Claude with web search) |
 | `SENDGRID_API_KEY` | SendGrid API key for email delivery |
 | `MEMO_RECIPIENTS` | Comma-separated recipient email addresses |
 | `MEMO_FROM_EMAIL` | SendGrid verified sender address |
 
-### 3. GitHub Actions (automated runs)
+### 3. Customize your portfolio
 
-Add the four environment variables as **repository secrets** in GitHub Settings > Secrets and variables > Actions.
+Edit `portfolio_combined.json` to define your holdings. The included file contains 5 sample holdings demonstrating each asset type. Each holding specifies:
 
-The workflow runs every Friday at 3:00 PM Eastern automatically. You can also trigger it manually from the Actions tab with optional test mode or single-holding filters.
+- **Identity**: name, ticker, aliases, asset type
+- **Investment context**: thesis, key debate, risk tags
+- **Key people**: executives to monitor with priority levels
+- **Search config**: include/exclude terms, disambiguation, preferred sources
+- **Monitoring profile**: priority event types, recency window
+- **Workflow flags**: enable/disable features per holding
+
+### 4. Customize prompts
+
+All analytical prompts are in the `prompts/` directory as editable `.md` files:
+
+| File | What it controls |
+|---|---|
+| `prompts/system_prompt.md` | Analyst role, materiality rubric, scoring calibration, event schema |
+| `prompts/agent_instructions.md` | Multi-turn research methodology |
+| `prompts/screening.md` | Haiku fast-pass materiality definition |
+| `prompts/synthesis.md` | Cross-portfolio connection analysis |
+| `prompts/strategies/*.md` | Asset-type-specific search categories and source guidance |
 
 ## Usage
 
-### Full run (all 57 holdings + email)
+### Full run (all holdings + email)
 
 ```bash
-python weekly_memo.py
+python main.py
 ```
 
-### Test mode (first 3 holdings only)
+### Test mode (first 3 holdings, no email)
 
 ```bash
-python weekly_memo.py --test
+python main.py --test --no-email
 ```
 
-### Single holding (debugging)
+### Single holding
 
 ```bash
-python weekly_memo.py --holding "Celcuity"
+python main.py --holding "Apex Minerals"
 ```
 
-### No email (print to stdout)
+### Skip screening (run all holdings through triage)
 
 ```bash
-python weekly_memo.py --no-email --test
+python main.py --no-screening
 ```
 
-### Save to file
+### Skip agent deep-dive (single-shot research only)
 
 ```bash
-python weekly_memo.py --output memo.md --no-email
+python main.py --no-agent
 ```
 
-All runs automatically save to the `archive/` directory.
+## Architecture
 
-## Portfolio
+See `workflow_diagram.html` for a visual walkthrough of the full pipeline.
 
-Holdings are defined in `portfolio_combined.json` (v2 schema) — 57 holdings across 5 asset types:
+The pipeline consists of 13 Python modules:
 
-- **Public Equities** (9) — individual stocks and ETFs
-- **Evergreen Funds** (7) — open-ended fund allocations
-- **Drawdown Funds** (14) — committed capital vehicles
-- **Direct Investments** (20) — private company positions
-- **Special Situations** (7) — liquidation prefs, barrels, co-investments
+| Module | Role |
+|---|---|
+| `main.py` | Orchestrator and entry point |
+| `config_loader.py` | Portfolio schema parser and validator |
+| `schema_validation.py` | JSON schema enforcement |
+| `prompt_loader.py` | Loads prompt templates from `prompts/` directory |
+| `query_builder.py` | Assembles research prompts from config + strategy profiles |
+| `research_client.py` | Claude API calls (single-shot, screening, synthesis) |
+| `research_agent.py` | Multi-turn agentic research loop with SEC EDGAR and completeness tools |
+| `batch_client.py` | Claude Batch API integration for triage phase |
+| `event_parser.py` | Structured event extraction and validation |
+| `event_selector.py` | Materiality filtering and dedup classification |
+| `memory_manager.py` | Event memory, watch triggers, and legacy memo memory |
+| `memo_renderer.py` | Markdown memo compilation (executive summary + team memo) |
+| `delivery.py` | PDF generation, email dispatch, and archival |
+| `action_feedback.py` | Action item tracking with analyst round-trip via Excel |
 
-Each holding includes structured fields for investment context, key people, monitoring profile, search configuration, and workflow flags.
+## GitHub Actions
 
-## How it works
+Add the environment variables as **repository secrets** and the workflow will run automatically on schedule. You can also trigger it manually from the Actions tab.
 
-1. Reads all holdings from `portfolio_combined.json` (v2 schema with taxonomy, global defaults, and flat holdings array)
-2. For each holding (sequentially, one at a time), calls Claude Sonnet 4.6 with web search enabled
-3. The prompt instructs Claude to act as a senior investment analyst and only report material, actionable developments
-4. Holdings with no material developments are omitted from the memo
-5. Results are compiled into a formatted memo with consolidated action items, grouped by asset type
-6. Memo is emailed via SendGrid and archived locally
+## Sample holdings
 
-## Notes
+The included `portfolio_combined.json` contains 5 fictional holdings for demonstration:
 
-- **This repo is PRIVATE** — it contains sensitive portfolio data
-- Each API call uses `web_search_20250305` tool for real-time information
-- Holdings are processed sequentially to prevent the LLM from skipping any
-- Retry logic handles rate limits and transient API errors (3 attempts with backoff)
-- The memo includes an AI-generated disclaimer footer
+1. **Apex Minerals Corp.** (public_equity) -- gold miner with expansion thesis
+2. **Northwind Global Fund** (evergreen_fund) -- equity long/short hedge fund
+3. **Terravolt Energy** (direct_investment) -- clean energy startup
+4. **Redwood Capital Partners II** (drawdown_fund) -- lower mid-market buyout fund
+5. **Cogsworth Royalties LLC** (special_situation) -- video game revenue royalty
+
+Replace these with your actual portfolio holdings to get started.

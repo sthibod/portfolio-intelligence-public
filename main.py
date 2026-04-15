@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Holdings-Driven Portfolio Intelligence Pipeline
-Muir Station Capital — Family Office
+Portfolio Intelligence Pipeline
 
 New primary entrypoint. Reads portfolio holdings config, validates schema,
 routes search strategy per holding, extracts structured events alongside

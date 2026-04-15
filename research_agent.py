@@ -10,6 +10,7 @@ Budget-controlled: hard limits on turns, tokens, and wall-clock time per holding
 
 import json
 import logging
+import os
 import time
 import urllib.parse
 from dataclasses import dataclass, field
@@ -28,7 +29,10 @@ MAX_TOKENS_PER_TURN = 8192
 
 # SEC EDGAR FULL-TEXT search API (free, public, 10 req/sec)
 EDGAR_SEARCH_URL = "https://efts.sec.gov/LATEST/search-index"
-EDGAR_USER_AGENT = "MuirStationCapital research@muirstationcapital.com"
+EDGAR_USER_AGENT = "{} {}".format(
+    os.environ.get("ORG_NAME", "PortfolioIntelligence").replace(" ", ""),
+    os.environ.get("MEMO_FROM_EMAIL", "user@example.com"),
+)
 
 
 # ---------------------------------------------------------------------------
