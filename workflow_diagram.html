@@ -332,7 +332,7 @@
       <div class="details">
         <ul>
           <li><strong>Model:</strong> <span class="tech">Claude Haiku 4.5</span> &mdash; rapid, low-cost pre-screen of all holdings</li>
-          <li>Each holding gets a lightweight screening prompt: company name, search terms, and a YES/NO materiality question</li>
+          <li>Each holding gets a lightweight screening prompt (template from <span class="tech">prompts/screening.md</span>): company name, search terms, and a YES/NO materiality question</li>
           <li>Haiku uses <span class="tech">web_search</span> (up to 3 searches per holding) to check for recent material developments</li>
           <li>Response parsed for YES (material &mdash; advance to triage) or NO (skip &mdash; no material developments found)</li>
           <li>Holdings that pass screening also receive a brief summary, injected as context into the triage prompt</li>
@@ -356,8 +356,8 @@
       <h3><span class="icon">&#128270;</span> Research Pass &mdash; Single-Shot Analysis</h3>
       <div class="details">
         <ul>
-          <li><strong>Strategy routing:</strong> each holding's <code>search_strategy</code> selects a prompt profile (public_equity, fund, private_company, special_situation, etf)</li>
-          <li>Prompt assembled from HoldingConfig: search terms, exclude terms, key people, event priorities, source domains</li>
+          <li><strong>Strategy routing:</strong> each holding's <code>search_strategy</code> selects a prompt profile from <span class="tech">prompts/strategies/*.md</span> (public_equity, fund, private_company, special_situation, etf)</li>
+          <li>Prompt assembled from HoldingConfig + external templates: search terms, exclude terms, key people, event priorities, source domains</li>
           <li>Screening summary (from Step 3) injected as additional context when available</li>
           <li>Prior analyst notes from action feedback injected into prompt context</li>
           <li>Active watch triggers injected for holdings with due monitoring items</li>
@@ -385,7 +385,7 @@
         <ul>
           <li><strong>Triggered for:</strong> every holding with material findings from the triage pass</li>
           <li>Each holding gets its own agent invocation &mdash; independent, failure-isolated</li>
-          <li>Agent system prompt = standard analyst prompt + multi-turn research methodology instructions</li>
+          <li>Agent system prompt = <span class="tech">prompts/system_prompt.md</span> + <span class="tech">prompts/agent_instructions.md</span></li>
           <li><strong>Event memory context:</strong> prior events (fingerprints, titles, dates) injected so agent self-deduplicates during research</li>
           <li><strong>Tools available to agent:</strong></li>
         </ul>
@@ -449,7 +449,7 @@
           <li>Scan selected events for machine-resolvable action items (exclude human-only: "contact GP", "schedule call", etc.)</li>
           <li>Filter out items already marked resolved/skip in <span class="tech">action_feedback.json</span></li>
           <li>Cap at <code>--max-followups</code> (default 15); unresolved overflow listed in memo</li>
-          <li>For each queued item: targeted web search via <span class="tech">Claude Sonnet</span> to resolve the question</li>
+          <li>For each queued item: targeted web search via <span class="tech">Claude Sonnet</span> using <span class="tech">prompts/follow_up.md</span> template to resolve the question</li>
           <li>Append resolution as <code>### Follow-Up</code> section in holding's markdown</li>
           <li><em>Note: most follow-ups are now resolved inline by the agent in Step 5; this phase catches any remaining items</em></li>
           <li><strong>Module:</strong> <span class="tech">main.py</span> (Phase 4d)</li>
@@ -500,7 +500,7 @@
       <h3><span class="icon">&#128279;</span> Cross-Portfolio Synthesis</h3>
       <div class="details">
         <ul>
-          <li><strong>Model:</strong> <span class="tech">Claude Sonnet 4.6</span> &mdash; analyzes all selected events across the full portfolio</li>
+          <li><strong>Model:</strong> <span class="tech">Claude Sonnet 4.6</span> using <span class="tech">prompts/synthesis.md</span> &mdash; analyzes all selected events across the full portfolio</li>
           <li>Identifies shared exposures, contradictory signals, and portfolio-level risk concentrations</li>
           <li>Does NOT restate individual holding developments &mdash; only cross-cutting connections</li>
           <li>Output injected as <strong>Portfolio Connections</strong> section in the executive summary</li>
@@ -542,7 +542,7 @@
       <div class="details">
         <ul>
           <li>Update <span class="tech">event_memory.json</span> with new/updated event fingerprints, timestamps, and status</li>
-          <li>Update <span class="tech">memo_memory.json</span> (legacy) &mdash; summarize reported items into one-liners</li>
+          <li>Update <span class="tech">memo_memory.json</span> (legacy) &mdash; summarize reported items into one-liners via <span class="tech">prompts/memory_summarization.md</span></li>
           <li>Update <span class="tech">watch_triggers.json</span> &mdash; add new triggers, resolve due items</li>
           <li>Save <span class="tech">action_feedback.json</span> with merged state</li>
           <li>All memory files committed back to repo via GitHub Actions for cross-run persistence</li>
@@ -599,7 +599,7 @@
   <!-- Tech stack bar -->
   <div style="margin-top: 48px; text-align: center;">
     <div style="display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
-      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Python (12 modules)</span>
+      <span class="tech" style="padding: 6px 14px; font-size: 13px;">Python (13 modules)</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Claude Haiku 4.5 (screening)</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Claude Sonnet 4.6 (triage + agent)</span>
       <span class="tech" style="padding: 6px 14px; font-size: 13px;">Batch API (triage)</span>
