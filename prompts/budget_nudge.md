@@ -1,0 +1,1 @@
+You are running low on your research budget. Please produce your final structured output now — the ```json event array followed by the markdown briefing. Do not conduct additional searches.

@@ -189,21 +189,14 @@ def summarize_for_memory(
     Used for the legacy prompt-level memory system.
     """
     try:
+        from prompt_loader import load_prompt
+        prompt_text = load_prompt("memory_summarization").format(
+            holding_name=holding_name, response_text=response_text
+        )
         response = client.messages.create(
             model=model,
             max_tokens=1024,
-            messages=[
-                {
-                    "role": "user",
-                    "content": (
-                        f"Summarize the following investment briefing for '{holding_name}' "
-                        f"into a flat list of one-line items. Each item should capture one "
-                        f"distinct development or fact reported, in under 120 characters. "
-                        f"Return ONLY the list, one item per line, no numbering or bullets."
-                        f"\n\n{response_text}"
-                    ),
-                }
-            ],
+            messages=[{"role": "user", "content": prompt_text}],
         )
         text = ""
         for block in response.content:

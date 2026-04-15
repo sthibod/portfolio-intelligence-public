@@ -334,15 +334,10 @@ def research_holding(
 
             # If forcing output, add a nudge
             if force_output and turn > 0:
-                # Append a system-level nudge as a user message
+                from prompt_loader import load_prompt
                 messages.append({
                     "role": "user",
-                    "content": (
-                        "You are running low on your research budget. "
-                        "Please produce your final structured output now — "
-                        "the ```json event array followed by the markdown briefing. "
-                        "Do not conduct additional searches."
-                    ),
+                    "content": load_prompt("budget_nudge"),
                 })
 
             response = client.messages.create(**create_kwargs)

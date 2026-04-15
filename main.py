@@ -1723,21 +1723,19 @@ def main():
                 )
             for config, event, hr in followup_queue:
                 try:
-                    followup_prompt = (
-                        f"You previously identified this action item for {config.holding_name} "
-                        f"({config.ticker_display}):\n\n"
-                        f"ACTION: {event.recommended_action}\n\n"
-                        f"CONTEXT: {event.summary}\n\n"
-                        f"Search for and resolve this question now using public records, "
-                        f"regulatory filings, court dockets, or press sources. "
-                        f"Report your findings concisely in 2-4 sentences. "
-                        f"If you cannot resolve it, explain what you searched and why it remains unresolved."
+                    from prompt_loader import load_follow_up_prompts
+                    followup_user_tpl, followup_sys = load_follow_up_prompts()
+                    followup_prompt = followup_user_tpl.format(
+                        holding_name=config.holding_name,
+                        ticker_display=config.ticker_display,
+                        recommended_action=event.recommended_action,
+                        summary=event.summary,
                     )
                     from research_client import query_holding as query_followup
                     followup_response = client.messages.create(
                         model="claude-sonnet-4-6",
                         max_tokens=2048,
-                        system="You are a research analyst resolving a specific follow-up question about a portfolio holding. Be concise and factual.",
+                        system=followup_sys,
                         tools=[{
                             "type": "web_search_20250305",
                             "name": "web_search",
