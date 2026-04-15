@@ -5667,7 +5667,7 @@
         "one_line": "Virtual-first digital digestive health platform serving employers and health plans via B2B2C model; personalized clinician-backed GI care for ~100K members; $77.9M raised including $31M Series B led by Mercato Partners (Sep 2023); acquired Dieta Health (AI-powered stool imaging) in March 2025. Co-investment with Mercato Partners."
       },
       "investment_context": {
-        "thesis_summary": "Digital digestive health market addresses $136B+ cost burden. Cylinder's B2B2C model targets self-funded employers and health plans with personalized, clinician-backed GI care. $77.9M raised including $31M Series B led by Mercato Partners. ~100K members served to date. Acquired Dieta Health (AI stool imaging, March 2025) to expand diagnostic capabilities. Competitive intensity from broader digital health players is key risk. Co-invested alongside Mercato Partners.",
+        "thesis_summary": "Digital digestive health market addresses $136B+ cost burden. Cylinder's B2B2C model targets self-funded employers and health plans with personalized, clinician-backed GI care. Bridge round (Jan 2026, $8-12M) led by insiders 7wire and Mercato at 1.875x 2026 bookings ($54.75M pre-money), with 1.5x liq pref and 50% warrant coverage. 2025 was a reset year: revenue missed ($14.9M vs. $30M target), board removed CEO/CTO, installed Karl Greiter (ex-Livongo/Teladoc) as interim and Manoj Poonia as permanent CTO. Burn cut from $1.8M/month to $350K target. 91% of $29.2M 2026 revenue target was booked/contracted at close. Key distribution via Aetna, UHG/Optum, Evernorth/Cigna (83% of 2025 new opportunities). 2.51M covered lives. Terry Boch named permanent CEO post-close; track record of leading companies through acquisitions signals board orientation toward near-term liquidity event. Exit candidates include digital health platforms (Hinge, Sword, Virta, Lyra) and traditional consolidators (UHG, Amazon, Elevance, Cigna). Base case 5.0x in 3-4 years via acquisition; 1.5x downside protected by liq pref. Acquired Dieta Health (AI stool imaging, March 2025) to expand diagnostic capabilities. Competitive intensity from broader digital health players is key risk. Co-invested alongside Mercato Partners.",
         "why_we_own_it": "Exposure to high-growth digital digestive health segment with defensible employer/health plan relationships and AI-enhanced diagnostic capabilities. Co-invested with Mercato Partners.",
         "key_debate": "Can Cylinder sustain unit economics and differentiate in the digital health space as it scales employer/health plan contracts and integrates Dieta Health's AI diagnostics?",
         "risk_tags": [
@@ -7966,12 +7966,12 @@
         "Cogito â€” Senior Liquidation Preference"
       ],
       "description": {
-        "one_line": "Senior liquidation preference claim from Cogito Corp. equity interest; Cogito acquired by Verint (Oct 2024), Verint taken private by Thoma Bravo (Nov 2025) for ~$2B. Up to ~$23.2M contingent consideration at stake through October 2026."
+        "one_line": "Senior liquidation preference claim from Cogito Corp. equity interest; Cogito acquired by Verint (Oct 2024), Verint taken private by Thoma Bravo (Nov 2025) for ~$2B. Up to ~$19.0M contingent consideration at stake through October 2026 (per Verint 10-K, FY ended Jan 31, 2025)."
       },
       "investment_context": {
-        "thesis_summary": "Recovery depends on enforcing senior liquidation preference against Verint, now privately held by Thoma Bravo post-$2B take-private (closed Nov 2025). Verint is being merged with Calabrio under new CEO Dave Rhodes, with aggressive cost-cutting and headcount reductions underway. October 2026 contingent consideration deadline (~$23.2M pool) is the key catalyst; Thoma Bravo's focus on margin optimization and liability management creates enforcement risk.",
+        "thesis_summary": "Recovery depends on enforcing senior liquidation preference against Verint, now privately held by Thoma Bravo post-$2B take-private (closed Nov 2025). Verint is being merged with Calabrio under new CEO Dave Rhodes, with aggressive cost-cutting and headcount reductions underway. October 2026 contingent consideration deadline (~$19.0M max pool per Verint 10-K FY Jan 2025; fair value at close $11.8M) is the key catalyst; Thoma Bravo's focus on margin optimization and liability management creates enforcement risk.",
         "why_we_own_it": "Secured claim with priority in Cogito/Verint capital structure; potential asymmetric recovery if enforcement succeeds.",
-        "key_debate": "Will Thoma Bravo honor Cogito-era contingent consideration obligations (~$23.2M pool, Oct 2026 deadline) amid aggressive post-acquisition restructuring, or will PE cost discipline and integration complexity delay or reduce payouts?",
+        "key_debate": "Will Thoma Bravo honor Cogito-era contingent consideration obligations (~$19.0M max pool, Oct 2026 deadline) amid aggressive post-acquisition restructuring, or will PE cost discipline and integration complexity delay or reduce payouts?",
         "risk_tags": [
           "enforcement_risk",
           "private_equity_leverage",
@@ -7994,7 +7994,7 @@
           "senior pref enforcement",
           "private equity payout",
           "Dave Rhodes",
-          "$23.2M contingent consideration"
+          "$19.0M contingent consideration"
         ]
       },
       "monitoring_profile": {
@@ -8119,7 +8119,7 @@
         "include_in_weekly_run": true
       },
       "notes": {
-        "structure_note": "Senior liquidation preference position in Cogito Corp. Cogito acquired by Verint (Oct 2024) for $61.38M ($38.19M cash + up to ~$23.2M contingent consideration through Oct 2026). Verint subsequently taken private by Thoma Bravo (Nov 2025, ~$2B). Combined with Calabrio under Verint brand. Dave Rhodes (ex-Calabrio CEO) named Verint CEO Feb 2026. Payouts still owed.",
+        "structure_note": "Senior liquidation preference position in Cogito Corp. Cogito acquired by Verint (Oct 2024) for ~$50.4M total purchase price ($38.2M cash + up to ~$19.0M contingent consideration through Oct 2026, fair value at close $11.8M; per Verint 10-K FY ended Jan 31, 2025). Prior 10-Q (Oct 31, 2024) showed preliminary figures of $52.1M total / $23.2M max contingent / $13.9M FV. Verint subsequently taken private by Thoma Bravo (Nov 2025, ~$2B). Combined with Calabrio under Verint brand. Dave Rhodes (ex-Calabrio CEO) named Verint CEO Feb 2026. Payouts still owed.",
         "analyst_notes": "",
         "known_false_positive_patterns": []
       },
