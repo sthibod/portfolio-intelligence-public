@@ -309,16 +309,19 @@
     <!-- Step 2: Memory -->
     <div class="step phase-memory">
       <div class="step-number">STEP 2</div>
-      <h3><span class="icon">&#129504;</span> Load Memory &amp; Action Feedback</h3>
+      <h3><span class="icon">&#129504;</span> Load Memory &amp; Action Feedback (Staged)</h3>
       <div class="details">
         <ul>
-          <li><strong>Event memory</strong> <span class="tech">event_memory.json</span> &mdash; fingerprint-based structured event dedup (60-day expiry)</li>
-          <li><strong>Legacy memory</strong> <span class="tech">memo_memory.json</span> &mdash; one-liner prompt injection (30-day expiry, secondary guardrail)</li>
-          <li><strong>Watch triggers</strong> <span class="tech">watch_triggers.json</span> &mdash; time-gated monitoring items (pending/resolved)</li>
-          <li><strong>Action feedback</strong> <span class="tech">action_feedback.json</span> + <span class="tech">action_items.xlsx</span> &mdash; analyst triage round-trip</li>
+          <li>All four memory files load into a single <span class="tech">RunMemory</span> staging container; working copies are mutated through the run, and nothing is written to disk until final commit</li>
+          <li><strong>Event memory</strong> <span class="tech">event_memory.json</span>: fingerprint-based structured event dedup (60-day expiry)</li>
+          <li><strong>Legacy memory</strong> <span class="tech">memo_memory.json</span>: one-liner prompt injection (30-day expiry, secondary guardrail)</li>
+          <li><strong>Watch triggers</strong> <span class="tech">watch_triggers.json</span>: time-gated monitoring items (pending, resolved, expired). Any pending trigger more than 60 days past its check_date is auto-marked <em>expired</em> at load so ancient items stop surfacing in the memo</li>
+          <li><strong>Action feedback</strong> <span class="tech">action_feedback.json</span> + <span class="tech">action_items.xlsx</span>: analyst triage round-trip</li>
           <li>If user has edited the xlsx, merge status/owner/notes edits back into feedback store</li>
+          <li>Frozen <em>prior</em> snapshots (deepcopy) are taken at load so the agent pass classifies against pre-triage state, not mid-run mutations</li>
+          <li><strong>Auto-recovery:</strong> if a prior run crashed, its <span class="tech">memory_staged.json</span> under <span class="tech">runs/</span> is auto-loaded in place of the canonical files so no work is lost</li>
           <li>Build suppression set from resolved/skipped action items; build analyst notes by holding</li>
-          <li><strong>Module:</strong> <span class="tech">memory_manager.py</span> <span class="tech">action_feedback.py</span></li>
+          <li><strong>Modules:</strong> <span class="tech">run_memory.py</span> <span class="tech">memory_manager.py</span> <span class="tech">action_feedback.py</span></li>
         </ul>
       </div>
     </div>
@@ -362,6 +365,7 @@
           <li>Prior analyst notes from action feedback injected into prompt context</li>
           <li>Active watch triggers injected for holdings with due monitoring items</li>
           <li><strong>Batch mode:</strong> submit all holdings as a <span class="tech">Claude Batch API</span> request (50% cheaper, avoids rate limits)</li>
+          <li><strong>Batch fallback:</strong> if the batch hasn't ended in 45 min, cancel and re-run the same requests in parallel threads so the job still finishes</li>
           <li><strong>Sequential mode:</strong> process one at a time with <span class="tech">web_search</span> (max 5 searches per holding)</li>
           <li>Parse responses: extract <code>```json</code> block into <span class="tech">StructuredEvent</span> objects; preserve markdown</li>
           <li>Failed holdings queued for sequential retry with exponential backoff</li>
@@ -440,25 +444,6 @@
 
     <div class="arrow"><div class="line"></div><div class="head"></div></div>
 
-    <!-- Step 6d: Follow-up Resolution -->
-    <div class="step phase-research">
-      <div class="step-number">STEP 6d</div>
-      <h3><span class="icon">&#128269;</span> Follow-Up Resolution (Second Pass)</h3>
-      <div class="details">
-        <ul>
-          <li>Scan selected events for machine-resolvable action items (exclude human-only: "contact GP", "schedule call", etc.)</li>
-          <li>Filter out items already marked resolved/skip in <span class="tech">action_feedback.json</span></li>
-          <li>Cap at <code>--max-followups</code> (default 15); unresolved overflow listed in memo</li>
-          <li>For each queued item: targeted web search via <span class="tech">Claude Sonnet</span> using <span class="tech">prompts/follow_up.md</span> template to resolve the question</li>
-          <li>Append resolution as <code>### Follow-Up</code> section in holding's markdown</li>
-          <li><em>Note: most follow-ups are now resolved inline by the agent in Step 5; this phase catches any remaining items</em></li>
-          <li><strong>Module:</strong> <span class="tech">main.py</span> (Phase 4d)</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="arrow"><div class="line"></div><div class="head"></div></div>
-
     <!-- Step 7: Compile (split) -->
     <div class="split-row">
       <div class="step phase-output">
@@ -482,7 +467,6 @@
             <li>Full analysis per holding</li>
             <li>Key person updates</li>
             <li>Consolidated action items (resolved/skipped items suppressed)</li>
-            <li>Unresolved follow-ups section</li>
             <li>Active watch triggers</li>
           </ul>
         </div>
@@ -538,17 +522,19 @@
     <!-- Step 9: Memory update -->
     <div class="step phase-memory">
       <div class="step-number">STEP 9</div>
-      <h3><span class="icon">&#128190;</span> Update &amp; Persist Memory</h3>
+      <h3><span class="icon">&#128190;</span> Atomic Commit (or Crash-Recovery Dump)</h3>
       <div class="details">
         <ul>
-          <li>Update <span class="tech">event_memory.json</span> with new/updated event fingerprints, timestamps, and status</li>
-          <li>Update <span class="tech">memo_memory.json</span> (legacy) &mdash; summarize reported items into one-liners via <span class="tech">prompts/memory_summarization.md</span></li>
-          <li>Update <span class="tech">watch_triggers.json</span> &mdash; add new triggers, resolve due items</li>
-          <li>Save <span class="tech">action_feedback.json</span> with merged state</li>
-          <li>All memory files committed back to repo via GitHub Actions for cross-run persistence</li>
+          <li>Throughout the run, updates to <span class="tech">event_memory</span>, <span class="tech">memo_memory</span>, <span class="tech">watch_triggers</span>, and <span class="tech">action_feedback</span> accumulate in the <span class="tech">RunMemory</span> container. Nothing touches disk until this step.</li>
+          <li><strong>Commit path (success):</strong> <span class="tech">run_memory.commit()</span> writes all four canonical JSON files via tempfile + <span class="tech">os.replace</span> for a crash-safe atomic rename. A staged recovery file from a prior crash (if any) is deleted once commit succeeds.</li>
+          <li><strong>Crash path (any exception in Phases 4-7):</strong> <span class="tech">run_memory.dump_crash_recovery(run_dir)</span> writes all staged updates to <span class="tech">runs/{timestamp}/memory_staged.json</span> before the exception propagates, so the next run auto-recovers every mutation accumulated up to the failure.</li>
+          <li>Watch trigger lifecycle: new triggers added from selected events; active triggers resolved when matched by this week's findings; stale-dated triggers auto-expired at load (handled in Step 2).</li>
+          <li>Memo-time filter (Step 7) hides pending triggers outside the display window (30 days past to 2 years ahead) so ancient dates stop cluttering the calendar.</li>
+          <li>Committed files are pushed to the repo by the GitHub Actions workflow for cross-run persistence.</li>
+          <li><strong>Module:</strong> <span class="tech">run_memory.py</span></li>
         </ul>
         <div class="feedback-badge">
-          &#128260; Memory flows forward: event fingerprints suppress duplicates next run; watch triggers surface at check_date; analyst notes shape future prompts
+          &#128260; Memory flows forward: event fingerprints suppress duplicates next run; watch triggers surface at check_date; analyst notes shape future prompts. Staging layer guarantees that a mid-run crash loses nothing.
         </div>
       </div>
     </div>

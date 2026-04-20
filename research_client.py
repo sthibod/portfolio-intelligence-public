@@ -1,24 +1,26 @@
 """
 Research client — handles Claude API calls with web search for holdings research.
 
-Extracted from weekly_memo.py. Manages retry logic, rate limiting, and raw
-response extraction. Does not build prompts (that's query_builder.py).
+Builds prompt contexts and packages responses. All low-level messages.create
+calls go through llm_gateway, which owns retry/backoff/credit-detection and
+usage accounting.
 """
 
 import logging
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 
 import anthropic
 
+import llm_gateway
+
 log = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# Exceptions
+# Exceptions (re-exported from llm_gateway for backwards compatibility)
 # ---------------------------------------------------------------------------
-class CreditExhaustedError(Exception):
-    """Raised when the Anthropic API credit balance is too low to continue."""
-    pass
+CreditExhaustedError = llm_gateway.CreditExhaustedError
 
 
 # ---------------------------------------------------------------------------
@@ -32,6 +34,7 @@ MAX_RETRIES = 5
 RETRY_DELAY = 30  # seconds (initial backoff)
 MAX_SEARCH_USES = 5
 SCREENING_MAX_SEARCHES = 3
+PARALLEL_MAX_WORKERS = 10  # sync fallback when batch misses its deadline
 
 
 # ---------------------------------------------------------------------------
@@ -72,112 +75,91 @@ def query_holding(
     """
     start_time = time.time()
 
-    for attempt in range(1, MAX_RETRIES + 1):
+    response = llm_gateway.call(
+        client,
+        model=model,
+        max_tokens=max_tokens,
+        system=system_prompt,
+        tools=[llm_gateway.web_search_tool(max_searches)],
+        messages=[{"role": "user", "content": user_prompt}],
+        max_retries=MAX_RETRIES,
+        retry_delay=RETRY_DELAY,
+        context_label=holding_name,
+    )
+
+    duration = time.time() - start_time
+    no_material = (
+        not response.text or "NO MATERIAL DEVELOPMENTS" in response.text.upper()
+    )
+    return RawResponse(
+        text=response.text,
+        model=response.model,
+        input_tokens=response.usage.input_tokens,
+        output_tokens=response.usage.output_tokens,
+        duration_seconds=round(duration, 2),
+        no_material=no_material,
+        search_count=response.usage.search_count,
+        cache_creation_input_tokens=response.usage.cache_creation_input_tokens,
+        cache_read_input_tokens=response.usage.cache_read_input_tokens,
+    )
+
+
+def run_parallel_research(
+    client: anthropic.Anthropic,
+    system_prompt: str,
+    requests: list[dict],
+    model: str = MODEL,
+    max_tokens: int = MAX_TOKENS,
+    max_searches: int = MAX_SEARCH_USES,
+    max_workers: int = PARALLEL_MAX_WORKERS,
+) -> dict[str, "RawResponse | str"]:
+    """Synchronous parallel fallback for batch research.
+
+    Mirrors the return shape of batch_client.collect_batch_results so callers
+    can treat the two paths identically. Each request runs through the normal
+    llm_gateway path (with retries, credit-detection, etc.). Per-holding
+    exceptions are captured as error strings rather than failing the whole run.
+    """
+    if not requests:
+        return {}
+
+    log.info(
+        "PARALLEL FALLBACK: running %d research calls with %d worker threads.",
+        len(requests), max_workers,
+    )
+    start = time.time()
+    results: dict[str, RawResponse | str] = {}
+
+    def _run_one(req: dict):
+        cid = req["custom_id"]
         try:
-            response = client.messages.create(
+            resp = query_holding(
+                client,
+                system_prompt=system_prompt,
+                user_prompt=req["user_prompt"],
+                holding_name=cid,
                 model=model,
                 max_tokens=max_tokens,
-                system=system_prompt,
-                tools=[
-                    {
-                        "type": "web_search_20250305",
-                        "name": "web_search",
-                        "max_uses": max_searches,
-                    }
-                ],
-                messages=[{"role": "user", "content": user_prompt}],
+                max_searches=max_searches,
             )
+            return cid, resp
+        except CreditExhaustedError:
+            raise  # propagate — aborts the whole run, as in sync path
+        except Exception as exc:
+            log.error("[PARALLEL] %s failed: %s", cid, exc)
+            return cid, f"ParallelFallbackError: {exc}"
 
-            # Extract text blocks and count web searches
-            text_parts = []
-            search_count = 0
-            for block in response.content:
-                if block.type == "text":
-                    text_parts.append(block.text)
-                elif block.type == "web_search_tool_result":
-                    search_count += 1
-            result = "\n".join(text_parts).strip()
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futures = [pool.submit(_run_one, req) for req in requests]
+        for fut in as_completed(futures):
+            cid, value = fut.result()
+            results[cid] = value
 
-            duration = time.time() - start_time
-            usage = response.usage
-
-            no_material = (
-                not result or "NO MATERIAL DEVELOPMENTS" in result.upper()
-            )
-
-            return RawResponse(
-                text=result,
-                model=response.model,
-                input_tokens=getattr(usage, "input_tokens", 0),
-                output_tokens=getattr(usage, "output_tokens", 0),
-                duration_seconds=round(duration, 2),
-                no_material=no_material,
-                search_count=search_count,
-                cache_creation_input_tokens=getattr(usage, "cache_creation_input_tokens", 0),
-                cache_read_input_tokens=getattr(usage, "cache_read_input_tokens", 0),
-            )
-
-        except anthropic.RateLimitError as e:
-            if attempt < MAX_RETRIES:
-                retry_after = getattr(e, "response", None)
-                if retry_after and hasattr(retry_after, "headers"):
-                    wait = int(
-                        retry_after.headers.get(
-                            "retry-after", RETRY_DELAY * attempt
-                        )
-                    )
-                else:
-                    wait = RETRY_DELAY * attempt
-                wait = max(wait, 60)
-                log.warning(
-                    "Rate limited on %s (attempt %d/%d). Waiting %ds...",
-                    holding_name,
-                    attempt,
-                    MAX_RETRIES,
-                    wait,
-                )
-                time.sleep(wait)
-            else:
-                log.error(
-                    "Rate limit exceeded for %s after %d attempts.",
-                    holding_name,
-                    MAX_RETRIES,
-                )
-                raise
-
-        except anthropic.APIError as e:
-            # Detect credit exhaustion — no point retrying or continuing
-            if "credit balance is too low" in str(e):
-                log.error(
-                    "API credits exhausted at %s. Stopping pipeline.",
-                    holding_name,
-                )
-                raise CreditExhaustedError(
-                    f"Credit balance too low. Last attempted: {holding_name}"
-                ) from e
-
-            if attempt < MAX_RETRIES:
-                wait = RETRY_DELAY * attempt
-                log.warning(
-                    "API error on %s (attempt %d/%d): %s. Retrying in %ds...",
-                    holding_name,
-                    attempt,
-                    MAX_RETRIES,
-                    e,
-                    wait,
-                )
-                time.sleep(wait)
-            else:
-                log.error(
-                    "API call failed for %s after %d attempts: %s",
-                    holding_name,
-                    MAX_RETRIES,
-                    e,
-                )
-                raise
-
-    # Should not reach here, but satisfy type checker
-    raise RuntimeError(f"Exhausted retries for {holding_name}")
+    log.info(
+        "PARALLEL FALLBACK complete: %d results in %.1fs",
+        len(results), time.time() - start,
+    )
+    return results
 
 
 def summarize_for_memory(
@@ -193,16 +175,14 @@ def summarize_for_memory(
         prompt_text = load_prompt("memory_summarization").format(
             holding_name=holding_name, response_text=response_text
         )
-        response = client.messages.create(
+        response = llm_gateway.call(
+            client,
             model=model,
             max_tokens=1024,
             messages=[{"role": "user", "content": prompt_text}],
+            context_label=f"memory-summarize:{holding_name}",
         )
-        text = ""
-        for block in response.content:
-            if block.type == "text":
-                text += block.text
-        items = [line.strip() for line in text.strip().split("\n") if line.strip()]
+        items = [line.strip() for line in response.text.split("\n") if line.strip()]
         return items
     except Exception as e:
         log.warning("Memory summarization failed for %s: %s", holding_name, e)
@@ -236,82 +216,46 @@ def screen_holding(
 
     Returns a ScreeningResult with has_material=True/False and a brief summary.
     """
-    start_time = time.time()
+    response = llm_gateway.call(
+        client,
+        model=model,
+        max_tokens=SCREENING_MAX_TOKENS,
+        messages=[{"role": "user", "content": screening_prompt}],
+        tools=[llm_gateway.web_search_tool(SCREENING_MAX_SEARCHES)],
+        max_retries=MAX_RETRIES,
+        retry_delay=RETRY_DELAY,
+        context_label=f"screen:{holding_name}",
+    )
 
-    for attempt in range(1, MAX_RETRIES + 1):
-        try:
-            response = client.messages.create(
-                model=model,
-                max_tokens=SCREENING_MAX_TOKENS,
-                messages=[{"role": "user", "content": screening_prompt}],
-                tools=[
-                    {
-                        "type": "web_search_20250305",
-                        "name": "web_search",
-                        "max_uses": SCREENING_MAX_SEARCHES,
-                    }
-                ],
-            )
-
-            text_parts = []
-            search_count = 0
-            for block in response.content:
-                if block.type == "text":
-                    text_parts.append(block.text)
-                elif block.type == "web_search_tool_result":
-                    search_count += 1
-            text = "\n".join(text_parts).strip()
-            usage = response.usage
-
-            # Parse YES/NO — scan lines for the first that starts with YES or NO
-            # (web search responses may have preamble text before the verdict)
-            lines = text.strip().split("\n")
+    # Parse YES/NO — scan lines for the first that starts with YES or NO
+    # (web search responses may have preamble text before the verdict)
+    text = response.text
+    lines = text.split("\n")
+    has_material = False
+    verdict_idx = 0
+    for idx, line in enumerate(lines):
+        stripped = line.strip().upper()
+        if stripped.startswith("YES"):
+            has_material = True
+            verdict_idx = idx
+            break
+        elif stripped.startswith("NO"):
             has_material = False
-            verdict_idx = 0
-            for idx, line in enumerate(lines):
-                stripped = line.strip().upper()
-                if stripped.startswith("YES"):
-                    has_material = True
-                    verdict_idx = idx
-                    break
-                elif stripped.startswith("NO"):
-                    has_material = False
-                    verdict_idx = idx
-                    break
+            verdict_idx = idx
+            break
 
-            # Summary is everything after the verdict line
-            summary = "\n".join(lines[verdict_idx + 1:]).strip() if verdict_idx < len(lines) - 1 else text
+    summary = "\n".join(lines[verdict_idx + 1:]).strip() if verdict_idx < len(lines) - 1 else text
 
-            return ScreeningResult(
-                holding_name=holding_name,
-                has_material=has_material,
-                summary=summary,
-                input_tokens=getattr(usage, "input_tokens", 0),
-                output_tokens=getattr(usage, "output_tokens", 0),
-                search_count=search_count,
-                cache_creation_input_tokens=getattr(usage, "cache_creation_input_tokens", 0),
-                cache_read_input_tokens=getattr(usage, "cache_read_input_tokens", 0),
-            )
-
-        except anthropic.RateLimitError:
-            if attempt < MAX_RETRIES:
-                wait = max(RETRY_DELAY * attempt, 60)
-                log.warning("Rate limited screening %s (attempt %d). Waiting %ds...", holding_name, attempt, wait)
-                time.sleep(wait)
-            else:
-                raise
-
-        except anthropic.APIError as e:
-            if "credit balance is too low" in str(e):
-                raise CreditExhaustedError(f"Credit balance too low. Last attempted: {holding_name}") from e
-            if attempt < MAX_RETRIES:
-                wait = RETRY_DELAY * attempt
-                log.warning("API error screening %s (attempt %d): %s. Retrying...", holding_name, attempt, e)
-                time.sleep(wait)
-            else:
-                raise
-
-    raise RuntimeError(f"Exhausted retries screening {holding_name}")
+    return ScreeningResult(
+        holding_name=holding_name,
+        has_material=has_material,
+        summary=summary,
+        input_tokens=response.usage.input_tokens,
+        output_tokens=response.usage.output_tokens,
+        search_count=response.usage.search_count,
+        cache_creation_input_tokens=response.usage.cache_creation_input_tokens,
+        cache_read_input_tokens=response.usage.cache_read_input_tokens,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -337,24 +281,18 @@ def generate_synthesis(
     Returns markdown text identifying portfolio-level connections.
     """
     try:
-        response = client.messages.create(
+        response = llm_gateway.call(
+            client,
             model=model,
             max_tokens=2048,
             messages=[{"role": "user", "content": synthesis_prompt}],
+            context_label="synthesis",
         )
-
-        text = ""
-        for block in response.content:
-            if block.type == "text":
-                text += block.text
-
-        usage = response.usage
         return SynthesisResult(
-            text=text.strip(),
-            input_tokens=getattr(usage, "input_tokens", 0),
-            output_tokens=getattr(usage, "output_tokens", 0),
+            text=response.text,
+            input_tokens=response.usage.input_tokens,
+            output_tokens=response.usage.output_tokens,
         )
-
     except Exception as e:
         log.warning("Portfolio synthesis failed: %s", e)
         return SynthesisResult(text="", input_tokens=0, output_tokens=0)

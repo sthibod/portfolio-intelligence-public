@@ -2,9 +2,11 @@ name: Weekly Portfolio Memo
 
 on:
   schedule:
-    # Every Friday at 6:00 AM Eastern (10:00 UTC during EDT Mar-Nov)
-    # During EST (Nov-Mar) this fires at 5 AM ET.
-    - cron: "0 10 * * 5"
+    # Friday 5:52 AM ET year-round. GitHub cron is always UTC, so two entries
+    # straddle DST. Offset from the top of the hour to dodge runner-pool
+    # queueing delays.
+    - cron: "52 9 * * 5"   # EDT (Mar-Nov)
+    - cron: "52 10 * * 5"  # EST (Nov-Mar)
   workflow_dispatch:
     inputs:
       recency_days:
@@ -27,11 +29,6 @@ on:
         required: false
         default: ""
         type: string
-      max_followups:
-        description: "Max second-pass follow-up queries (0 to disable)"
-        required: false
-        default: "15"
-        type: string
       holdings_list:
         description: "Comma-separated holding names/IDs (leave empty for all)"
         required: false
@@ -44,7 +41,7 @@ permissions:
 jobs:
   generate-memo:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
 
     steps:
       - name: Checkout repository
@@ -67,14 +64,26 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r requirements.txt
 
+      - name: DST guard (scheduled runs only)
+        id: dst_guard
+        if: github.event_name == 'schedule'
+        run: |
+          hour=$(TZ=America/New_York date +%H)
+          if [ "$hour" = "05" ]; then
+            echo "skip=false" >> $GITHUB_OUTPUT
+          else
+            echo "Scheduled run fired at ET hour $hour (expected 05); skipping to avoid DST double-fire."
+            echo "skip=true" >> $GITHUB_OUTPUT
+          fi
+
       - name: Determine run parameters
         id: params
+        if: steps.dst_guard.outputs.skip != 'true'
         run: |
           # Defaults for scheduled (cron) runs
           if [ "${{ github.event_name }}" = "schedule" ]; then
             echo "recency_days=7" >> $GITHUB_OUTPUT
             echo "reset_memory=false" >> $GITHUB_OUTPUT
-            echo "max_followups=15" >> $GITHUB_OUTPUT
             echo "Standard weekly run — 7-day lookback"
             echo "test_mode=false" >> $GITHUB_OUTPUT
             echo "single_holding=" >> $GITHUB_OUTPUT
@@ -83,13 +92,13 @@ jobs:
             # workflow_dispatch — use provided inputs
             echo "recency_days=${{ github.event.inputs.recency_days }}" >> $GITHUB_OUTPUT
             echo "reset_memory=${{ github.event.inputs.reset_memory }}" >> $GITHUB_OUTPUT
-            echo "max_followups=${{ github.event.inputs.max_followups }}" >> $GITHUB_OUTPUT
             echo "test_mode=${{ github.event.inputs.test_mode }}" >> $GITHUB_OUTPUT
             echo "single_holding=${{ github.event.inputs.single_holding }}" >> $GITHUB_OUTPUT
             echo "holdings_list=${{ github.event.inputs.holdings_list }}" >> $GITHUB_OUTPUT
           fi
 
       - name: Run memo generator
+        if: steps.dst_guard.outputs.skip != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
@@ -98,41 +107,40 @@ jobs:
           SMTP_PORT: "2525"
           MEMO_RECIPIENTS: ${{ secrets.MEMO_RECIPIENTS }}
           MEMO_FROM_EMAIL: ${{ secrets.MEMO_FROM_EMAIL }}
+          INPUT_TEST_MODE: ${{ steps.params.outputs.test_mode }}
+          INPUT_SINGLE_HOLDING: ${{ steps.params.outputs.single_holding }}
+          INPUT_HOLDINGS_LIST: ${{ steps.params.outputs.holdings_list }}
+          INPUT_RESET_MEMORY: ${{ steps.params.outputs.reset_memory }}
+          INPUT_RECENCY_DAYS: ${{ steps.params.outputs.recency_days }}
         run: |
-          ARGS="--output memo_output.md --batch"
+          args=(--output memo_output.md --batch)
 
-          # Test mode
-          if [ "${{ steps.params.outputs.test_mode }}" = "true" ]; then
-            ARGS="$ARGS --test"
+          if [ "$INPUT_TEST_MODE" = "true" ]; then
+            args+=(--test)
           fi
 
-          # Single holding
-          if [ -n "${{ steps.params.outputs.single_holding }}" ]; then
-            ARGS="$ARGS --holding '${{ steps.params.outputs.single_holding }}'"
+          if [ -n "$INPUT_SINGLE_HOLDING" ]; then
+            args+=(--holding "$INPUT_SINGLE_HOLDING")
           fi
 
-          # Multiple holdings (comma-separated)
-          if [ -n "${{ steps.params.outputs.holdings_list }}" ]; then
-            ARGS="$ARGS --holdings '${{ steps.params.outputs.holdings_list }}'"
+          if [ -n "$INPUT_HOLDINGS_LIST" ]; then
+            args+=(--holdings "$INPUT_HOLDINGS_LIST")
           fi
 
-          # Reset memory
-          if [ "${{ steps.params.outputs.reset_memory }}" = "true" ]; then
-            ARGS="$ARGS --reset-memory"
+          if [ "$INPUT_RESET_MEMORY" = "true" ]; then
+            args+=(--reset-memory)
           fi
 
-          # Recency days override
-          if [ -n "${{ steps.params.outputs.recency_days }}" ]; then
-            ARGS="$ARGS --recency-days ${{ steps.params.outputs.recency_days }}"
+          if [ -n "$INPUT_RECENCY_DAYS" ]; then
+            if ! [[ "$INPUT_RECENCY_DAYS" =~ ^[0-9]+$ ]]; then
+              echo "Invalid recency_days (must be a non-negative integer): $INPUT_RECENCY_DAYS" >&2
+              exit 1
+            fi
+            args+=(--recency-days "$INPUT_RECENCY_DAYS")
           fi
 
-          # Max follow-ups
-          if [ -n "${{ steps.params.outputs.max_followups }}" ]; then
-            ARGS="$ARGS --max-followups ${{ steps.params.outputs.max_followups }}"
-          fi
-
-          echo "Running: python main.py $ARGS"
-          eval python main.py $ARGS
+          echo "Running: python main.py ${args[*]}"
+          python main.py "${args[@]}"
 
       - name: Upload memo artifact
         if: always()

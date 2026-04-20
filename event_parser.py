@@ -383,16 +383,20 @@ def clean_markdown(text: str) -> str:
         text = text[first_heading.start():]
 
     # --- 2. Collapse stray whitespace within numbered items ---
+    # Matches "1.", "1. foo", "**1.** foo" at line start. The trailing `\s`
+    # is made optional so a lone "1." on its own line (with content below it)
+    # still triggers the accumulator.
+    numbered_re = re.compile(r"^(?:\*\*)?\d+\.(?:\s|$)")
+    bold_label_re = re.compile(r"^\*\*[^*]+\*\*$")
+
     lines = text.split("\n")
     cleaned = []
     i = 0
     while i < len(lines):
         line = lines[i].rstrip()  # Strip trailing whitespace (kills soft breaks)
 
-        # Detect a numbered item (e.g., "1. **Title...**")
-        if re.match(r"^\d+\.\s", line):
-            # Accumulate continuation lines: lines that are not a new heading,
-            # new numbered item, new list item, HR, or blank followed by non-continuation
+        # Detect a numbered item
+        if numbered_re.match(line):
             parts = [line]
             i += 1
             while i < len(lines):
@@ -400,11 +404,16 @@ def clean_markdown(text: str) -> str:
                 stripped = next_line.strip()
 
                 # Stop conditions: new structure element
-                if re.match(r"^\d+\.\s", stripped):
+                if numbered_re.match(stripped):
                     break
-                if stripped.startswith(("## ", "### ", "---")):
+                if stripped.startswith(("## ", "### ", "---", "# ")):
                     break
                 if stripped.startswith(("- ", "* ")):
+                    break
+                if bold_label_re.match(stripped):
+                    # A standalone bold label (e.g. **Jane Doe**) marks the
+                    # start of a sibling entry and must not be merged into
+                    # the preceding numbered item.
                     break
 
                 # Skip blank lines within a numbered item
@@ -412,7 +421,7 @@ def clean_markdown(text: str) -> str:
                     i += 1
                     continue
 
-                # Continuation text — append with a space
+                # Continuation text: append with a space
                 parts.append(stripped)
                 i += 1
 
@@ -424,24 +433,77 @@ def clean_markdown(text: str) -> str:
 
     text = "\n".join(cleaned)
 
+    # --- 2b. Collapse soft line breaks within ordinary paragraphs ---
+    # Without this, the downstream renderer wraps each line in its own <p>
+    # and multi-line constructs (e.g., parentheticals broken across lines by
+    # the model) show up as three disjoint paragraphs in the PDF.
+    def _is_structural(raw_line: str) -> bool:
+        s = raw_line.lstrip()
+        if not s:
+            return False
+        if s.startswith("#"):
+            return True
+        if s.startswith("---"):
+            return True
+        if s.startswith("- ") or s.startswith("* "):
+            return True
+        if numbered_re.match(s):
+            return True
+        # Standalone bold label like **Jane Doe**
+        if bold_label_re.match(s):
+            return True
+        return False
+
+    rewrapped: list[str] = []
+    pending: list[str] = []
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if not stripped:
+            if pending:
+                rewrapped.append(" ".join(pending))
+                pending = []
+            rewrapped.append("")
+            continue
+        if _is_structural(line):
+            if pending:
+                rewrapped.append(" ".join(pending))
+                pending = []
+            rewrapped.append(line)
+            continue
+        pending.append(stripped)
+    if pending:
+        rewrapped.append(" ".join(pending))
+
+    text = "\n".join(rewrapped)
+
     # --- 3. Remove absence-of-news boilerplate ---
-    # Patterns that report the absence of events rather than actual developments
-    absence_patterns = [
+    # Patterns that report the absence of events rather than actual developments.
+    # Each pattern must end with a period and be followed by end-of-line or
+    # end-of-string; otherwise we would strip the prefix of a real sentence
+    # like "No material public activity was identified for X" and leave
+    # dangling fragments glued onto headings.
+    absence_cores = [
         # "No departure or negative signals observed."
-        r"No departure (?:or negative )?signals? observed\.?",
-        # "No material public activity"
-        r"No material public activity\.?",
-        # "No departure risk or adverse commentary identified"
-        r"No departure risk (?:or adverse commentary )?identified[^.]*\.?",
+        r"No departure (?:or negative )?signals? observed",
+        # "No material public activity."  -- only as a full bare phrase
+        r"No material public activity",
+        # "No departure risk or adverse commentary identified ..."
+        r"No departure risk (?:or adverse commentary )?identified[^.\n]*",
         # "No recent departure signals."
-        r"No recent departure signals?\.?",
+        r"No recent departure signals?",
         # "No departure signals, compensation changes, or insider transactions noted..."
-        r"No departure signals?,? (?:compensation changes,? )?(?:or )?insider transactions? noted[^.]*\.?",
+        r"No departure signals?,? (?:compensation changes,? )?(?:or )?insider transactions? noted[^.\n]*",
         # "No material changes" / "No changes observed"
-        r"No (?:material )?changes? (?:observed|noted|identified|detected)\.?",
+        r"No (?:material )?changes? (?:observed|noted|identified|detected)",
     ]
-    for pattern in absence_patterns:
-        text = re.sub(r"\s*" + pattern, "", text)
+    for core in absence_cores:
+        # Whole-line match: the absence core may be surrounded only by
+        # optional whitespace and must end with a period at end-of-line.
+        text = re.sub(
+            rf"(?m)^[ \t]*{core}\.[ \t]*$\n?",
+            "",
+            text,
+        )
 
     # Remove key person entries that are now empty after stripping absence text
     # Pattern: **Name, Title:**\n\n (followed by another ** or ### or ---)
@@ -577,6 +639,7 @@ def parse_response(raw_text: str, holding_id: str) -> ParsedResult:
             f"[{holding_id}] JSON block is not an array. Got {type(events_raw).__name__}. "
             f"Using markdown-only output."
         )
+        result.needs_retry = True
         return result
 
     # Parse individual events

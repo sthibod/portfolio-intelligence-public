@@ -65,23 +65,3 @@ def load_strategy(name: str) -> dict:
 
     log.debug("Loaded strategy '%s' (%d category chars)", name, len(result["search_categories"]))
     return result
-
-
-def load_follow_up_prompts() -> tuple[str, str]:
-    """Load follow-up prompt templates.
-
-    The follow_up.md file uses --- to separate the user prompt template
-    from the system prompt. Returns (user_template, system_prompt).
-    """
-    text = load_prompt("follow_up")
-    if "---" in text:
-        user_part, system_part = text.split("---", 1)
-        user_template = user_part.strip()
-        # Parse "system: ..." line
-        system_prompt = ""
-        for line in system_part.strip().splitlines():
-            line = line.strip()
-            if line.startswith("system:"):
-                system_prompt = line.split(":", 1)[1].strip()
-        return user_template, system_prompt
-    return text, "You are a research analyst resolving a specific follow-up question about a portfolio holding. Be concise and factual."

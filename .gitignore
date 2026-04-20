@@ -8,6 +8,15 @@ memo_output*.md
 .pytest_cache/
 *.pdf
 pipeline_report.*
+.claude/worktrees/
+.claude/settings.local.json
+
+# Scratch and local-only artifacts
+*_preview.md
+full_log_*.txt
+
+# Operator-sourced context (contains real holdings — do not publish)
+quartr_context.json
 # memo_memory.json, event_memory.json, and watch_triggers.json are
 # committed to the repo so they persist across GitHub Actions runs.
 # They are auto-updated by the pipeline after each run.

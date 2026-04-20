@@ -19,7 +19,21 @@ log = logging.getLogger(__name__)
 # Constants
 # ---------------------------------------------------------------------------
 BATCH_POLL_INTERVAL = 30  # seconds between status checks
-BATCH_MAX_WAIT = 14400    # 4 hours — fail if batch hasn't completed
+BATCH_MAX_WAIT = 2700     # 45 min — cut over to synchronous fallback past this
+
+
+# ---------------------------------------------------------------------------
+# Exceptions
+# ---------------------------------------------------------------------------
+class BatchTimeoutError(Exception):
+    """Raised when a batch has not ended within the polling deadline."""
+    def __init__(self, batch_id: str, elapsed: int, status: str):
+        self.batch_id = batch_id
+        self.elapsed = elapsed
+        self.status = status
+        super().__init__(
+            f"Batch {batch_id} still {status} after {elapsed}s"
+        )
 
 
 def submit_research_batch(
@@ -103,9 +117,10 @@ def poll_batch(
         time.sleep(poll_interval)
         elapsed += poll_interval
 
-    raise RuntimeError(
-        f"Batch {batch_id} did not complete within {max_wait}s. "
-        f"Last status: {batch.processing_status}"
+    raise BatchTimeoutError(
+        batch_id=batch_id,
+        elapsed=elapsed,
+        status=batch.processing_status,
     )
 
 
@@ -180,15 +195,38 @@ def run_research_batch(
     model: str = MODEL,
     max_tokens: int = MAX_TOKENS,
     max_searches: int = MAX_SEARCH_USES,
+    allow_sync_fallback: bool = True,
 ) -> dict[str, RawResponse | str]:
     """
-    End-to-end: submit batch, poll to completion, return results.
+    End-to-end: submit batch, poll, return results.
 
-    Convenience wrapper combining submit + poll + collect.
+    If the batch has not ended within *max_wait* seconds and
+    *allow_sync_fallback* is True, the batch is cancelled and the same
+    requests are executed synchronously (in parallel threads) so the run
+    still finishes within the GitHub Actions job window.
     """
     batch_id = submit_research_batch(
         client, system_prompt, requests,
         model=model, max_tokens=max_tokens, max_searches=max_searches,
     )
-    poll_batch(client, batch_id, poll_interval, max_wait)
+    try:
+        poll_batch(client, batch_id, poll_interval, max_wait)
+    except BatchTimeoutError as exc:
+        if not allow_sync_fallback:
+            raise
+        log.warning(
+            "Batch %s did not end within %ds (status=%s). "
+            "Cancelling and falling back to synchronous parallel execution.",
+            exc.batch_id, exc.elapsed, exc.status,
+        )
+        try:
+            client.messages.batches.cancel(batch_id)
+        except Exception as cancel_err:
+            log.warning("Batch cancel failed (continuing with fallback): %s", cancel_err)
+
+        from research_client import run_parallel_research
+        return run_parallel_research(
+            client, system_prompt, requests,
+            model=model, max_tokens=max_tokens, max_searches=max_searches,
+        )
     return collect_batch_results(client, batch_id)

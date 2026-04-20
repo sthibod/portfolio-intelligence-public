@@ -12,6 +12,7 @@ import hashlib
 import json
 import logging
 import os
+import tempfile
 from datetime import datetime, timedelta
 
 from event_parser import StructuredEvent, WatchTrigger
@@ -36,6 +37,29 @@ STAGE_LADDERS: dict[str, list[str]] = {
 PERIODIC_EVENT_TYPES: set[str] = {
     "earnings", "dividend", "distribution", "quarterly_update", "annual_report",
 }
+
+
+# ---------------------------------------------------------------------------
+# Atomic JSON writer (shared by all memory save functions)
+# ---------------------------------------------------------------------------
+def atomic_write_json(path: str, payload, *, tmp_prefix: str = ".memory.") -> None:
+    """Write JSON via tempfile + os.replace so a crashed write cannot leave a
+    half-written, unreadable memory file behind. Safe on Windows and POSIX.
+    """
+    directory = os.path.dirname(path) or "."
+    os.makedirs(directory, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix=tmp_prefix, suffix=".tmp", dir=directory)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2, ensure_ascii=False)
+        os.replace(tmp_path, path)
+    except Exception:
+        if os.path.exists(tmp_path):
+            try:
+                os.remove(tmp_path)
+            except OSError:
+                pass
+        raise
 
 
 # ---------------------------------------------------------------------------
@@ -132,9 +156,8 @@ def load_event_memory(path: str, expiry_days: int = 60) -> dict:
 
 
 def save_event_memory(path: str, memory: dict):
-    """Write event memory to JSON file."""
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(memory, f, indent=2, ensure_ascii=False)
+    """Atomically write event memory to JSON file."""
+    atomic_write_json(path, memory, tmp_prefix=".event_memory.")
     log.info("Event memory saved to %s", path)
 
 
@@ -361,9 +384,8 @@ def update_legacy_memory(
 
 
 def save_legacy_memory(path: str, memory: dict):
-    """Write legacy memory to JSON file."""
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(memory, f, indent=2, ensure_ascii=False)
+    """Atomically write legacy memory to JSON file."""
+    atomic_write_json(path, memory, tmp_prefix=".memo_memory.")
     log.info("Legacy memory saved to %s", path)
 
 
@@ -387,9 +409,8 @@ def load_watch_triggers(path: str) -> dict:
 
 
 def save_watch_triggers(path: str, triggers: dict):
-    """Write watch triggers to JSON file."""
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(triggers, f, indent=2, ensure_ascii=False)
+    """Atomically write watch triggers to JSON file."""
+    atomic_write_json(path, triggers, tmp_prefix=".watch_triggers.")
     log.info("Watch triggers saved to %s (%d holdings)", path, len(triggers))
 
 

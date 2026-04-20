@@ -13,9 +13,7 @@ import logging
 import re
 from datetime import datetime, timedelta
 
-from config_loader import ORG_NAME
-
-from config_loader import HoldingConfig, ASSET_TYPE_ORDER, ASSET_TYPE_LABELS
+from config_loader import HoldingConfig, ASSET_TYPE_ORDER, ASSET_TYPE_LABELS, ORG_NAME
 from event_parser import StructuredEvent
 
 log = logging.getLogger(__name__)
@@ -45,7 +43,6 @@ def compile_team_memo(
     results: dict[str, list[HoldingResult]],
     total_holdings: int,
     pending_triggers: list[dict] | None = None,
-    skipped_followups: list[dict] | None = None,
     suppressed_actions: set[str] | None = None,
 ) -> str:
     """
@@ -120,10 +117,17 @@ def compile_team_memo(
             lines.append("")
 
     # Consolidated watch triggers: merge per-holding event triggers with
-    # pending memory triggers into a single chronological section
+    # pending memory triggers into a single chronological section.
+    # Both sources pass through the same display-window filter so a
+    # stale-dated inline trigger (rare but possible if the model slips)
+    # cannot reach the memo.
+    from run_memory import filter_triggers_for_memo
+
     all_triggers = []
 
-    # Collect from this run's selected events
+    # Collect from this run's selected events. Default status='pending' so
+    # these inline triggers are treated the same as memory-sourced ones by
+    # the display filter below.
     for entries in results.values():
         for hr in entries:
             for ev in hr.selected_events:
@@ -133,11 +137,16 @@ def compile_team_memo(
                         "holding_name": hr.config.holding_name,
                         "description": wt.description,
                         "condition": wt.condition,
+                        "status": "pending",
                     })
 
-    # Merge with pending triggers from memory
+    # Merge with pending triggers from memory (already filtered upstream,
+    # but re-filtering here is idempotent and keeps all logic in one place).
     if pending_triggers:
         all_triggers.extend(pending_triggers)
+
+    # Drop any trigger outside the memo display window regardless of source
+    all_triggers = filter_triggers_for_memo(all_triggers)
 
     if all_triggers:
         lines.append("# Watch Triggers Calendar")
@@ -172,23 +181,6 @@ def compile_team_memo(
                     f"*(Material if: {t.get('condition', 'N/A')})*"
                 )
             lines.append("")
-        lines.append("---")
-        lines.append("")
-
-    # Unresolved follow-ups (capped by --max-followups)
-    if skipped_followups:
-        lines.append("# Unresolved Follow-Ups")
-        lines.append("")
-        lines.append(
-            f"*{len(skipped_followups)} follow-up queries were not auto-resolved "
-            f"due to the per-run cap. These may warrant manual review:*"
-        )
-        lines.append("")
-        for item in skipped_followups:
-            lines.append(
-                f"- **{item['holding_name']}:** {item['action']}"
-            )
-        lines.append("")
         lines.append("---")
         lines.append("")
 
@@ -277,8 +269,17 @@ def compile_executive_summary(
 
 
 def _truncate_action_item(item: str) -> str:
-    """Truncate an action item to the first sentence after the holding name prefix."""
-    # Pattern: "**Holding Name:** Action text..."
+    """Render an action item as a concise one-line bullet.
+
+    Strategy (no ellipses):
+      1. Keep the '**Holding Name:**' prefix (produced upstream).
+      2. If the body opens with a bolded header (the LLM's own TL;DR),
+         keep just that header and drop the explanatory paragraph that
+         follows.
+      3. Otherwise, keep the first sentence.
+      4. If neither yields a terminator, keep the whole body untouched;
+         long full-sentence actions read better than truncated ones.
+    """
     prefix_match = re.match(r"(\*\*[^*]+\*\*:?\s*)", item)
     if prefix_match:
         prefix = prefix_match.group(1)
@@ -287,13 +288,19 @@ def _truncate_action_item(item: str) -> str:
         prefix = ""
         body = item
 
-    # Find first sentence boundary
+    body = body.strip()
+
+    # Preferred: the LLM's own bolded TL;DR header
+    tldr_match = re.match(r"\*\*([^*]+?)\*\*", body)
+    if tldr_match:
+        tldr = tldr_match.group(1).strip().rstrip(":").rstrip(".").strip()
+        if tldr:
+            return f"{prefix}**{tldr}.**"
+
+    # Fallback: first sentence
     dot_pos = body.find(". ")
-    if dot_pos != -1 and dot_pos < 200:
-        body = body[: dot_pos + 1]
-    elif len(body) > 200:
-        # Hard truncate at word boundary
-        body = body[:200].rsplit(" ", 1)[0] + "..."
+    if dot_pos != -1:
+        return prefix + body[: dot_pos + 1]
 
     return prefix + body
 
@@ -430,11 +437,16 @@ def _extract_development_bullets(text: str) -> list[str]:
     return bullets
 
 
+_LIST_MARKER_RE = re.compile(r"^(?:[-*]\s+|\d+\.\s+)")
+
+
 def extract_action_items_raw(text: str, holding_id: str) -> list[tuple[str, str]]:
     """Extract raw action items from markdown response.
 
     Returns list of (holding_id, raw_action_text) tuples — used by
-    action_feedback.py for key computation.
+    action_feedback.py for key computation. Strips ONLY the list marker
+    prefix (``- ``, ``* ``, or ``1. ``); preserves any bold/italic
+    formatting that begins the item text itself.
     """
     items = []
     in_action_section = False
@@ -446,9 +458,10 @@ def extract_action_items_raw(text: str, holding_id: str) -> list[tuple[str, str]
         if in_action_section:
             if stripped.startswith(("###", "## ", "# ")):
                 break
-            if stripped.startswith(("- ", "* ", "1.", "2.", "3.", "4.", "5.")):
-                clean = stripped.lstrip("-*0123456789. ")
-                items.append((holding_id, clean))
+            if _LIST_MARKER_RE.match(stripped):
+                clean = _LIST_MARKER_RE.sub("", stripped, count=1).strip()
+                if clean:
+                    items.append((holding_id, clean))
     return items
 
 

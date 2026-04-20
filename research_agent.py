@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 
 import anthropic
 
+import llm_gateway
 from research_client import CreditExhaustedError
 
 log = logging.getLogger(__name__)
@@ -60,9 +61,9 @@ class AgentBudget:
         if priority_tier == "high":
             return cls(max_turns=12, max_input_tokens=400_000, max_searches=12, timeout_seconds=240.0)
         elif priority_tier == "low":
-            return cls(max_turns=5, max_input_tokens=175_000, max_searches=5, timeout_seconds=120.0)
+            return cls(max_turns=6, max_input_tokens=210_000, max_searches=6, timeout_seconds=140.0)
         else:  # medium (default)
-            return cls(max_turns=8, max_input_tokens=275_000, max_searches=8, timeout_seconds=180.0)
+            return cls(max_turns=9, max_input_tokens=300_000, max_searches=9, timeout_seconds=195.0)
 
 
 @dataclass
@@ -285,7 +286,7 @@ def research_holding(
 
     # Tools: web_search (server-side, capped by max_uses) + our custom tools
     tools = [
-        {"type": "web_search_20250305", "name": "web_search", "max_uses": budget.max_searches},
+        llm_gateway.web_search_tool(budget.max_searches),
         SEC_EDGAR_TOOL,
         COMPLETENESS_TOOL,
     ]
@@ -326,44 +327,27 @@ def research_holding(
         searches_remaining = budget.max_searches - result.searches_used
         force_output = turns_remaining <= 2 or searches_remaining <= 1
 
+        # If forcing output, add a nudge
+        if force_output and turn > 0:
+            from prompt_loader import load_prompt
+            messages.append({
+                "role": "user",
+                "content": load_prompt("budget_nudge"),
+            })
+
         try:
-            # Build the API call
-            create_kwargs = {
-                "model": model,
-                "max_tokens": MAX_TOKENS_PER_TURN,
-                "system": system_prompt,
-                "tools": tools,
-                "messages": messages,
-            }
-
-            # If forcing output, add a nudge
-            if force_output and turn > 0:
-                from prompt_loader import load_prompt
-                messages.append({
-                    "role": "user",
-                    "content": load_prompt("budget_nudge"),
-                })
-
-            response = client.messages.create(**create_kwargs)
-
-        except anthropic.RateLimitError as e:
-            wait = 60
-            retry_after = getattr(e, "response", None)
-            if retry_after and hasattr(retry_after, "headers"):
-                wait = int(retry_after.headers.get("retry-after", 60))
-            wait = max(wait, 30)
-            log.warning(
-                "Rate limited during agent loop for %s (turn %d). Waiting %ds...",
-                config.holding_name, turn, wait,
+            gw_response = llm_gateway.call(
+                client,
+                model=model,
+                max_tokens=MAX_TOKENS_PER_TURN,
+                system=system_prompt,
+                tools=tools,
+                messages=messages,
+                context_label=f"agent:{config.holding_name}:turn{turn}",
             )
-            time.sleep(wait)
-            continue  # Retry the same turn
-
         except anthropic.APIError as e:
-            if "credit balance is too low" in str(e):
-                raise CreditExhaustedError(
-                    f"Credit balance too low. Agent loop for: {config.holding_name}"
-                ) from e
+            # CreditExhaustedError propagates; broad APIError terminates the
+            # agent loop so the run can move on to the next holding.
             log.error(
                 "API error during agent loop for %s (turn %d): %s",
                 config.holding_name, turn, e,
@@ -371,14 +355,16 @@ def research_holding(
             result.terminated_by = f"api_error:{type(e).__name__}"
             break
 
-        # Track usage
-        usage = response.usage
-        result.total_input_tokens += getattr(usage, "input_tokens", 0)
-        result.total_output_tokens += getattr(usage, "output_tokens", 0)
-        result.cache_creation_input_tokens += getattr(usage, "cache_creation_input_tokens", 0)
-        result.cache_read_input_tokens += getattr(usage, "cache_read_input_tokens", 0)
+        response = gw_response.raw
+
+        # Track usage (search_count is counted from content blocks below
+        # to stay consistent with per-tool accounting)
+        result.total_input_tokens += gw_response.usage.input_tokens
+        result.total_output_tokens += gw_response.usage.output_tokens
+        result.cache_creation_input_tokens += gw_response.usage.cache_creation_input_tokens
+        result.cache_read_input_tokens += gw_response.usage.cache_read_input_tokens
         result.turns_used = turn + 1
-        result.model = response.model
+        result.model = gw_response.model
 
         # Process response content
         assistant_content = response.content

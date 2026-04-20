@@ -17,6 +17,7 @@ import logging
 import os
 from datetime import datetime
 
+from memory_manager import atomic_write_json
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
@@ -82,10 +83,9 @@ def load_action_feedback(path: str) -> dict:
 
 
 def save_action_feedback(path: str, feedback: dict) -> None:
-    """Persist action_feedback.json."""
+    """Atomically persist action_feedback.json."""
     feedback["last_updated"] = datetime.now().strftime("%Y-%m-%d")
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(feedback, f, indent=2, ensure_ascii=False)
+    atomic_write_json(path, feedback, tmp_prefix=".action_feedback.")
     log.info("Action feedback saved to %s (%d items)", path, len(feedback.get("items", {})))
 
 
@@ -173,12 +173,17 @@ def merge_feedback(feedback: dict, collected: list[dict]) -> dict:
 # ---------------------------------------------------------------------------
 # Query helpers
 # ---------------------------------------------------------------------------
+_TERMINAL_STATUSES = ("resolved", "skip", "closed", "done", "complete", "completed")
+
+
 def get_suppressed_keys(feedback: dict) -> set[str]:
-    """Return item keys where status is 'resolved' or 'skip'."""
+    """Return item keys in any terminal status (resolved, skip, legacy
+    'closed'/'done'/'complete'/'completed').
+    """
     return {
         key
         for key, item in feedback.get("items", {}).items()
-        if item.get("status") in ("resolved", "skip")
+        if item.get("status") in _TERMINAL_STATUSES
     }
 
 

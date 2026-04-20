@@ -8,10 +8,30 @@ recency windows, and source hints.
 """
 
 import logging
+from datetime import datetime
+
 from config_loader import HoldingConfig
 from prompt_loader import load_prompt, load_strategy
 
 log = logging.getLogger(__name__)
+
+
+def _today_anchor() -> str:
+    """Return a dated anchor line injected at the top of every prompt.
+
+    The model has no reliable internal clock and will anchor on its training
+    prior ("today is April 2025") unless the current date is given explicitly
+    in the prompt. Including both ISO and human-readable forms is redundant
+    but cheap insurance against hallucinated dates.
+    """
+    now = datetime.now()
+    return (
+        f"TODAY: {now.strftime('%Y-%m-%d')} "
+        f"({now.strftime('%A, %B %d, %Y')}). "
+        "Every date in your output must either come from a cited source or "
+        "match TODAY exactly. Do NOT state any other date as 'today' or "
+        "'current'. If a source is dated before TODAY, treat it as historical."
+    )
 
 # ---------------------------------------------------------------------------
 # System prompt and strategy profiles (loaded from prompts/ directory)
@@ -165,6 +185,10 @@ def build_prompt(
 
     # Assemble sections
     sections = []
+
+    # Date anchor first — guards against model drift to training-cutoff dates
+    sections.append(_today_anchor())
+    sections.append("")
 
     # Header
     sections.append(f"HOLDING: {config.holding_name}")
@@ -345,6 +369,8 @@ def build_screening_prompt(config) -> str:
     recency = getattr(config, "recency_days", 14)
     sections = []
 
+    sections.append(_today_anchor())
+    sections.append("")
     sections.append(f"Has **{config.holding_name}**")
     if config.ticker:
         sections[-1] += f" ({config.ticker})"
